@@ -1,0 +1,10 @@
+task,method,macro_f1,seconds
+sentiment (3 classes),TF-IDF + logistic,0.7458271302033248,
+sentiment (3 classes),"TF-IDF + logistic, report's stop-word removal (incl. negations)",0.7391705305217391,
+sentiment (3 classes),fine-tuned bert-base-arabic-camelbert-da,0.798337838133354,54.0
+sentiment (3 classes),fine-tuned MARBERTv2,0.7969435024222102,62.0
+sentiment (3 classes),pretrained CAMeLBERT-DA-sentiment (no training),0.5956712632946847,
+aspect (5 classes),TF-IDF + logistic,0.9397022718568346,
+aspect (5 classes),"TF-IDF + logistic, report's stop-word removal (incl. negations)",0.9391747410648961,
+aspect (5 classes),fine-tuned bert-base-arabic-camelbert-da,0.9211726387436732,37.0
+aspect (5 classes),fine-tuned MARBERTv2,0.9304443956123741,41.0

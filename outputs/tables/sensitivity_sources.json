@@ -1,0 +1,9 @@
+{
+  "confirmed_cafes": 1025,
+  "positive_cells_alt": 635,
+  "positive_cells_main": 1272,
+  "spatial_auc_alt": 0.8850197232415535,
+  "main_model_auc_on_alt_labels": 0.8924949081946958,
+  "district_rank_spearman": 0.9303308312482625,
+  "top10_overlap": 6
+}

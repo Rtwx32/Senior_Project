@@ -1,0 +1,7 @@
+district,shop_rent_sar_m2_year,source,period,note
+الروضة,899,REGA rei.rega.gov.sa dashboard (محل),Q1-Q2 2026,mean of 741 and 1057
+المحمدية,1262,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
+السامر,753,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
+الحرازات,393,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
+الصواري,518,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
+__CITY__,684,REGA rei.rega.gov.sa dashboard (محل) Jeddah city,Q3-2025 to Q2-2026,fallback for districts not yet collected

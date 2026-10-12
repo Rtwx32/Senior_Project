@@ -1,0 +1,41 @@
+# Interpretable café site-suitability for Jeddah
+
+Senior project (data science). The repository holds a working pilot of the methodology: open data → H3 grid →
+features → XGBoost suitability model with spatial validation → opportunity/saturation scores →
+district recommender with Arabic SHAP explanations, plus an Arabic review (aspect/sentiment) feasibility test.
+
+The full methodology (Arabic) is in `methodology/`.
+
+## Setup
+
+```bash
+py -3.11 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+```
+
+The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
+
+## Run the pipeline (from `pilot/`)
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `01_acquire.py` | Overture roads/buildings, ESA WorldCover, Copernicus DEM, WorldPop crop (`data/raw/`) |
+| 2 | `02_cafes.py` | deduplicated open café layer + closed-café validation set |
+| 3 | `03_grid.py` | H3 res-9 grid with built-up share, population, elevation |
+| 4 | `04_features.py` | trade-area features, POI densities, distances, Huff capture, labels |
+| 5 | `05_model.py` | model comparison (random vs spatial CV), Zhao-protocol replication, SHAP |
+| 6 | `06_opportunity.py` | expected café counts, supply gap, saturation index, district table |
+| 7 | `07_validation.py`, `07b_survival_weight.py` | temporal back-test, closure test, ablation |
+| 8 | `08_recommend.py --budget 100000 --area 100 --type specialty` | top-5 districts + map |
+| 9 | `09_nlp_feasibility.py` | Arabic aspect/sentiment benchmark |
+| 10 | `10_figures.py` | report figures |
+
+Places (Overture, Foursquare OS Places) and district polygons were pre-extracted with DuckDB
+(see `01_acquire.py` docstring); copy them into `data/raw/` before step 2.
+
+## Data and licences
+
+Overture Maps (CDLA-Permissive-2.0 / ODbL for roads, buildings, divisions), Foursquare OS Places (Apache-2.0),
+WorldPop 2025 (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), Copernicus DEM GLO-30,
+REGA rental indicators (Saudi Open Data licence), Al-Dossari (2025) Arabic café reviews (CC BY 4.0).
+No Google Maps content is used in training or validation.

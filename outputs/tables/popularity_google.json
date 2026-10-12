@@ -1,0 +1,9 @@
+{
+  "cafes": 1210,
+  "cells": 503,
+  "spearman_surroundings_oof": 0.26887347438664083,
+  "spearman_P_vs_reviews": 0.32742183768649474,
+  "spearman_density_vs_reviews": 0.3154713774485989,
+  "spearman_rating_vs_reviews": -0.13371786571812788,
+  "spearman_rating_vs_P": -0.18597312406761332
+}
