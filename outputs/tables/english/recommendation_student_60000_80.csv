@@ -1,0 +1,6 @@
+﻿district,suitability,saturation,existing_cafes,expected_cafes,estimated_annual_rent_sar,rent_source,top_reasons
+Al-Salamah,0.99,balanced,166,183.8,55000,estimate: Jeddah average,"density of restaurants and food outlets around it, near a major road, near offices"
+Al-Zahra,0.96,high,200,165.6,55000,estimate: Jeddah average,"density of restaurants and food outlets around it, near malls, near hotels"
+Ar Ruwais,0.94,low,58,78.3,55000,estimate: Jeddah average,"density of restaurants and food outlets around it, near a major road, near offices"
+Ash Sharafiyah,0.92,low,43,55.2,55000,estimate: Jeddah average,"near hotels, density of restaurants and food outlets around it, near a major road"
+Al Khalidiyyah,0.97,low,75,108.8,55000,estimate: Jeddah average,"density of restaurants and food outlets around it, near a major road, near hotels"

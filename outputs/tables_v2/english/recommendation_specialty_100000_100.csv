@@ -1,0 +1,6 @@
+﻿district,suitability,saturation,existing_cafes,expected_cafes,estimated_annual_rent_sar,rent_source,top_reasons
+Al-Rawdah,1.0,balanced,216,212.2,98000,REGA (district),"density of restaurants and food outlets around it, near hotels, near offices"
+Al-Salamah,1.0,balanced,180,202.1,83000,REGA (district),"density of restaurants and food outlets around it, near hotels, near offices"
+Al-Zahra,0.99,high,192,150.6,77000,REGA (district),"density of restaurants and food outlets around it, near malls, near hotels"
+Ash Sharafiyah,0.99,low,64,83.0,76000,REGA (district),"density of restaurants and food outlets around it, near hotels, near offices"
+Al Naeem,0.99,balanced,115,97.0,87000,REGA (district),"density of restaurants and food outlets around it, near hotels, near a major road"
