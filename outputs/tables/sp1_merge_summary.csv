@@ -1,0 +1,17 @@
+step,n
+sp1 rows,672
+outside Jeddah bbox (dropped),6
+duplicate coordinates (dropped),63
+rent: zero recoded to missing,325
+shop_area: zero recoded to missing,325
+traffic: zero recoded to missing,442
+speed_kmh: zero recoded to missing,442
+no district polygon,1
+matched to open layer (<= 50 m),80
+new cafés added from SP1,523
+manual decisions applied (yes / no),7 / 22
+still flagged for manual check (<= 15 m),0
+combined layer cafés,1565
+combined: with rating/reviews,601
+districts with SP1 rent,29
+districts with SP1 traffic,15
