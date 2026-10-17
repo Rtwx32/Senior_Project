@@ -22,7 +22,7 @@ from scipy.stats import spearmanr
 from sklearn.model_selection import GroupKFold
 from xgboost import XGBRegressor
 
-from config import CV_BLOCK_M, H3_RES, N_FOLDS, PROCESSED, SEED, TAB
+from config import CV_BLOCK_M, GRID, H3_RES, N_FOLDS, PROCESSED, SEED, TAB
 
 EXCLUDE = ("مطار", "ميناء", "صناعي", "صناعية", "حكومي", "عسكري", "المستودعات", "الخمرة")
 CELL_KM2 = h3.average_hexagon_area(H3_RES, unit="km^2")
@@ -31,7 +31,7 @@ CELL_KM2 = h3.average_hexagon_area(H3_RES, unit="km^2")
 def decay_W():
     import importlib
     feat = importlib.import_module("04_features")
-    g = pd.read_parquet(PROCESSED / "grid.parquet")
+    g = pd.read_parquet(GRID)
     return feat.decay_matrix(g[["x", "y"]].values), g
 
 

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from shapely import wkb
 
-from config import CRS_LL, CRS_M, FIG, INTERIM, PROCESSED, RAW, TAB
+from config import CAFES, CRS_LL, CRS_M, FIG, GRID, INTERIM, PROCESSED, RAW, TAB
 
 
 def base_ax(ax, dist):
@@ -17,12 +17,12 @@ def base_ax(ax, dist):
 
 def main():
     d = pd.read_parquet(PROCESSED / "opportunity.parquet")
-    g = pd.read_parquet(PROCESSED / "grid.parquet")[["h3", "x", "y"]]
+    g = pd.read_parquet(GRID)[["h3", "x", "y"]]
     d = d.merge(g, on="h3", suffixes=("", "_g"))
     dist = pd.read_parquet(RAW / "overture_districts_jeddah.parquet")
     dist = gpd.GeoDataFrame(dist[["name"]], geometry=dist.wkb.apply(lambda b: wkb.loads(bytes(b))),
                             crs=CRS_LL).to_crs(CRS_M)
-    cafes = pd.read_parquet(INTERIM / "cafes_open.parquet")
+    cafes = pd.read_parquet(CAFES)
     closed = pd.read_parquet(INTERIM / "cafes_closed.parquet")
     c = d[d.candidate]
 

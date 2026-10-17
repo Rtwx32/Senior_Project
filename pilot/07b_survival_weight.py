@@ -14,7 +14,7 @@ import pandas as pd
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score
 
-from config import H3_RES, INTERIM, PROCESSED, SEED, TAB
+from config import CAFES, H3_RES, INTERIM, PROCESSED, SEED, TAB
 
 val = importlib.import_module("07_validation")
 
@@ -22,7 +22,7 @@ val = importlib.import_module("07_validation")
 def main():
     d = pd.read_parquet(PROCESSED / "opportunity.parquet")
     idx = pd.Series(np.arange(len(d)), index=d.h3)
-    c = pd.read_parquet(INTERIM / "cafes_open.parquet")
+    c = pd.read_parquet(CAFES)
     cl = pd.read_parquet(INTERIM / "cafes_closed.parquet")
 
     def rows(df):

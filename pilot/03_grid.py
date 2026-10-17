@@ -11,7 +11,7 @@ import rasterio
 from shapely import wkb
 from shapely.geometry import Polygon
 
-from config import CRS_LL, CRS_M, H3_RES, PROCESSED, RAW
+from config import CRS_LL, CRS_M, GRID, H3_RES, RAW
 
 
 def districts():
@@ -81,7 +81,7 @@ def main():
     grid["elev_m"] = grid.h3.map(raster_to_cells(RAW / "cop_dem30_jeddah.tif", "mean", block=3,
                                                   nodata_to_zero=False))
     grid["candidate"] = grid["built_frac"] >= 0.10
-    grid.to_parquet(PROCESSED / "grid.parquet")
+    grid.to_parquet(GRID)
 
     area_km2 = len(grid) * h3.average_hexagon_area(H3_RES, unit="km^2")
     print(f"cells={len(grid):,}  area≈{area_km2:,.0f} km²  districts={grid.district.nunique()}")

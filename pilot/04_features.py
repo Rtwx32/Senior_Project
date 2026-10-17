@@ -17,7 +17,7 @@ from scipy import sparse
 from scipy.spatial import cKDTree
 from shapely import wkb
 
-from config import (CRS_LL, CRS_M, H3_RES, HUFF_BETA, INTERIM, PROCESSED, RAW,
+from config import (CAFES, CRS_LL, CRS_M, GRID, H3_RES, HUFF_BETA, PROCESSED, RAW,
                     TRADE_RADIUS_M, TRADE_SIGMA_M)
 
 POI_GROUPS = ["food_and_drink", "shopping", "services_and_business", "travel_and_transportation",
@@ -64,7 +64,7 @@ def nearest_dist(xy_grid, xy_pts):
 
 
 def main():
-    g = pd.read_parquet(PROCESSED / "grid.parquet")
+    g = pd.read_parquet(GRID)
     idx = pd.Index(g.h3)
     xy = g[["x", "y"]].values
     W = decay_matrix(xy)
@@ -126,12 +126,23 @@ def main():
     F["dist_sea"] = nearest_dist(xy, xy[sea])
 
     # --- café supply & labels ------------------------------------------------------------
-    c = pd.read_parquet(INTERIM / "cafes_open.parquet")
+    c = pd.read_parquet(CAFES)
     cc = cells_of(c.lat.values, c.lon.values)
     F["cafe_n"] = count_per_cell(idx, cc)
     F["y"] = (F["cafe_n"] > 0).astype(int)
     F["cafe_kde_excl"] = W0 @ F["cafe_n"].values               # neighbours only (Zhao-style variant)
     F["cafe_kde"] = W @ F["cafe_n"].values                      # supply term for the opportunity score
+
+    # competitor demand and quality from cafés with Google reviews/ratings (v2 layer only). Neighbours
+    # only (W0), like cafe_kde_excl: these are café-derived, so they stay out of the main model
+    # and are tested as their own variant in 05_model.py.
+    if "reviews" in c:
+        has = c["reviews"].notna().values
+        per_cell = lambda v: idx.map(pd.Series(v, index=cc[has]).groupby(level=0).sum()).fillna(0).values
+        n_rated = W0 @ per_cell(np.ones(has.sum()))
+        F["comp_reviews_ta"] = W0 @ per_cell(np.log1p(c.loc[has, "reviews"].values))
+        rating = (W0 @ per_cell(c.loc[has, "rating"].values)) / np.maximum(n_rated, 1e-9)
+        F["comp_rating_ta"] = np.where(n_rated > 0.05, rating, c.loc[has, "rating"].mean())
     early = c["created"].notna() & (c["created"] < "2022-01-01")
     late = c["created"].notna() & (c["created"] >= "2022-01-01")
     F["cafe_n_pre2022"] = count_per_cell(idx, cc[early.values])

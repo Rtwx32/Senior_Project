@@ -22,7 +22,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 from xgboost import XGBClassifier, XGBRegressor
 
-from config import H3_RES, HUFF_BETA, INTERIM, N_FOLDS, PROCESSED, SEED, TAB, TRADE_RADIUS_M
+from config import CAFES, H3_RES, HUFF_BETA, INTERIM, N_FOLDS, PROCESSED, SEED, TAB, TRADE_RADIUS_M
 
 feat = importlib.import_module("04_features")
 RNG = np.random.default_rng(SEED)
@@ -101,7 +101,7 @@ def main():
     # ---------- A. temporal back-test --------------------------------------------------
     y_pre = d["cafe_n_pre2022"].values.astype(float)
     S = scores_from(d, W, Wn, y_pre, feats, train, blocks[train])
-    c = pd.read_parquet(INTERIM / "cafes_open.parquet")
+    c = pd.read_parquet(CAFES)
     pre = c[c.created.notna() & (c.created < "2022-01-01")]
     xy = g[["x", "y"]].values
     S["huff"] = huff(xy, g["pop"].values, np.c_[pre.x, pre.y])

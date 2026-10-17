@@ -18,7 +18,7 @@ from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
 
-from config import H3_RES, INTERIM, PROCESSED, TAB
+from config import GRID, H3_RES, INTERIM, PROCESSED, TAB
 
 val = importlib.import_module("07_validation")
 rec = importlib.import_module("08_recommend")
@@ -31,7 +31,7 @@ def cell_counts(d, lat, lon):
 
 def main():
     d = pd.read_parquet(PROCESSED / "opportunity.parquet")
-    g = pd.read_parquet(PROCESSED / "grid.parquet")[["h3", "lat", "lon"]]
+    g = pd.read_parquet(GRID)[["h3", "lat", "lon"]]
     d = d.merge(g, on="h3", how="left")
     feats = json.load(open(PROCESSED / "feature_list.json"))["features"]
     o = pd.read_parquet(INTERIM / "cafes_open.parquet")
