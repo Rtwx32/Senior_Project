@@ -138,15 +138,22 @@ def match(sp, op):
 
 
 def apply_manual(sp, op):
-    """Team decisions on flagged pairs (pilot/inputs/sp1_manual_matches.csv): yes = same café."""
-    p = MANUAL
-    if not p.exists():
+    """Team decisions on flagged pairs (pilot/inputs/sp1_manual_matches.csv), keyed on the SP1 café
+    (name + coordinates), because open-layer names change when Foursquare and Overture records merge.
+    yes = the SP1 café already exists in the open layer, whatever its name there.
+    no  = different cafés; holds only while the nearest candidate is still the café that was judged."""
+    if not MANUAL.exists():
         return sp
-    m = pd.read_csv(p)
-    key = lambda a, b: (str(a).strip(), str(b).strip())
-    decided = {key(a, b): s for a, b, s in zip(m.sp1_name, m.open_name, m.same_cafe)}
-    open_name = [op.name.iat[i] if i >= 0 else None for i in sp.open_idx]
-    dec = pd.Series([decided.get(key(a, b)) for a, b in zip(sp.name, open_name)], index=sp.index)
+    m = pd.read_csv(MANUAL)
+    key = lambda n, la, lo: (str(n).strip(), round(float(la), 5), round(float(lo), 5))
+    decided = {key(n, la, lo): (s, str(o).strip()) for n, la, lo, s, o in
+               zip(m.sp1_name, m.lat, m.lon, m.same_cafe, m.open_name)}
+    open_name = [str(op.name.iat[i]).strip() if i >= 0 else None for i in sp.open_idx]
+    dec = []
+    for n, la, lo, cand, i in zip(sp.name, sp.lat, sp.lon, open_name, sp.open_idx):
+        s, judged = decided.get(key(n, la, lo), (None, None))
+        dec.append("yes" if s == "yes" and i >= 0 else "no" if s == "no" and cand == judged else None)
+    dec = pd.Series(dec, index=sp.index)
     sp.loc[dec.eq("yes"), "matched"] = True
     sp["manual"] = dec
     sp.loc[dec.notna(), "review_flag"] = False

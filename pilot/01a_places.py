@@ -60,20 +60,28 @@ def overture_places():
 
 
 def overture_districts():
-    """Neighbourhood polygons; names.primary is Arabic for Jeddah and matches the REGA spellings."""
+    """Neighbourhood polygons of Jeddah governorate; names.primary is Arabic and matches REGA spellings.
+
+    A district belongs to Jeddah when its interior point lies inside the 'محافظة جدة' county polygon
+    (146 districts, 1,757 km²). Filtering by BBOX instead keeps only the 128 districts that touch it
+    and drops outer districts such as بلدة ذهبان, المرسى and المحاميد."""
     out = RAW / "overture_districts_jeddah.parquet"
     if out.exists():
         return
     t = time.time()
+    near = "t.bbox.xmin <= 39.7 AND t.bbox.xmax >= 38.8 AND t.bbox.ymin <= 22.3 AND t.bbox.ymax >= 20.9"
     duck().execute(f"""
         COPY (
-          SELECT id, division_id, subtype,
-                 names.primary AS name, names.common['en'] AS name_en,
-                 ST_Area_Spheroid(ST_FlipCoordinates(geometry)) / 1e6 AS km2,
-                 ST_AsWKB(geometry) AS wkb
-          FROM read_parquet('{OV}/theme=divisions/type=division_area/*', hive_partitioning=1) t
-          WHERE {bbox_filter()} AND country = 'SA' AND subtype = 'neighborhood'
-            AND class = 'land'
+          WITH d AS (
+            SELECT id, division_id, subtype, names.primary AS name, names.common['en'] AS name_en, geometry
+            FROM read_parquet('{OV}/theme=divisions/type=division_area/*', hive_partitioning=1) t
+            WHERE {near} AND country = 'SA' AND class = 'land' AND subtype IN ('neighborhood', 'county'))
+          SELECT a.id, a.division_id, a.subtype, a.name, a.name_en,
+                 ST_Area_Spheroid(ST_FlipCoordinates(a.geometry)) / 1e6 AS km2,
+                 ST_AsWKB(a.geometry) AS wkb
+          FROM d a, d c
+          WHERE a.subtype = 'neighborhood' AND c.subtype = 'county' AND c.name = 'محافظة جدة'
+            AND ST_Within(ST_PointOnSurface(a.geometry), c.geometry)
         ) TO '{out.as_posix()}' (FORMAT parquet)""")
     print(f"overture districts saved in {time.time() - t:.0f}s")
 
