@@ -1,8 +1,16 @@
 .venv/
-data/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.tif
 *.parquet
+!data/**/*.tif
+!data/**/*.parquet
 !outputs/**
+
+# scratch downloads from portal probing
+data/raw/_*
+
+# Google Maps-derived cafe union: re-hosting conflicts with Google Maps terms
+# (see research_notes/.../legal_licensing.md); kept local only
+data/interim/cafes_google_union.parquet
