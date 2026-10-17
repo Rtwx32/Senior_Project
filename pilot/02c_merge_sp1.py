@@ -20,17 +20,16 @@ Outputs
   data/interim/district_features_sp1.csv        per-district rent / traffic / review aggregates
   outputs/tables/sp1_merge_summary.csv
 """
-import re
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-from rapidfuzz import fuzz
 from scipy.spatial import cKDTree
 from shapely import wkb
 
 from config import BBOX, CRS_LL, CRS_M, INTERIM, RAW, TAB
+from names import name_score
 
 MATCH_M = 50          # same café if within 50 m and names agree, or within SAME_M regardless of name
 SAME_M = 15
@@ -45,39 +44,6 @@ COLS = {"Cafe Name": "name", "Rating": "rating", "Review Count": "reviews", "Cat
         "avg_traffic_congestion": "traffic", "avg_speed_kmh": "speed_kmh",
         "district_population": "population_sp1", "success": "success_sp1",
         "success score": "success_score_sp1"}
-
-
-def norm_name(s):
-    s = str(s or "").lower()
-    s = re.sub(r"[إأآا]", "ا", s)
-    s = s.replace("ة", "ه").replace("ى", "ي")
-    s = re.sub(r"[^\w\s]", " ", s)
-    s = re.sub(r"\b(cafe|café|coffee|كافيه|كافي|كافية|كوفي|قهوة|قهوه|مقهى|مقهي|roastery|محمصة|محمصه)\b", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
-
-
-AR2LAT = str.maketrans({"ب": "b", "ت": "t", "ث": "s", "ج": "j", "ح": "h", "خ": "k", "د": "d", "ذ": "z", "ر": "r",
-                        "ز": "z", "س": "s", "ش": "s", "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "", "غ": "g",
-                        "ف": "f", "ق": "k", "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "ة": "h", "و": "",
-                        "ي": "", "ى": "", "ا": "", "أ": "", "إ": "", "آ": "", "ء": "", "ئ": "", "ؤ": ""})
-LAT2SKEL = str.maketrans({"c": "k", "q": "k", "x": "ks", "p": "b", "v": "f", "a": "", "e": "", "i": "",
-                          "o": "", "u": "", "y": "", "w": ""})
-
-
-def skeleton(s):
-    """Consonant skeleton shared by Arabic and Latin spellings: 'بيسك' and 'Basic' both give 'bsk'."""
-    s = norm_name(s)
-    s = re.sub(r"[ً-ْ]", "", s).translate(AR2LAT).translate(LAT2SKEL)
-    s = re.sub(r"(.)\1+", r"\1", s)          # 'starbucks' / 'ستاربكس' collapse doubled letters
-    return re.sub(r"[^a-z0-9 ]", "", s).strip()
-
-
-def name_score(a, b):
-    n1, n2 = norm_name(a), norm_name(b)
-    s1, s2 = skeleton(a), skeleton(b)
-    direct = fuzz.token_set_ratio(n1, n2) if n1 and n2 else 0
-    skel = fuzz.token_set_ratio(s1, s2) if len(s1) >= 2 and len(s2) >= 2 else 0
-    return max(direct, skel)
 
 
 def load_sp1():
@@ -116,7 +82,9 @@ def open_layer():
     else:
         o = pd.read_csv(INTERIM / "cafes_overture_open_dedup.csv")
         print(f"open layer: Overture only, Foursquare missing ({len(o):,})")
-    return o[["name", "lon", "lat", "sources"]].reset_index(drop=True)
+    if "created" not in o:
+        o["created"] = pd.NaT
+    return o[["name", "lon", "lat", "sources", "created"]].reset_index(drop=True)
 
 
 def match(sp, op):
@@ -160,6 +128,17 @@ def apply_manual(sp, op):
     return sp
 
 
+def dedupe_sp1(sp, log):
+    """SP1 lists some cafés twice with slightly different coordinates; keep the record with most reviews."""
+    sp = sp.sort_values("reviews", ascending=False).reset_index(drop=True)
+    tree, drop = cKDTree(np.c_[sp.x, sp.y]), set()
+    for i, j in sorted(tree.query_pairs(MATCH_M)):
+        if i not in drop and j not in drop and name_score(sp.name.iat[i], sp.name.iat[j]) >= MIN_RATIO:
+            drop.add(j)
+    log["duplicate names within 50 m (dropped)"] = len(drop)
+    return sp.drop(index=sorted(drop)).sort_values("sp1_id").reset_index(drop=True)
+
+
 def to_metric(df):
     g = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_LL)
     m = g.to_crs(CRS_M)
@@ -184,7 +163,7 @@ def district_features(sp):
 
 def main():
     sp, log = load_sp1()
-    sp = attach_districts(to_metric(sp))
+    sp = dedupe_sp1(attach_districts(to_metric(sp)), log)
     log["no district polygon"] = int(sp.district.isna().sum())
 
     op = to_metric(open_layer())
@@ -201,6 +180,7 @@ def main():
         op[c] = op.index.map(hit.set_index("open_idx")[c])
     new = sp[~sp.matched][["name", "lon", "lat", "x", "y", "rating", "reviews", "issues", "category"]].copy()
     new["source_layer"] = "sp1_google"
+    new["created"] = pd.NaT                                    # SP1 has no opening dates
     comb = pd.concat([op.drop(columns=["geometry", "sources"]), new], ignore_index=True)
     comb = attach_districts(gpd.GeoDataFrame(comb, geometry=gpd.points_from_xy(comb.lon, comb.lat), crs=CRS_LL))
     log["combined layer cafés"] = len(comb)

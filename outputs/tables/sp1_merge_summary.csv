@@ -6,12 +6,13 @@ rent: zero recoded to missing,325
 shop_area: zero recoded to missing,325
 traffic: zero recoded to missing,442
 speed_kmh: zero recoded to missing,442
+duplicate names within 50 m (dropped),5
 no district polygon,1
-matched to open layer (<= 50 m),149
-new cafés added from SP1,454
-manual decisions applied (yes / no),7 / 41
-still flagged for manual check (<= 15 m),0
-combined layer cafés,3878
-combined: with rating/reviews,602
+matched to open layer (<= 50 m),145
+new cafés added from SP1,453
+manual decisions applied (yes / no),7 / 38
+still flagged for manual check (<= 15 m),5
+combined layer cafés,3753
+combined: with rating/reviews,596
 districts with SP1 rent,29
 districts with SP1 traffic,15
