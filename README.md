@@ -35,6 +35,14 @@ Foursquare OS Places is gated on Hugging Face: accept its terms with your own ac
 token and set `HF_TOKEN` before running `01a_places.py` (see its docstring). Without the token the
 Overture and WorldPop files are still downloaded and step 2 waits for `fsq_places_jeddah.parquet`.
 
+## Database (Supabase)
+
+`supabase/migrations/` holds the PostgreSQL + PostGIS schema of the project database: districts, district
+rents, cafés, H3 cells with model outputs, district scores and an overview view, all read-only for the app.
+It can be pasted into the Supabase SQL editor, or applied by the Supabase GitHub integration.
+`db/load_supabase.py` fills the tables from the pipeline outputs; set `SUPABASE_DB_URL` in your own terminal
+first (see its docstring) and try `--dry-run` without it. Only open-data layers are loaded.
+
 ## Data and licences
 
 Overture Maps (CDLA-Permissive-2.0 / ODbL for roads, buildings, divisions), Foursquare OS Places (Apache-2.0),
