@@ -1,15 +1,26 @@
 """Shared paths and constants for the Jeddah café site-suitability pilot."""
+import os
 from pathlib import Path
+
+# Pipeline version, chosen with the PIPELINE_VERSION environment variable:
+#   v1 (default) open café layer (Overture + Foursquare), the pilot
+#   v2           open layer + SP1 Google cafés (02c_merge_sp1.py); results go to *_v2 folders
+VERSION = os.environ.get("PIPELINE_VERSION", "v1")
+_SUFFIX = "" if VERSION == "v1" else f"_{VERSION}"
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
-PROCESSED = ROOT / "data" / "processed"
-FIG = ROOT / "outputs" / "figures"
-TAB = ROOT / "outputs" / "tables"
-MAPS = ROOT / "outputs" / "maps"
-for p in (RAW, INTERIM, PROCESSED, FIG, TAB, MAPS):
+GRID = ROOT / "data" / "processed" / "grid.parquet"        # shared by all versions
+PROCESSED = ROOT / "data" / f"processed{_SUFFIX}"
+FIG = ROOT / "outputs" / f"figures{_SUFFIX}"
+TAB = ROOT / "outputs" / f"tables{_SUFFIX}"
+MAPS = ROOT / "outputs" / f"maps{_SUFFIX}"
+for p in (RAW, INTERIM, GRID.parent, PROCESSED, FIG, TAB, MAPS):
     p.mkdir(parents=True, exist_ok=True)
+
+# Café layer the model learns from
+CAFES = INTERIM / ("cafes_open.parquet" if VERSION == "v1" else "cafes_combined.parquet")
 
 # Jeddah bounding box (lon/lat) used for all open-data extracts
 BBOX = dict(xmin=39.05, ymin=21.25, xmax=39.35, ymax=21.85)

@@ -1,7 +1,121 @@
 district,shop_rent_sar_m2_year,source,period,note
-الروضة,899,REGA rei.rega.gov.sa dashboard (محل),Q1-Q2 2026,mean of 741 and 1057
-المحمدية,1262,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
-السامر,753,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
-الحرازات,393,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
-الصواري,518,REGA rei.rega.gov.sa dashboard (محل),Q3-2025 to Q2-2026,mean of 4 quarters
-__CITY__,684,REGA rei.rega.gov.sa dashboard (محل) Jeddah city,Q3-2025 to Q2-2026,fallback for districts not yet collected
+الحرازات,444,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1188 contracts
+الريان,686,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 351 contracts
+البحيرات,437,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 134 contracts
+الخليج,512,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 49 contracts
+القوس,338,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 167 contracts
+المرسلات,124,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 58 contracts
+العزيزية,866,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1919 contracts
+البوادي,979,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 2330 contracts
+المحاميد,393,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 188 contracts
+القوزين,753,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 146 contracts
+الهدا,521,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 342 contracts
+مطار الملك عبدالعزيز,565,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 71 contracts
+الصناعية,1209,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 72 contracts
+المنتزة,383,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 171 contracts
+الأمير عبدالمجيد,858,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 473 contracts
+المنتزهات,573,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 702 contracts
+الجوهرة,854,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 723 contracts
+مريخ,766,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 715 contracts
+قباء,450,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 65 contracts
+الفنار,364,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 104 contracts
+الروابي,532,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1081 contracts
+الكوثر,679,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 240 contracts
+المروة,812,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1753 contracts
+النزهة,962,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1892 contracts
+البشائر,493,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 267 contracts
+المحجر,415,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 3830 contracts
+الحمراء,797,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 557 contracts
+السرورية,137,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 629 contracts
+الصفحة,394,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 24 contracts
+بلدة ذهبان,366,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 149 contracts
+الخمرة,492,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 455 contracts
+الواحة,862,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 677 contracts
+الزهراء,774,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 2007 contracts
+الضاحية,827,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 57 contracts
+الصحيفة,1176,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 134 contracts
+الرغامة,594,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1153 contracts
+المنارات,436,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 81 contracts
+السلامة,831,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1689 contracts
+الرحمانية,850,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 274 contracts
+الساحل,545,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 236 contracts
+البلد,1507,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 4251 contracts
+القرينية,681,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1093 contracts
+النهضة,800,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 542 contracts
+بترومين,475,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 61 contracts
+الصفاء,933,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 3683 contracts
+أم السلم,547,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 378 contracts
+الرويس,628,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 806 contracts
+أبحر الجنوبية,532,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 342 contracts
+النسيم,1046,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 655 contracts
+الفلاح,598,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 584 contracts
+الرحاب,652,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 833 contracts
+الفردوس,579,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 119 contracts
+بني مالك,682,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 873 contracts
+بريمان,399,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 367 contracts
+الشفاء,387,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 81 contracts
+المحمدية,1328,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 338 contracts
+الياقوت,613,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 581 contracts
+مدائن الفهد,973,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 687 contracts
+الأندلس,781,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 185 contracts
+الأمواج,522,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 144 contracts
+الأمير فواز الجنوبى,771,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 373 contracts
+كتانة,392,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 70 contracts
+الأصالة,1116,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 171 contracts
+مشرفة,750,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 2154 contracts
+الربوة,710,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1401 contracts
+الأمير فواز الشمالى,598,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 49 contracts
+العدل,580,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 126 contracts
+السروات,434,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 64 contracts
+الفاروق,702,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 133 contracts
+البغدادية الشرقية,1010,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 729 contracts
+الأجواد,547,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 695 contracts
+غليل,703,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 912 contracts
+الفضيلة,607,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 549 contracts
+الفيصلية,765,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 4069 contracts
+السنابل,765,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 861 contracts
+الكندرة,1035,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 43 contracts
+الفروسية,386,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 638 contracts
+النزلة اليمانية,403,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 215 contracts
+الثغر,837,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 521 contracts
+الهنداوية,812,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 740 contracts
+المرسى,700,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 39 contracts
+الأجاويد,788,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 953 contracts
+أم حبلين الغربية,736,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 48 contracts
+القريات,810,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 100 contracts
+المرجان,819,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 196 contracts
+جامعة الملك عبدالعزيز,864,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 90 contracts
+الورود,1127,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 228 contracts
+الشرفية,761,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1630 contracts
+الفيحاء,1202,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1374 contracts
+النزلة الشرقية,448,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 316 contracts
+الوادي,335,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 65 contracts
+طيبة,632,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1208 contracts
+الرياض,492,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 850 contracts
+البساتين,916,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 306 contracts
+الزمرد,423,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 252 contracts
+الجامعة,557,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1409 contracts
+الشروق,615,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 91 contracts
+السامر,847,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1196 contracts
+الحمدانية,857,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1601 contracts
+الشراع,558,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 682 contracts
+العمارية,796,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 703 contracts
+النعيم,874,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 706 contracts
+النخيل,479,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 351 contracts
+البغدادية الغربية,987,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 1007 contracts
+النور,481,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 106 contracts
+السليمانية,822,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 377 contracts
+الروضة,978,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 857 contracts
+الفضل,497,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 33 contracts
+الشاطئ,1861,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 368 contracts
+الصالحية,637,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 622 contracts
+أبحر الشمالية,828,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 366 contracts
+الصواري,569,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 372 contracts
+الوفاء,502,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 322 contracts
+اللؤلؤ,425,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 128 contracts
+المنار,902,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 599 contracts
+الصفوة,222,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 73 contracts
+الخالدية,1170,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 352 contracts
+الأصيل,1615,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 416 contracts
+الغولاء,261,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 71 contracts
+__CITY__,776,REGA rei.rega.gov.sa detailed indicator (تجاري/محل) Jeddah city,Q4-2025 to Q3-2026,"deal-weighted city mean per quarter, averaged over 4 quarters; fallback for districts without enough contracts"

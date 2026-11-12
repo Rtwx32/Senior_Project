@@ -3,5 +3,5 @@ overture,open,1125
 fsq,open,3620
 fsq,stale,2092
 fsq,closed,246
-merged,open (deduplicated),3424
-merged,closed (validation set),118
+merged,open (deduplicated),3300
+merged,closed (validation set),121

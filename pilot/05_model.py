@@ -26,14 +26,15 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from xgboost import XGBClassifier
 
-from config import CV_BLOCK_M, FIG, N_FOLDS, PROCESSED, SEED, TAB
+from config import CV_BLOCK_M, FIG, GRID, N_FOLDS, PROCESSED, SEED, TAB
 
+COMP = ["comp_reviews_ta", "comp_rating_ta"]      # competitor reviews/rating (v2 layer only)
 DROP = {"h3", "y", "cafe_n", "cafe_kde", "cafe_kde_excl", "cafe_n_pre2022", "cafe_n_post2022",
-        "cafe_n_undated", "huff_capture"}
+        "cafe_n_undated", "huff_capture", *COMP}
 
 
 def load():
-    g = pd.read_parquet(PROCESSED / "grid.parquet")
+    g = pd.read_parquet(GRID)
     f = pd.read_parquet(PROCESSED / "features.parquet")
     d = g[["h3", "district", "x", "y", "candidate"]].merge(f, on="h3", suffixes=("_m", ""))
     d = d.rename(columns={"y_m": "ym"}) if "y_m" in d else d
@@ -74,13 +75,16 @@ def main():
     y = train["y"].values
     feats_A = [c for c in d.columns if c not in DROP | {"district", "x", "ym", "candidate", "block"}]
     feats_B = feats_A + ["cafe_kde_excl"]
+    variants = [("A_surroundings", feats_A), ("B_zhao_style", feats_B)]
+    if all(c in d for c in COMP):                  # C: A + competitor reviews/rating around the cell
+        variants.append(("C_competitors", feats_A + COMP))
     pos_w = (y == 0).sum() / (y == 1).sum()
     print(f"training cells={len(train):,} positives={y.sum():,} ({y.mean():.1%}); features A={len(feats_A)}")
 
     rand = list(StratifiedKFold(N_FOLDS, shuffle=True, random_state=SEED).split(train, y))
     spat = list(GroupKFold(N_FOLDS).split(train, y, groups=train["block"]))
     rows, oofs = [], {}
-    for vname, feats in [("A_surroundings", feats_A), ("B_zhao_style", feats_B)]:
+    for vname, feats in variants:
         X = train[feats].values.astype("float64")
         for mname, model in models(pos_w).items():
             for cvname, splits in [("random", rand), ("spatial_4km", spat)]:

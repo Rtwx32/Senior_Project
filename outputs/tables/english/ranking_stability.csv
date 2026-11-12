@@ -1,0 +1,5 @@
+﻿variant,spearman_vs_O_zhao,top10_overlap
+O_rank_w0.5,0.9458546809501632,7
+O_rank_w1.0,0.1574788741765919,0
+O_rank_w1.5,-0.3647115576552,0
+H_norm,-0.5821411936921952,0

@@ -19,6 +19,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 
 | Step | Script | Output |
 |---|---|---|
+| 1a | `01a_places.py` | Overture places + district polygons, WorldPop 2025 national file, Foursquare OS Places (needs `HF_TOKEN`) (`data/raw/`) |
 | 1 | `01_acquire.py` | Overture roads/buildings, ESA WorldCover, Copernicus DEM, WorldPop crop (`data/raw/`) |
 | 2 | `02_cafes.py` | deduplicated open café layer + closed-café validation set |
 | 3 | `03_grid.py` | H3 res-9 grid with built-up share, population, elevation |
@@ -30,8 +31,17 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 9 | `09_nlp_feasibility.py` | Arabic aspect/sentiment benchmark |
 | 10 | `10_figures.py` | report figures |
 
-Places (Overture, Foursquare OS Places) and district polygons were pre-extracted with DuckDB
-(see `01_acquire.py` docstring); copy them into `data/raw/` before step 2.
+Foursquare OS Places is gated on Hugging Face: accept its terms with your own account, create a read
+token and set `HF_TOKEN` before running `01a_places.py` (see its docstring). Without the token the
+Overture and WorldPop files are still downloaded and step 2 waits for `fsq_places_jeddah.parquet`.
+
+## Database (Supabase)
+
+`supabase/migrations/` holds the PostgreSQL + PostGIS schema of the project database: districts, district
+rents, cafés, H3 cells with model outputs, district scores and an overview view, all read-only for the app.
+It can be pasted into the Supabase SQL editor, or applied by the Supabase GitHub integration.
+`db/load_supabase.py` fills the tables from the pipeline outputs; set `SUPABASE_DB_URL` in your own terminal
+first (see its docstring) and try `--dry-run` without it. Only open-data layers are loaded.
 
 ## Data and licences
 

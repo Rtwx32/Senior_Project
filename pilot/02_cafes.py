@@ -10,24 +10,15 @@ import re
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-from rapidfuzz import fuzz
 from scipy.spatial import cKDTree
 
 from config import CRS_LL, CRS_M, INTERIM, RAW, TAB
+from names import name_score
 
 OV_CATS = {"coffee_shop", "cafe", "tea_room", "coffee_roastery"}
 FSQ_CATS = ("Café", "Coffee Shop", "Tea Room", "Cafe, Coffee, and Tea House", "Coffee Roaster")
 FRESH_SINCE = pd.Timestamp("2024-01-01")
 NOT_CAFE = re.compile(r"(مطعم|restaurant|بوفيه|بقالة|سوبر ?ماركت|supermarket|hotel|فندق|حلويات|bakery|مخبز)", re.I)
-
-
-def norm_name(s):
-    s = str(s or "").lower()
-    s = re.sub(r"[إأآا]", "ا", s)
-    s = s.replace("ة", "ه").replace("ى", "ي")
-    s = re.sub(r"[^\w\s]", " ", s)
-    s = re.sub(r"\b(cafe|café|coffee|كافيه|كافي|كوفي|قهوة|قهوه|مقهى|مقهي|roastery|محمصة|محمصه)\b", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
 
 
 def overture_cafes():
@@ -58,12 +49,12 @@ def fsq_cafes():
     return d[["id", "name", "lon", "lat", "status", "source", "created", "confidence", "date_closed"]]
 
 
-def dedupe(df, r_same=12.0, r_name=40.0, min_ratio=70):
+def dedupe(df, r_same=12.0, r_name=50.0, min_ratio=70):
     """Greedy spatial-name clustering: points within r_same metres are merged;
-    points within r_name metres are merged when their normalised names match."""
+    points within r_name metres are merged when their names match, in Arabic or Latin (names.py)."""
     g = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df.lon, df.lat), crs=CRS_LL).to_crs(CRS_M)
     xy = np.c_[g.geometry.x, g.geometry.y]
-    names = df["name"].map(norm_name).values
+    names = df["name"].values
     parent = np.arange(len(df))
 
     def find(i):
@@ -75,7 +66,7 @@ def dedupe(df, r_same=12.0, r_name=40.0, min_ratio=70):
     tree = cKDTree(xy)
     for i, j in tree.query_pairs(r_name):
         d = np.hypot(*(xy[i] - xy[j]))
-        same = d <= r_same or (names[i] and names[j] and fuzz.token_set_ratio(names[i], names[j]) >= min_ratio)
+        same = d <= r_same or name_score(names[i], names[j]) >= min_ratio
         if same:
             parent[find(i)] = find(j)
     df = df.copy()

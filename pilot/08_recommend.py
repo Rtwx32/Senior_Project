@@ -16,7 +16,7 @@ import shap
 from shapely import wkb
 from xgboost import XGBClassifier
 
-from config import CRS_LL, MAPS, PROCESSED, RAW, ROOT, TAB
+from config import CRS_LL, GRID, MAPS, PROCESSED, RAW, ROOT, TAB
 
 EXCLUDE = ("مطار", "ميناء", "صناعي", "صناعية", "حكومي", "عسكري", "المستودعات", "الخمرة")
 AR = {
@@ -52,7 +52,7 @@ def district_table(d):
 
 def main(budget, area, ctype, region):
     d = pd.read_parquet(PROCESSED / "opportunity.parquet")          # already holds all features
-    g = pd.read_parquet(PROCESSED / "grid.parquet")[["h3", "lat", "lon"]]
+    g = pd.read_parquet(GRID)[["h3", "lat", "lon"]]
     d = d.merge(g, on="h3", how="left")
     t = district_table(d)
 
