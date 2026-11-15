@@ -12,3 +12,8 @@ __pycache__/
 data/raw/_main.js
 data/raw/_od.html
 data/raw/_try.bin
+
+# sensitivity runs (13_sensitivity.py rebuilds these; their result tables in outputs/ are kept)
+data/processed_*_res*/
+data/processed_*_sigma*/
+data/processed/grid_res*.parquet

@@ -191,7 +191,12 @@ def main():
     keep = ["place_id", "rating", "reviews", "category", "popular_mean", "popular_peak"]
     op = op.join(hit.set_index("dst_idx")[keep])
     op["source_layer"] = np.where(op.place_id.notna(), "open+google:", "open:") + op.sources.astype(str)
-    op = op.drop(index=sorted(gone))
+    # reverse direction: the matching above pairs each Google café with one open café, so a second
+    # open-data record of the same café (same name within MATCH_M of a Google café) stays behind; drop it
+    rest = op[op.place_id.isna() & ~op.index.isin(gone)]
+    dup = rest.index[best_match(rest, g_open).dst_idx.values >= 0]
+    log["open-data duplicates of a Google café (dropped)"] = len(dup)
+    op = op.drop(index=sorted(gone | set(dup)))
     new = g_open[mo.dst_idx.values < 0][["name", "lon", "lat", "x", "y"] + keep].copy()
     new["source_layer"] = "google_t0"
     new["created"] = pd.NaT

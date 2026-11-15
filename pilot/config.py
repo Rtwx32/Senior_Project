@@ -7,12 +7,20 @@ from pathlib import Path
 #   v2           open layer + SP1 Google cafés (02c_merge_sp1.py); results go to *_v2 folders
 #   v3           open layer + Google t0 scan, Apify A1/A2 (02b_merge_google.py); results go to *_v3 folders
 VERSION = os.environ.get("PIPELINE_VERSION", "v1")
-_SUFFIX = "" if VERSION == "v1" else f"_{VERSION}"
+
+# Analysis grid: H3 resolution 9 (~0.105 km² per cell, ~174 m edge) and trade-area decay σ (m).
+# Both can be changed through the environment for the sensitivity runs (13_sensitivity.py); a
+# non-default value gets its own grid file and output folders, e.g. tables_v3_res8, tables_v3_sigma750.
+H3_RES = int(os.environ.get("H3_RES", 9))
+TRADE_SIGMA_M = float(os.environ.get("TRADE_SIGMA_M", 1000))   # Gaussian distance-decay sigma
+_GRID_TAG = "" if H3_RES == 9 else f"_res{H3_RES}"
+_SUFFIX = ("" if VERSION == "v1" else f"_{VERSION}") + _GRID_TAG + (
+    "" if TRADE_SIGMA_M == 1000 else f"_sigma{int(TRADE_SIGMA_M)}")
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"
-GRID = ROOT / "data" / "processed" / "grid.parquet"        # shared by all versions
+GRID = ROOT / "data" / "processed" / f"grid{_GRID_TAG}.parquet"   # shared by all versions
 PROCESSED = ROOT / "data" / f"processed{_SUFFIX}"
 FIG = ROOT / "outputs" / f"figures{_SUFFIX}"
 TAB = ROOT / "outputs" / f"tables{_SUFFIX}"
@@ -33,16 +41,12 @@ BBOX = dict(xmin=39.05, ymin=21.25, xmax=39.35, ymax=21.85)
 CRS_M = "EPSG:32637"
 CRS_LL = "EPSG:4326"
 
-# Analysis grid: H3 resolution 9 (~0.105 km² per cell, ~174 m edge)
-H3_RES = 9
-
 # Overture release used for every Overture extract (pinned for reproducibility)
 OVERTURE_RELEASE = "2026-09-23.1"
 
 # Kernel bandwidth (m) for café kernel density and trade-area decay
 KDE_BANDWIDTH_M = 1000
-TRADE_SIGMA_M = 1000          # Gaussian distance-decay sigma for trade-area features
-TRADE_RADIUS_M = 3000         # truncation radius for trade-area / Huff sums
+TRADE_RADIUS_M = 3 * TRADE_SIGMA_M   # truncation radius for trade-area / Huff sums (3 km at σ = 1 km)
 HUFF_BETA = 2.0               # distance-decay exponent (gravity model)
 
 # Spatial cross-validation block size (m)

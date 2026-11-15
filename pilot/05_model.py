@@ -102,8 +102,11 @@ def main():
 
     # --- Zhao et al. (2025) protocol replication: 1:1 random negatives, 70/30 random split, RF
     rng = np.random.default_rng(SEED)
-    pos = train[train.y == 1]
-    neg = train[train.y == 0].sample(len(pos), random_state=SEED)
+    pos, neg = train[train.y == 1], train[train.y == 0]
+    n_bal = min(len(pos), len(neg))          # coarse grids (res 8) can have more positive than negative cells
+    if n_bal < len(pos):
+        pos = pos.sample(n_bal, random_state=SEED)
+    neg = neg.sample(n_bal, random_state=SEED)
     bal = pd.concat([pos, neg])
     zres = {}
     for vname, feats in [("A_surroundings", feats_A), ("B_zhao_style", feats_B)]:

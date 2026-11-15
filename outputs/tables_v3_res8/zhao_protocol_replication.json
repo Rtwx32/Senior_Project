@@ -1,0 +1,12 @@
+{
+  "A_surroundings": {
+    "accuracy": 0.8117647058823529,
+    "roc_auc": 0.8814186851211073,
+    "train_accuracy": 0.9911616161616161
+  },
+  "B_zhao_style": {
+    "accuracy": 0.8117647058823529,
+    "roc_auc": 0.8878200692041522,
+    "train_accuracy": 0.9873737373737373
+  }
+}
