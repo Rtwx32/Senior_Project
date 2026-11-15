@@ -7,6 +7,9 @@ model's output (blind labelling), otherwise the accuracy we report would be meas
   python 16_review_labels.py make      build the two labelling workbooks and the answer key (fixed seed). The key
                                        (stars, café) is git-ignored so labellers cannot see the stars;
                                        re-running make rebuilds it and never overwrites a workbook
+  python 16_review_labels.py import <review_labels_export.csv>
+                                       write labels saved from the keyboard labelling page into the main workbook
+                                       (main aspect + sentiment in C/D, further aspects in F "جوانب إضافية")
   python 16_review_labels.py collect   read the filled workbooks back, report kappa, write the labelled file
 
 Sample (make):
@@ -164,8 +167,9 @@ def cohen_kappa(a, b):
 
 def read_labels(name):
     ws = load_workbook(OUT_DIR / name, data_only=True)["التصنيف"]
-    lab = pd.DataFrame([dict(review_id=rid, aspect=asp, sentiment=sen, note=note)
-                        for rid, _, asp, sen, note in ws.iter_rows(min_row=2, values_only=True) if rid])
+    lab = pd.DataFrame([dict(review_id=r[0], aspect=r[2], sentiment=r[3], note=r[4],
+                             extra=r[5] if len(r) > 5 else None)
+                        for r in ws.iter_rows(min_row=2, values_only=True) if r[0]])
     empty = (lab.aspect.isna() | lab.sentiment.isna()).sum()
     print(f"{name}: {len(lab) - empty} of {len(lab)} rows labelled")
     return lab.dropna(subset=["aspect", "sentiment"])
@@ -182,10 +186,49 @@ def collect():
               f"sentiment {cohen_kappa(pair.sentiment_1, pair.sentiment_2):.2f} (target >= 0.6)")
     else:
         print("agreement NOT measured: nobody has filled the agreement file yet (the plan asks for kappa >= 0.6)")
-    out = main[["review_id", "text", "aspect", "sentiment", "stars", "cafe"]]
+    out = main[["review_id", "text", "aspect", "sentiment", "extra", "note", "stars", "cafe"]].rename(
+        columns={"extra": "extra_aspects"})
     out.to_csv(LABELLED, index=False, encoding="utf-8-sig")
-    print(f"{len(out)} labelled reviews -> {LABELLED}  ({(out.aspect == 'أخرى').sum()} marked أخرى)")
+    print(f"{len(out)} labelled reviews -> {LABELLED}  ({(out.aspect == 'أخرى').sum()} marked أخرى, "
+          f"{out.extra_aspects.notna().sum()} with more than one aspect)")
+
+
+def import_page(csv_path, name=MAIN_FILE):
+    """Write labels saved from the keyboard labelling page (review_labels_export.csv) into a workbook.
+    Column C/D keep the MAIN aspect and its sentiment (the first one chosen; used for scoring the model);
+    column F holds any further aspects as 'aspect:sentiment' separated by '؛'."""
+    exp = pd.read_csv(csv_path, dtype=str, encoding="utf-8-sig").fillna("")
+    bad = exp[(exp.aspect != "") & (~exp.aspect.isin(ASPECTS) | ~exp.sentiment.isin(SENTIMENTS))]
+    if len(bad):
+        sys.exit(f"unexpected labels in {csv_path}: {bad.head().to_dict('records')}")
+    by_id = exp.set_index("review_id")
+    path = OUT_DIR / name
+    wb = load_workbook(path)
+    ws = wb["التصنيف"]
+    if ws.cell(1, 6).value is None:
+        ws.cell(1, 6, "جوانب إضافية")
+        ws.cell(1, 6).font = ws.cell(1, 5).font.copy()
+        ws.cell(1, 6).fill = ws.cell(1, 5).fill.copy()
+        ws.cell(1, 6).alignment = ws.cell(1, 5).alignment.copy()
+        ws.column_dimensions["F"].width = 34
+    n = 0
+    for r in range(2, ws.max_row + 1):
+        rid = ws.cell(r, 1).value
+        if rid not in by_id.index or not by_id.at[rid, "aspect"]:
+            continue
+        x = by_id.loc[rid]
+        ws.cell(r, 3, x.aspect)
+        ws.cell(r, 4, x.sentiment)
+        ws.cell(r, 5, x.note or None)
+        ws.cell(r, 6, x.extra or None)
+        n += 1
+    wb.save(path)
+    print(f"{n} labelled rows written to {path}")
 
 
 if __name__ == "__main__":
-    {"make": make, "collect": collect}[sys.argv[1] if len(sys.argv) > 1 else "make"]()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "make"
+    if cmd == "import":
+        import_page(sys.argv[2])
+    else:
+        {"make": make, "collect": collect}[cmd]()
