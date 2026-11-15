@@ -36,6 +36,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 13 | `13_sensitivity.py` | v3: reruns 03–06 at H3 resolution 8 and σ = 0.75 / 1.5 km; spatial AUC and top-10 district stability |
 | 14 | `14_completeness.py` | v3: coverage against the May 2026 survey, open data vs Google, Starbucks, capped A2 searches |
 | 15 | `15_reviews_mvp.py` | MVP demo review layer: the team's real reviews where cafés match, **synthetic** reviews (labelled `is_synthetic`, `source = synthetic`) for all other cafés — demo only, never for report results |
+| 16 | `16_review_labels.py make` / `collect` | blind manual labelling of 300 Jeddah reviews (aspect + sentiment): 20 workbooks in `data/interim/review_labels/` (15 reviews each + 3 shared for Cohen's κ); `collect` reports κ and writes `data/interim/jeddah_reviews_labeled.csv` |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan
