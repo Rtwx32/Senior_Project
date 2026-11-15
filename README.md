@@ -22,6 +22,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 1a | `01a_places.py` | Overture places + district polygons, WorldPop 2025 national file, Foursquare OS Places (needs `HF_TOKEN`) (`data/raw/`) |
 | 1 | `01_acquire.py` | Overture roads/buildings, ESA WorldCover, Copernicus DEM, WorldPop crop (`data/raw/`) |
 | 2 | `02_cafes.py` | deduplicated open café layer + closed-café validation set |
+| 2b | `02b_merge_google.py` | v3 layer: open layer + Google t0 scan (Apify A1/A2 in `data/raw/google_t0/`), Google closures added to the closure set, scan-coverage table |
 | 3 | `03_grid.py` | H3 res-9 grid with built-up share, population, elevation |
 | 4 | `04_features.py` | trade-area features, POI densities, distances, Huff capture, labels |
 | 5 | `05_model.py` | model comparison (random vs spatial CV), Zhao-protocol replication, SHAP |
@@ -30,6 +31,10 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 8 | `08_recommend.py --budget 100000 --area 100 --type specialty` | top-5 districts + map |
 | 9 | `09_nlp_feasibility.py` | Arabic aspect/sentiment benchmark |
 | 10 | `10_figures.py` | report figures |
+
+Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
+`v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan
+(`02b_merge_google.py`). Steps 04 onwards read the matching café layer and write to `*_v2` / `*_v3` folders.
 
 Foursquare OS Places is gated on Hugging Face: accept its terms with your own account, create a read
 token and set `HF_TOKEN` before running `01a_places.py` (see its docstring). Without the token the
@@ -48,4 +53,4 @@ first (see its docstring) and try `--dry-run` without it. Only open-data layers 
 Overture Maps (CDLA-Permissive-2.0 / ODbL for roads, buildings, divisions), Foursquare OS Places (Apache-2.0),
 WorldPop 2025 (CC BY 4.0), ESA WorldCover 2021 (CC BY 4.0), Copernicus DEM GLO-30,
 REGA rental indicators (Saudi Open Data licence), Al-Dossari (2025) Arabic café reviews (CC BY 4.0).
-No Google Maps content is used in training or validation.
+Pipeline v1 uses no Google Maps content; v2 and v3 add Google Maps cafés collected by the team (SP1, Apify t0 scan).

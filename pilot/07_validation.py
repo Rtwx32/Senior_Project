@@ -22,7 +22,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 from xgboost import XGBClassifier, XGBRegressor
 
-from config import CAFES, H3_RES, HUFF_BETA, INTERIM, N_FOLDS, PROCESSED, SEED, TAB, TRADE_RADIUS_M
+from config import CAFES, CLOSED, H3_RES, HUFF_BETA, N_FOLDS, PROCESSED, SEED, TAB, TRADE_RADIUS_M
 
 feat = importlib.import_module("04_features")
 RNG = np.random.default_rng(SEED)
@@ -119,7 +119,7 @@ def main():
     print(tdf.round(3).to_string(index=False))
 
     # ---------- B. closure test ------------------------------------------------------------
-    closed = pd.read_parquet(INTERIM / "cafes_closed.parquet")
+    closed = pd.read_parquet(CLOSED)
     idx = pd.Series(np.arange(len(d)), index=d.h3)
 
     def cell_rows(df):

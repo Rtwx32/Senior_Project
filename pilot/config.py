@@ -5,6 +5,7 @@ from pathlib import Path
 # Pipeline version, chosen with the PIPELINE_VERSION environment variable:
 #   v1 (default) open café layer (Overture + Foursquare), the pilot
 #   v2           open layer + SP1 Google cafés (02c_merge_sp1.py); results go to *_v2 folders
+#   v3           open layer + Google t0 scan, Apify A1/A2 (02b_merge_google.py); results go to *_v3 folders
 VERSION = os.environ.get("PIPELINE_VERSION", "v1")
 _SUFFIX = "" if VERSION == "v1" else f"_{VERSION}"
 
@@ -20,7 +21,10 @@ for p in (RAW, INTERIM, GRID.parent, PROCESSED, FIG, TAB, MAPS):
     p.mkdir(parents=True, exist_ok=True)
 
 # Café layer the model learns from
-CAFES = INTERIM / ("cafes_open.parquet" if VERSION == "v1" else "cafes_combined.parquet")
+CAFES = INTERIM / {"v1": "cafes_open.parquet", "v2": "cafes_combined.parquet",
+                   "v3": "cafes_google.parquet"}[VERSION]
+# Closed cafés for the closure test: Foursquare (02_cafes.py); v3 adds Google A1 closures
+CLOSED = INTERIM / ("cafes_closed_google.parquet" if VERSION == "v3" else "cafes_closed.parquet")
 
 # Jeddah bounding box (lon/lat) used for all open-data extracts
 BBOX = dict(xmin=39.05, ymin=21.25, xmax=39.35, ymax=21.85)

@@ -1,0 +1,34 @@
+﻿file,member,task,search,places,likely_capped
+A1_part2_2026-11-08.json,superAsiim,A1,place IDs,637,
+A1_part3_2026-11-08.json,superAsiim,A1,place IDs,637,
+A1_part4_2026-11-08.json,superAsiim,A1,place IDs,637,
+A2_region1_A_2026-11-08.json,superAsiim,A2,قهوة,600,True
+A2_region1_A_2026-11-08.json,superAsiim,A2,كافيه,600,True
+A2_region1_B_2026-11-08.json,superAsiim,A2,donut,400,True
+A2_region1_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
+A2_region1_B_2026-11-08.json,superAsiim,A2,كوفي,400,True
+A2_region2_A_2026-11-08.json,superAsiim,A2,كافيه,600,True
+A2_region2_A_2026-11-08.json,superAsiim,A2,قهوة,344,False
+A2_region2_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
+A2_region2_B_2026-11-08.json,superAsiim,A2,كوفي,343,False
+A2_region2_B_2026-11-08.json,superAsiim,A2,donut,257,False
+A2_region3_A_2026-11-08.json,superAsiim,A2,كافيه,500,True
+A2_region3_A_2026-11-08.json,superAsiim,A2,قهوة,286,False
+A2_region3_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
+A2_region3_B_2026-11-08.json,superAsiim,A2,كوفي,295,False
+A2_region3_B_2026-11-08.json,superAsiim,A2,donut,175,False
+A2_region4_A_2026-11-08.json,superAsiim,A2,كافيه,499,False
+A2_region4_A_2026-11-08.json,superAsiim,A2,قهوة,351,False
+A2_region4_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
+A2_region4_B_2026-11-08.json,superAsiim,A2,كوفي,303,False
+A2_region4_B_2026-11-08.json,superAsiim,A2,donut,197,False
+A2_region5_A_2026-11-08.json,superAsiim,A2,كافيه,432,False
+A2_region5_A_2026-11-08.json,superAsiim,A2,قهوة,276,False
+A2_region5_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
+A2_region5_B_2026-11-08.json,superAsiim,A2,كوفي,265,False
+A2_region5_B_2026-11-08.json,superAsiim,A2,donut,200,False
+A2_region6_A_2026-11-08.json,superAsiim,A2,كافيه,495,False
+A2_region6_A_2026-11-08.json,superAsiim,A2,قهوة,268,False
+A2_region7_A_2026-11-08.json,superAsiim,A2,كافيه,370,False
+A2_region7_A_2026-11-08.json,superAsiim,A2,قهوة,276,False
+dataset_crawler-google-places_2026-11-07_10-55-41-766.json,superAsiim,A1,place IDs,681,

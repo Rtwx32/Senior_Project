@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from shapely import wkb
 
-from config import CAFES, CRS_LL, CRS_M, FIG, GRID, INTERIM, PROCESSED, RAW, TAB
+from config import CAFES, CLOSED, CRS_LL, CRS_M, FIG, GRID, PROCESSED, RAW, TAB
 
 
 def base_ax(ax, dist):
@@ -23,7 +23,7 @@ def main():
     dist = gpd.GeoDataFrame(dist[["name"]], geometry=dist.wkb.apply(lambda b: wkb.loads(bytes(b))),
                             crs=CRS_LL).to_crs(CRS_M)
     cafes = pd.read_parquet(CAFES)
-    closed = pd.read_parquet(INTERIM / "cafes_closed.parquet")
+    closed = pd.read_parquet(CLOSED)
     c = d[d.candidate]
 
     # 1. study area, cafés and closures

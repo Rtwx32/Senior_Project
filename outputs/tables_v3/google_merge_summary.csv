@@ -1,0 +1,24 @@
+﻿step,n
+Google records read (A1 + A2),13324
+  of which A1 (known place IDs),2592
+  of which A2 (city scan),10732
+unique place IDs,8000
+not a café by Google category (dropped),3201
+café outside Jeddah governorate (dropped),30
+Google cafés in Jeddah,4768
+  permanently closed,148
+  temporarily closed (left out of both sets),260
+Google: same café under two place IDs (dropped),103
+Google operating cafés (deduplicated),4257
+open layer cafés (02_cafes.py),3424
+Google operating matched to open layer,759
+Google operating new (not in open layer),3498
+open-layer cafés Google says are closed (removed),37
+v3 café layer,6885
+  with Google rating/reviews,4060
+  with popular times,1344
+  with an opening date (Foursquare),2948
+Google closures already in Foursquare closures,0
+Google closures with an operating same-name café within 50 m (dropped),5
+v3 closure set (Foursquare + Google),261
+A2 searches that probably hit the per-search cap,11
