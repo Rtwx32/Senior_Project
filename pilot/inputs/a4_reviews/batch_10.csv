@@ -1,401 +1,401 @@
 ﻿batch,row,place_id,name,district,maps_url
-10,1,ChIJB_13dADPwxUR-9uIuiP8__Y,شاي العسيري,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B3%D9%8A%D8%B1%D9%8A&query_place_id=ChIJB_13dADPwxUR-9uIuiP8__Y
-10,2,ChIJWzw6BfbPwxUR9tybnKTtJiQ,شاي حياة الزهراني,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D9%86%D9%8A&query_place_id=ChIJWzw6BfbPwxUR9tybnKTtJiQ
-10,3,ChIJLcwcByjPwxURjyawQzIrcK8,شاي رابح,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%B1%D8%A7%D8%A8%D8%AD&query_place_id=ChIJLcwcByjPwxURjyawQzIrcK8
-10,4,ChIJY2u0QgDPwxUR1C0ehOSG7eQ,شقفه - Shqaf,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%82%D9%81%D9%87%20-%20Shqaf&query_place_id=ChIJY2u0QgDPwxUR1C0ehOSG7eQ
-10,5,ChIJdUwzy2_PwxURUxxE4wIgaD4,صدف كافيه 2,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B5%D8%AF%D9%81%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%202&query_place_id=ChIJdUwzy2_PwxURUxxE4wIgaD4
-10,6,ChIJ_ez3LADPwxURRCvKXduSDgE,عنوان القهوة,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJ_ez3LADPwxURRCvKXduSDgE
-10,7,ChIJz9vRkWTPwxUR3uZtgES5G_M,غين-Gahyn,النسيم,https://www.google.com/maps/search/?api=1&query=%D8%BA%D9%8A%D9%86-Gahyn&query_place_id=ChIJz9vRkWTPwxUR3uZtgES5G_M
-10,8,ChIJtVFSqM7PwxURcVIwBdZ-_f4,قمرة وشاهي,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%85%D8%B1%D8%A9%20%D9%88%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJtVFSqM7PwxURcVIwBdZ-_f4
-10,9,ChIJeRFcfv7RwxURqyrtIEeKfIY,قهوة النجوم النسيم,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85%20%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85&query_place_id=ChIJeRFcfv7RwxURqyrtIEeKfIY
-10,10,ChIJr9SbgDvPwxURZ3crDu309uE,قهوة سودانية ومديدة,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9%20%D9%88%D9%85%D8%AF%D9%8A%D8%AF%D8%A9&query_place_id=ChIJr9SbgDvPwxURZ3crDu309uE
-10,11,ChIJJ7bo3jnPwxURHfJAx-vdgN8,قهوة لوز,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D9%84%D9%88%D8%B2&query_place_id=ChIJJ7bo3jnPwxURHfJAx-vdgN8
-10,12,ChIJr0EydwDPwxURrMNtgtmja4Y,كافتيريا الهنا,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7%20%D8%A7%D9%84%D9%87%D9%86%D8%A7&query_place_id=ChIJr0EydwDPwxURrMNtgtmja4Y
-10,13,ChIJDQxYj-jPwxURueVW1elLbt0,كافيه db,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20db&query_place_id=ChIJDQxYj-jPwxURueVW1elLbt0
-10,14,ChIJqedtbqrNwxUREPFxPkQY1nk,كافيه كازانوسترا,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D9%83%D8%A7%D8%B2%D8%A7%D9%86%D9%88%D8%B3%D8%AA%D8%B1%D8%A7&query_place_id=ChIJqedtbqrNwxUREPFxPkQY1nk
-10,15,ChIJT-dQoubNwxURQdFzwJ3oB8Y,كافيه كوارتز برادايس,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D9%83%D9%88%D8%A7%D8%B1%D8%AA%D8%B2%20%D8%A8%D8%B1%D8%A7%D8%AF%D8%A7%D9%8A%D8%B3&query_place_id=ChIJT-dQoubNwxURQdFzwJ3oB8Y
-10,16,ChIJ11xcThLPwxUR1VY_uotVQ4I,كرسبي كريم,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D9%83%D8%B1%D9%8A%D9%85&query_place_id=ChIJ11xcThLPwxUR1VY_uotVQ4I
-10,17,ChIJIdHMVADPwxURpSVXdNDRHOI,كركديش,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D9%83%D8%AF%D9%8A%D8%B4&query_place_id=ChIJIdHMVADPwxURpSVXdNDRHOI
-10,18,ChIJVTY0OwDPwxURZ34yTbWFI1M,كرنشي كريب . Crunchy Crepe,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D9%86%D8%B4%D9%8A%20%D9%83%D8%B1%D9%8A%D8%A8%20.%20Crunchy%20Crepe&query_place_id=ChIJVTY0OwDPwxURZ34yTbWFI1M
-10,19,ChIJeUGFSc7PwxURdV-5x4N1znc,كريب ووافل | CREPE AND WAFFLE,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D9%8A%D8%A8%20%D9%88%D9%88%D8%A7%D9%81%D9%84%20%7C%20CREPE%20AND%20WAFFLE&query_place_id=ChIJeUGFSc7PwxURdV-5x4N1znc
-10,20,ChIJax6nNvrPwxURBQ18wxMtb9E,كوب جدة,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%A8%20%D8%AC%D8%AF%D8%A9&query_place_id=ChIJax6nNvrPwxURBQ18wxMtb9E
-10,21,ChIJ6UTzvdjPwxURpaImmyUp1RM,كوستا كوفي,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B3%D8%AA%D8%A7%20%D9%83%D9%88%D9%81%D9%8A&query_place_id=ChIJ6UTzvdjPwxURpaImmyUp1RM
-10,22,ChIJf3BD94fNwxURNzBqRm1Fj9g,كوستا كوفي,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B3%D8%AA%D8%A7%20%D9%83%D9%88%D9%81%D9%8A&query_place_id=ChIJf3BD94fNwxURNzBqRm1Fj9g
-10,23,ChIJ-V53agDPwxURUa9hRZPIP20,كوكي بوكس Cookie box مش اي كوكيز,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%83%D9%8A%20%D8%A8%D9%88%D9%83%D8%B3%20Cookie%20box%20%D9%85%D8%B4%20%D8%A7%D9%8A%20%D9%83%D9%88%D9%83%D9%8A%D8%B2&query_place_id=ChIJ-V53agDPwxURUa9hRZPIP20
-10,24,ChIJwxCDbwDPwxURrp65Qclkl4Q,كوكي لاب | Cookie lab,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%83%D9%8A%20%D9%84%D8%A7%D8%A8%20%7C%20Cookie%20lab&query_place_id=ChIJwxCDbwDPwxURrp65Qclkl4Q
-10,25,ChIJO63-cQDPwxURONdFMM_hDW0,كوكيز مونستر (حي النسيم) Cookies’ Monster,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%83%D9%8A%D8%B2%20%D9%85%D9%88%D9%86%D8%B3%D8%AA%D8%B1%20%28%D8%AD%D9%8A%20%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85%29%20Cookies%E2%80%99%20Monster&query_place_id=ChIJO63-cQDPwxURONdFMM_hDW0
-10,26,ChIJB_HSt4HPwxURSVdPSGSIKQw,كيمس النسيم,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%8A%D9%85%D8%B3%20%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85&query_place_id=ChIJB_HSt4HPwxURSVdPSGSIKQw
-10,27,ChIJC1lb4mHPwxURNOTHdVWXbN8,ماتشا واتشا النسيم جدة,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%AA%D8%B4%D8%A7%20%D9%88%D8%A7%D8%AA%D8%B4%D8%A7%20%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85%20%D8%AC%D8%AF%D8%A9&query_place_id=ChIJC1lb4mHPwxURNOTHdVWXbN8
-10,28,ChIJd_GQ6uHPwxURarRDNkX9vK0,محبوك,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D8%A8%D9%88%D9%83&query_place_id=ChIJd_GQ6uHPwxURarRDNkX9vK0
-10,29,ChIJpWr9cazPwxURN1VmD-GTTFk,مستهلك القهوة Coffee Consumer,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9%20Coffee%20Consumer&query_place_id=ChIJpWr9cazPwxURN1VmD-GTTFk
-10,30,ChIJ0V_DfDjPwxURh9RPejco7Lw,هاف مليون | Half Million,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%87%D8%A7%D9%81%20%D9%85%D9%84%D9%8A%D9%88%D9%86%20%7C%20Half%20Million&query_place_id=ChIJ0V_DfDjPwxURh9RPejco7Lw
-10,31,ChIJd0s3GwDPwxUR3ItwePJWLG0,ويند كافيه | النسيم | wind cafe,النسيم,https://www.google.com/maps/search/?api=1&query=%D9%88%D9%8A%D9%86%D8%AF%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%7C%20%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85%20%7C%20wind%20cafe&query_place_id=ChIJd0s3GwDPwxUR3ItwePJWLG0
-10,32,ChIJf915Jh3PwxURO102kVMYSNk,ڤولكا كافيه,النسيم,https://www.google.com/maps/search/?api=1&query=%DA%A4%D9%88%D9%84%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJf915Jh3PwxURO102kVMYSNk
-10,33,ChIJ04TyCADbwxUR0xQpiFK8swU,AV ON,النعيم,https://www.google.com/maps/search/?api=1&query=AV%20ON&query_place_id=ChIJ04TyCADbwxUR0xQpiFK8swU
-10,34,ChIJg7s0e-7ZwxURZ6E3517C2bo,Barn's,النعيم,https://www.google.com/maps/search/?api=1&query=Barn%27s&query_place_id=ChIJg7s0e-7ZwxURZ6E3517C2bo
-10,35,ChIJC4I4sCnbwxURs0l_3DuJ1x0,Barn's,النعيم,https://www.google.com/maps/search/?api=1&query=Barn%27s&query_place_id=ChIJC4I4sCnbwxURs0l_3DuJ1x0
-10,36,ChIJk_XzxHjZwxURTPqR3HqjdII,Barn's | بارنز,النعيم,https://www.google.com/maps/search/?api=1&query=Barn%27s%20%7C%20%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJk_XzxHjZwxURTPqR3HqjdII
-10,37,ChIJexXU6fbbwxURXpM3Ow6l6gE,Bon Cafee,النعيم,https://www.google.com/maps/search/?api=1&query=Bon%20Cafee&query_place_id=ChIJexXU6fbbwxURXpM3Ow6l6gE
-10,38,ChIJX7zkMyXZwxURIcuhj0QWMqU,Brewlab,النعيم,https://www.google.com/maps/search/?api=1&query=Brewlab&query_place_id=ChIJX7zkMyXZwxURIcuhj0QWMqU
-10,39,ChIJc_wt167ZwxURZEBmO179kOM,CHARO LOUNGE,النعيم,https://www.google.com/maps/search/?api=1&query=CHARO%20LOUNGE&query_place_id=ChIJc_wt167ZwxURZEBmO179kOM
-10,40,ChIJx0cXJYfbwxURJlbBONEgXp0,COFFEE AURA,النعيم,https://www.google.com/maps/search/?api=1&query=COFFEE%20AURA&query_place_id=ChIJx0cXJYfbwxURJlbBONEgXp0
-10,41,ChIJQcOGwurZwxURKAg-PyEzSUs,Caffeine Lab,النعيم,https://www.google.com/maps/search/?api=1&query=Caffeine%20Lab&query_place_id=ChIJQcOGwurZwxURKAg-PyEzSUs
-10,42,ChIJ8SkuWEjZwxURDz-M3HAt3vc,Caffeine Lab | Drive Thru,النعيم,https://www.google.com/maps/search/?api=1&query=Caffeine%20Lab%20%7C%20Drive%20Thru&query_place_id=ChIJ8SkuWEjZwxURDz-M3HAt3vc
-10,43,ChIJHVs8yoTZwxURS-WbRADIAMo,Camel | جمل,النعيم,https://www.google.com/maps/search/?api=1&query=Camel%20%7C%20%D8%AC%D9%85%D9%84&query_place_id=ChIJHVs8yoTZwxURS-WbRADIAMo
-10,44,ChIJJV_gJv3bwxURhaNPdb6f1vo,Chapter Tea,النعيم,https://www.google.com/maps/search/?api=1&query=Chapter%20Tea&query_place_id=ChIJJV_gJv3bwxURhaNPdb6f1vo
-10,45,ChIJQXxdTwTbwxURgs5FuRE-0V8,Coffee Address | عنوان القهوة,النعيم,https://www.google.com/maps/search/?api=1&query=Coffee%20Address%20%7C%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJQXxdTwTbwxURgs5FuRE-0V8
-10,46,ChIJj1nhewDbwxURYrdF2lHsYfg,Coffee Corner,النعيم,https://www.google.com/maps/search/?api=1&query=Coffee%20Corner&query_place_id=ChIJj1nhewDbwxURYrdF2lHsYfg
-10,47,ChIJqayINGLZwxURdVfH-cyYnYI,Coffee Mood,النعيم,https://www.google.com/maps/search/?api=1&query=Coffee%20Mood&query_place_id=ChIJqayINGLZwxURdVfH-cyYnYI
-10,48,ChIJ33xt6fDZwxURSi8Dx424b7c,Coffee Sack خيشة البن,النعيم,https://www.google.com/maps/search/?api=1&query=Coffee%20Sack%20%D8%AE%D9%8A%D8%B4%D8%A9%20%D8%A7%D9%84%D8%A8%D9%86&query_place_id=ChIJ33xt6fDZwxURSi8Dx424b7c
-10,49,ChIJ-af6aIvZwxUR71uWI68n72w,Darat Al-Qahwa,النعيم,https://www.google.com/maps/search/?api=1&query=Darat%20Al-Qahwa&query_place_id=ChIJ-af6aIvZwxUR71uWI68n72w
-10,50,ChIJM51uRNTZwxURFgvkTu18nGk,Essbar,النعيم,https://www.google.com/maps/search/?api=1&query=Essbar&query_place_id=ChIJM51uRNTZwxURFgvkTu18nGk
-10,51,ChIJHX_LPDzZwxURB3rZ51LkHZo,Gathering,النعيم,https://www.google.com/maps/search/?api=1&query=Gathering&query_place_id=ChIJHX_LPDzZwxURB3rZ51LkHZo
-10,52,ChIJsQrYwwbZwxURowV4hgbXM-M,Grand Rix Lounge Cafe,النعيم,https://www.google.com/maps/search/?api=1&query=Grand%20Rix%20Lounge%20Cafe&query_place_id=ChIJsQrYwwbZwxURowV4hgbXM-M
-10,53,ChIJ2bojrIzZwxUR-JjbGc1w30o,HAWAND,النعيم,https://www.google.com/maps/search/?api=1&query=HAWAND&query_place_id=ChIJ2bojrIzZwxUR-JjbGc1w30o
-10,54,ChIJSTPCXQDbwxURgfHlhe_Nq6w,JOE & THE JUICE,النعيم,https://www.google.com/maps/search/?api=1&query=JOE%20%26%20THE%20JUICE&query_place_id=ChIJSTPCXQDbwxURgfHlhe_Nq6w
-10,55,ChIJ9XmdJwDbwxURjDF36jAz2pE,Jeddah,النعيم,https://www.google.com/maps/search/?api=1&query=Jeddah&query_place_id=ChIJ9XmdJwDbwxURjDF36jAz2pE
-10,56,ChIJxS5bzTHbwxURLcCMFjeJhdg,LINE COFFEE - لاين كوفي,النعيم,https://www.google.com/maps/search/?api=1&query=LINE%20COFFEE%20-%20%D9%84%D8%A7%D9%8A%D9%86%20%D9%83%D9%88%D9%81%D9%8A&query_place_id=ChIJxS5bzTHbwxURLcCMFjeJhdg
-10,57,ChIJxzHELwXZwxURi447lizjyDE,MATCHEA ماتشيا ا,النعيم,https://www.google.com/maps/search/?api=1&query=MATCHEA%20%D9%85%D8%A7%D8%AA%D8%B4%D9%8A%D8%A7%20%D8%A7&query_place_id=ChIJxzHELwXZwxURi447lizjyDE
-10,58,ChIJ0e6H0irbwxURvTmCCxyPyhE,Manuel Signature Cafe - Heraa Mall,النعيم,https://www.google.com/maps/search/?api=1&query=Manuel%20Signature%20Cafe%20-%20Heraa%20Mall&query_place_id=ChIJ0e6H0irbwxURvTmCCxyPyhE
-10,59,ChIJqfjaf8TZwxURKWbIOCuEdF8,Mozn,النعيم,https://www.google.com/maps/search/?api=1&query=Mozn&query_place_id=ChIJqfjaf8TZwxURKWbIOCuEdF8
-10,60,ChIJE31tEOLZwxUR-NoPNXXbJws,Qcafe,النعيم,https://www.google.com/maps/search/?api=1&query=Qcafe&query_place_id=ChIJE31tEOLZwxUR-NoPNXXbJws
-10,61,ChIJqbtOt0jZwxURcs7RgT4-2EU,RISE CAFE,النعيم,https://www.google.com/maps/search/?api=1&query=RISE%20CAFE&query_place_id=ChIJqbtOt0jZwxURcs7RgT4-2EU
-10,62,ChIJH3_4S4vZwxUR4pw_Nw8rdkU,Sculpture Café,النعيم,https://www.google.com/maps/search/?api=1&query=Sculpture%20Caf%C3%A9&query_place_id=ChIJH3_4S4vZwxUR4pw_Nw8rdkU
-10,63,ChIJdxODMhHawxURPgk0I0LP4Nw,Starbucks,النعيم,https://www.google.com/maps/search/?api=1&query=Starbucks&query_place_id=ChIJdxODMhHawxURPgk0I0LP4Nw
-10,64,ChIJEclpVrjbwxURuoM0xyaT2P0,Tim Hortons,النعيم,https://www.google.com/maps/search/?api=1&query=Tim%20Hortons&query_place_id=ChIJEclpVrjbwxURuoM0xyaT2P0
-10,65,ChIJa3wfLgDZwxURG2i1VS5QEUM,White cup,النعيم,https://www.google.com/maps/search/?api=1&query=White%20cup&query_place_id=ChIJa3wfLgDZwxURG2i1VS5QEUM
-10,66,ChIJFdR1_x7ZwxURnF38JKJYX7Q,أصحاب كافيه,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJFdR1_x7ZwxURnF38JKJYX7Q
-10,67,ChIJG5-IKgDZwxURt1yhzqHWsD0,الكريب المقرمش والقهوة المختصة (جدة),النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D9%82%D8%B1%D9%85%D8%B4%20%D9%88%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B5%D8%A9%20%28%D8%AC%D8%AF%D8%A9%29&query_place_id=ChIJG5-IKgDZwxURt1yhzqHWsD0
-10,68,ChIJnbBqbgDZwxURB0DwyoSuVyg,المذاق المغربي,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJnbBqbgDZwxURB0DwyoSuVyg
-10,69,ChIJ6y6SWWbbwxURFWXbJMQH744,المذاق المغربي - Moroccan Taste,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%20-%20Moroccan%20Taste&query_place_id=ChIJ6y6SWWbbwxURFWXbJMQH744
-10,70,ChIJjRwMXADZwxURHyqh2G-fXeQ,المقهى المغربي,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D9%82%D9%87%D9%89%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJjRwMXADZwxURHyqh2G-fXeQ
-10,71,ChIJS8E-Wc7bwxURsogOvZvaiUY,المقهى المغربي,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D9%82%D9%87%D9%89%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJS8E-Wc7bwxURsogOvZvaiUY
-10,72,ChIJNX3EROfbwxURSK0e7mxkycA,ام وهيب,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%85%20%D9%88%D9%87%D9%8A%D8%A8&query_place_id=ChIJNX3EROfbwxURSK0e7mxkycA
-10,73,ChIJgRTOAEzZwxUReX2y1-zoz7k,انسكاب الغذائية,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%86%D8%B3%D9%83%D8%A7%D8%A8%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9&query_place_id=ChIJgRTOAEzZwxUReX2y1-zoz7k
-10,74,ChIJjy7afdnZwxURIjSBqHMfP_o,بريهانت قهوة ومحمصة,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D9%8A%D9%87%D8%A7%D9%86%D8%AA%20%D9%82%D9%87%D9%88%D8%A9%20%D9%88%D9%85%D8%AD%D9%85%D8%B5%D8%A9&query_place_id=ChIJjy7afdnZwxURIjSBqHMfP_o
-10,75,ChIJqa5aMwDZwxURh6mutaXdsz0,بسطة المهندس,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B3%D8%B7%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3&query_place_id=ChIJqa5aMwDZwxURh6mutaXdsz0
-10,76,ChIJj_OxVQDZwxURrZHhSoJuJT0,بسطة كشمش,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B3%D8%B7%D8%A9%20%D9%83%D8%B4%D9%85%D8%B4&query_place_id=ChIJj_OxVQDZwxURrZHhSoJuJT0
-10,77,ChIJ6URJcA7ZwxURlJr0YvLnUos,بون كافيه | Bon Cafe,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%7C%20Bon%20Cafe&query_place_id=ChIJ6URJcA7ZwxURlJr0YvLnUos
-10,78,ChIJSfuoeAnbwxURx4nY1pSRxlk,جافانا JAVANA,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%A7%D9%81%D8%A7%D9%86%D8%A7%20JAVANA&query_place_id=ChIJSfuoeAnbwxURx4nY1pSRxlk
-10,79,ChIJWcSgRCvbwxURX74W5lb3LJo,جزيل قهوة اليوم,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%B2%D9%8A%D9%84%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%8A%D9%88%D9%85&query_place_id=ChIJWcSgRCvbwxURX74W5lb3LJo
-10,80,ChIJ97f7QwDZwxURpDk6ZNT62XU,خطير ❗️| قهوة | وافل 🧇,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%AE%D8%B7%D9%8A%D8%B1%20%E2%9D%97%EF%B8%8F%7C%20%D9%82%D9%87%D9%88%D8%A9%20%7C%20%D9%88%D8%A7%D9%81%D9%84%20%F0%9F%A7%87&query_place_id=ChIJ97f7QwDZwxURpDk6ZNT62XU
-10,81,ChIJicOhslPbwxUR7wCzbROpukU,درة الـبن,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%B1%D8%A9%20%D8%A7%D9%84%D9%80%D8%A8%D9%86&query_place_id=ChIJicOhslPbwxUR7wCzbROpukU
-10,82,ChIJT21aKwDbwxUR0ZAvev-4rpM,راشيندا Rashinda cafe,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%A7%D8%B4%D9%8A%D9%86%D8%AF%D8%A7%20Rashinda%20cafe&query_place_id=ChIJT21aKwDbwxUR0ZAvev-4rpM
-10,83,ChIJIZF2az3bwxURtKI3qf70DBM,زد | ZED,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B2%D8%AF%20%7C%20ZED&query_place_id=ChIJIZF2az3bwxURtKI3qf70DBM
-10,84,ChIJqfnnSInZwxURdxpmaNh3pMM,زِد النعيم,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B2%D9%90%D8%AF%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85&query_place_id=ChIJqfnnSInZwxURdxpmaNh3pMM
-10,85,ChIJj7lJNwjawxUR3oxTb17SI6M,ستاربكس,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B3%D8%AA%D8%A7%D8%B1%D8%A8%D9%83%D8%B3&query_place_id=ChIJj7lJNwjawxUR3oxTb17SI6M
-10,86,ChIJZQ2qIGHbwxURf6yEnLhGYvM,سيسام,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%8A%D8%B3%D8%A7%D9%85&query_place_id=ChIJZQ2qIGHbwxURf6yEnLhGYvM
-10,87,ChIJt7xD44nbwxURomkQrlVQDlE,شانت بيسترو,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%86%D8%AA%20%D8%A8%D9%8A%D8%B3%D8%AA%D8%B1%D9%88&query_place_id=ChIJt7xD44nbwxURomkQrlVQDlE
-10,88,ChIJqYWyGADbwxUR2uXiPIiQDcE,شاي الهواء جنوبي,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A1%20%D8%AC%D9%86%D9%88%D8%A8%D9%8A&query_place_id=ChIJqYWyGADbwxUR2uXiPIiQDcE
-10,89,ChIJQyRp0KbZwxUR47rhGDTmR6w,شركة بنة المحدودة | Bunnah Co. Ltd.,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A8%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D9%88%D8%AF%D8%A9%20%7C%20Bunnah%20Co.%20Ltd.&query_place_id=ChIJQyRp0KbZwxUR47rhGDTmR6w
-10,90,ChIJ1aoMXgDZwxUREcE5aBMFEmQ,شوجر رايمز,النعيم,https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%88%D8%AC%D8%B1%20%D8%B1%D8%A7%D9%8A%D9%85%D8%B2&query_place_id=ChIJ1aoMXgDZwxUREcE5aBMFEmQ
-10,91,ChIJPzg8j8DZwxUR8mrx1VwHfng,قهوان لاونج,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A7%D9%86%20%D9%84%D8%A7%D9%88%D9%86%D8%AC&query_place_id=ChIJPzg8j8DZwxUR8mrx1VwHfng
-10,92,ChIJsyYvMgDZwxURhQDup58gXFw,قهوة حجر,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%AD%D8%AC%D8%B1&query_place_id=ChIJsyYvMgDZwxURhQDup58gXFw
-10,93,ChIJyxj-jhrbwxURFA3iUXmEJZA,قهوة سين,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%B3%D9%8A%D9%86&query_place_id=ChIJyxj-jhrbwxURFA3iUXmEJZA
-10,94,ChIJadLjBADbwxURu_sQxp1FLdA,قهوة عسلية,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%B9%D8%B3%D9%84%D9%8A%D8%A9&query_place_id=ChIJadLjBADbwxURu_sQxp1FLdA
-10,95,ChIJNY6PRwDZwxURbCV0kA2XIGY,قهوة هيام,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D9%87%D9%8A%D8%A7%D9%85&query_place_id=ChIJNY6PRwDZwxURbCV0kA2XIGY
-10,96,ChIJ80zWQtLbwxUR4pMSRnIiq-o,كافي الشرم,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B1%D9%85&query_place_id=ChIJ80zWQtLbwxUR4pMSRnIiq-o
-10,97,ChIJgUsaLwDbwxURetostRUbO3E,كافي نفس وحكايه,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%20%D9%86%D9%81%D8%B3%20%D9%88%D8%AD%D9%83%D8%A7%D9%8A%D9%87&query_place_id=ChIJgUsaLwDbwxURetostRUbO3E
-10,98,ChIJQ8T1nNLbwxUReR-ad-Bkn78,كافيه العمر,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A7%D9%84%D8%B9%D9%85%D8%B1&query_place_id=ChIJQ8T1nNLbwxUReR-ad-Bkn78
-10,99,ChIJsYfiHTPbwxURJawgb0TiA8M,كافيه دروبز 35 | Cafe Drops 35,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%AF%D8%B1%D9%88%D8%A8%D8%B2%2035%20%7C%20Cafe%20Drops%2035&query_place_id=ChIJsYfiHTPbwxURJawgb0TiA8M
-10,100,ChIJedyWaQDbwxURyXTh_ePR3YU,كالميرا كافيه,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%84%D9%85%D9%8A%D8%B1%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJedyWaQDbwxURyXTh_ePR3YU
-10,101,ChIJAzKKNQDbwxURrEtPItL3h0c,كوفي كروان,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%81%D9%8A%20%D9%83%D8%B1%D9%88%D8%A7%D9%86&query_place_id=ChIJAzKKNQDbwxURrEtPItL3h0c
-10,102,ChIJ40K9kTfbwxUR2mv0VCqL-Xk,كوكب آخر,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%83%D8%A8%20%D8%A2%D8%AE%D8%B1&query_place_id=ChIJ40K9kTfbwxUR2mv0VCqL-Xk
-10,103,ChIJU7TYSnzbwxURzoS-IVUFyvM,مؤسسة عبدالعزيز احمد يحيى آل بودهمان,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%8A%D8%AD%D9%8A%D9%89%20%D8%A2%D9%84%20%D8%A8%D9%88%D8%AF%D9%87%D9%85%D8%A7%D9%86&query_place_id=ChIJU7TYSnzbwxURzoS-IVUFyvM
-10,104,ChIJgfLmZgDZwxURTBcdl5Kzlg8,ماتشا ريترو ( كوفي سحابي ),النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%AA%D8%B4%D8%A7%20%D8%B1%D9%8A%D8%AA%D8%B1%D9%88%20%28%20%D9%83%D9%88%D9%81%D9%8A%20%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%20%29&query_place_id=ChIJgfLmZgDZwxURTBcdl5Kzlg8
-10,105,ChIJv9LURSvZwxURXbxmqY11ov8,محمصة صُواع,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%85%D8%B5%D8%A9%20%D8%B5%D9%8F%D9%88%D8%A7%D8%B9&query_place_id=ChIJv9LURSvZwxURXbxmqY11ov8
-10,106,ChIJRzNAABnZwxURwaA_YFnAEUY,مصادر القهوة origins,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B5%D8%A7%D8%AF%D8%B1%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9%20origins&query_place_id=ChIJRzNAABnZwxURwaA_YFnAEUY
-10,107,ChIJQ5I79WXbwxURV2OustutOE4,مقهى ووندر لوست,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D9%88%D9%88%D9%86%D8%AF%D8%B1%20%D9%84%D9%88%D8%B3%D8%AA&query_place_id=ChIJQ5I79WXbwxURV2OustutOE4
-10,108,ChIJjVI6nZXbwxURkZym3lPyqN8,ميلو كافي,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%8A%D9%84%D9%88%20%D9%83%D8%A7%D9%81%D9%8A&query_place_id=ChIJjVI6nZXbwxURkZym3lPyqN8
-10,109,ChIJb3VnbtDbwxURWAY1LKue5Sk,ويند | النعيم | Wind,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%88%D9%8A%D9%86%D8%AF%20%7C%20%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85%20%7C%20Wind&query_place_id=ChIJb3VnbtDbwxURWAY1LKue5Sk
-10,110,ChIJHaK3SqPZwxUR6350etAfIqE,وَيَانْز | Wayan’s,النعيم,https://www.google.com/maps/search/?api=1&query=%D9%88%D9%8E%D9%8A%D9%8E%D8%A7%D9%86%D9%92%D8%B2%20%7C%20Wayan%E2%80%99s&query_place_id=ChIJHaK3SqPZwxUR6350etAfIqE
-10,111,ChIJfzGCPk_awxUR7OqZrTo79Bo,3 SiS,النهضة,https://www.google.com/maps/search/?api=1&query=3%20SiS&query_place_id=ChIJfzGCPk_awxUR7OqZrTo79Bo
-10,112,ChIJO93fukzbwxURwpP9Stf2mjU,367 BAR & BRUNSH,النهضة,https://www.google.com/maps/search/?api=1&query=367%20BAR%20%26%20BRUNSH&query_place_id=ChIJO93fukzbwxURwpP9Stf2mjU
-10,113,ChIJ1abDjE_awxURfK40zGbd-2c,Al Rifai Roastery,النهضة,https://www.google.com/maps/search/?api=1&query=Al%20Rifai%20Roastery&query_place_id=ChIJ1abDjE_awxURfK40zGbd-2c
-10,114,ChIJgYpVRhjbwxURaPI39wfdPus,ArshoCafe,النهضة,https://www.google.com/maps/search/?api=1&query=ArshoCafe&query_place_id=ChIJgYpVRhjbwxURaPI39wfdPus
-10,115,ChIJs3fnfmjbwxUR_qJY_aMqftA,BON cafe,النهضة,https://www.google.com/maps/search/?api=1&query=BON%20cafe&query_place_id=ChIJs3fnfmjbwxUR_qJY_aMqftA
-10,116,ChIJ8zXY_W7bwxURVr6eLvu_SPs,Barbies coffee,النهضة,https://www.google.com/maps/search/?api=1&query=Barbies%20coffee&query_place_id=ChIJ8zXY_W7bwxURVr6eLvu_SPs
-10,117,ChIJcwUGbdXbwxURx7iGG_HiEms,Bello,النهضة,https://www.google.com/maps/search/?api=1&query=Bello&query_place_id=ChIJcwUGbdXbwxURx7iGG_HiEms
-10,118,ChIJ4xb_ldTbwxUR6XsDKo8jSno,By Mai | باي مي,النهضة,https://www.google.com/maps/search/?api=1&query=By%20Mai%20%7C%20%D8%A8%D8%A7%D9%8A%20%D9%85%D9%8A&query_place_id=ChIJ4xb_ldTbwxUR6XsDKo8jSno
-10,119,ChIJ_QrojIbbwxURVqseDvHeN64,Crepeccino,النهضة,https://www.google.com/maps/search/?api=1&query=Crepeccino&query_place_id=ChIJ_QrojIbbwxURVqseDvHeN64
-10,120,ChIJT9B8bizbwxUR61vCVZU1Tng,Daily Cup,النهضة,https://www.google.com/maps/search/?api=1&query=Daily%20Cup&query_place_id=ChIJT9B8bizbwxUR61vCVZU1Tng
-10,121,ChIJ_SDe9CHbwxUR2c4W-KYk_s0,Dunkin' - دانكن,النهضة,https://www.google.com/maps/search/?api=1&query=Dunkin%27%20-%20%D8%AF%D8%A7%D9%86%D9%83%D9%86&query_place_id=ChIJ_SDe9CHbwxUR2c4W-KYk_s0
-10,122,ChIJY9WUFpbbwxURFvZxioYie8s,Dutch it,النهضة,https://www.google.com/maps/search/?api=1&query=Dutch%20it&query_place_id=ChIJY9WUFpbbwxURFvZxioYie8s
-10,123,ChIJxc0SXfbbwxUReVhUKmQm16Y,Elevenses,النهضة,https://www.google.com/maps/search/?api=1&query=Elevenses&query_place_id=ChIJxc0SXfbbwxUReVhUKmQm16Y
-10,124,ChIJx6JZ_PDbwxURT9h9M_oKUdo,Kiaora Roastery,النهضة,https://www.google.com/maps/search/?api=1&query=Kiaora%20Roastery&query_place_id=ChIJx6JZ_PDbwxURT9h9M_oKUdo
-10,125,ChIJzzFHrxfawxUR3qdTy8diB3E,Koozl Karak|كُوز كَرك,النهضة,https://www.google.com/maps/search/?api=1&query=Koozl%20Karak%7C%D9%83%D9%8F%D9%88%D8%B2%20%D9%83%D9%8E%D8%B1%D9%83&query_place_id=ChIJzzFHrxfawxUR3qdTy8diB3E
-10,126,ChIJoYJwbh_awxURWlDXkV3xcKU,Krispy Kreme,النهضة,https://www.google.com/maps/search/?api=1&query=Krispy%20Kreme&query_place_id=ChIJoYJwbh_awxURWlDXkV3xcKU
-10,127,ChIJjZUHEyPbwxURjJnX-rksXuE,Nas Space,النهضة,https://www.google.com/maps/search/?api=1&query=Nas%20Space&query_place_id=ChIJjZUHEyPbwxURjJnX-rksXuE
-10,128,ChIJMSpMMQDbwxURO1fJqDN1IcI,Oui Cafè,النهضة,https://www.google.com/maps/search/?api=1&query=Oui%20Caf%C3%A8&query_place_id=ChIJMSpMMQDbwxURO1fJqDN1IcI
-10,129,ChIJIbg80u7bwxURu-CwrHoUvow,Past Nine,النهضة,https://www.google.com/maps/search/?api=1&query=Past%20Nine&query_place_id=ChIJIbg80u7bwxURu-CwrHoUvow
-10,130,ChIJx-ZkZn_bwxURFMNHVsMDmkE,Rusa coffee - محمصة رسى,النهضة,https://www.google.com/maps/search/?api=1&query=Rusa%20coffee%20-%20%D9%85%D8%AD%D9%85%D8%B5%D8%A9%20%D8%B1%D8%B3%D9%89&query_place_id=ChIJx-ZkZn_bwxURFMNHVsMDmkE
-10,131,ChIJeS_DPlzbwxUR-DqHE59YKdM,Three sixty seven,النهضة,https://www.google.com/maps/search/?api=1&query=Three%20sixty%20seven&query_place_id=ChIJeS_DPlzbwxUR-DqHE59YKdM
-10,132,ChIJi4U-vH_bwxURzp2kM-SMB8c,Thuluth cafe,النهضة,https://www.google.com/maps/search/?api=1&query=Thuluth%20cafe&query_place_id=ChIJi4U-vH_bwxURzp2kM-SMB8c
-10,133,ChIJgY1majvbwxURK2zaFCVbtB8,Wait Cup,النهضة,https://www.google.com/maps/search/?api=1&query=Wait%20Cup&query_place_id=ChIJgY1majvbwxURK2zaFCVbtB8
-10,134,ChIJNw23DUHawxURHyP261jAgPc,أصل الكيف عطارة ومحامص ومطاحن,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%B5%D9%84%20%D8%A7%D9%84%D9%83%D9%8A%D9%81%20%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9%20%D9%88%D9%85%D8%AD%D8%A7%D9%85%D8%B5%20%D9%88%D9%85%D8%B7%D8%A7%D8%AD%D9%86&query_place_id=ChIJNw23DUHawxURHyP261jAgPc
-10,135,ChIJ3Up22i7bwxURu4Du8YfVlvI,ارشو كافيه- Arsho cafe,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B1%D8%B4%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87-%20Arsho%20cafe&query_place_id=ChIJ3Up22i7bwxURu4Du8YfVlvI
-10,136,ChIJhYFkPgDbwxURQWCSW-N6nzI,الغزالة - Alghazalah,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%BA%D8%B2%D8%A7%D9%84%D8%A9%20-%20Alghazalah&query_place_id=ChIJhYFkPgDbwxURQWCSW-N6nzI
-10,137,ChIJ50Ze1r3bwxUR_BjW_HEQW1c,اوبال,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%88%D8%A8%D8%A7%D9%84&query_place_id=ChIJ50Ze1r3bwxUR_BjW_HEQW1c
-10,138,ChIJ8RghS4_bwxUR_g0uhK7pbnc,بوباتي,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D8%A8%D8%A7%D8%AA%D9%8A&query_place_id=ChIJ8RghS4_bwxUR_g0uhK7pbnc
-10,139,ChIJFXc96fjbwxUR7OX4cTXywQ8,بيكري بار,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%8A%D9%83%D8%B1%D9%8A%20%D8%A8%D8%A7%D8%B1&query_place_id=ChIJFXc96fjbwxUR7OX4cTXywQ8
-10,140,ChIJ4a5GFTvbwxURpwZVOQvw8zA,حُجرَة شاي,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%8F%D8%AC%D8%B1%D9%8E%D8%A9%20%D8%B4%D8%A7%D9%8A&query_place_id=ChIJ4a5GFTvbwxURpwZVOQvw8zA
-10,141,ChIJK_UAJAXbwxURSYj7kzsMQU8,خطوة جمل,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%AE%D8%B7%D9%88%D8%A9%20%D8%AC%D9%85%D9%84&query_place_id=ChIJK_UAJAXbwxURSYj7kzsMQU8
-10,142,ChIJT79I7T3awxUR2AL37hk8zPc,ديوانية أبو حمد,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A3%D8%A8%D9%88%20%D8%AD%D9%85%D8%AF&query_place_id=ChIJT79I7T3awxUR2AL37hk8zPc
-10,143,ChIJt2ygOADbwxURBbTiAwxVAqk,سموزي باراديس,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%85%D9%88%D8%B2%D9%8A%20%D8%A8%D8%A7%D8%B1%D8%A7%D8%AF%D9%8A%D8%B3&query_place_id=ChIJt2ygOADbwxURBbTiAwxVAqk
-10,144,ChIJ5-eoBgDbwxURzx3CvXTFlnY,شاي الدرعية,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A7%D9%84%D8%AF%D8%B1%D8%B9%D9%8A%D8%A9&query_place_id=ChIJ5-eoBgDbwxURzx3CvXTFlnY
-10,145,ChIJ9x4fFgDbwxUR_4SG-rRTaM4,شاي بادريق,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A8%D8%A7%D8%AF%D8%B1%D9%8A%D9%82&query_place_id=ChIJ9x4fFgDbwxUR_4SG-rRTaM4
-10,146,ChIJUdNEd-XbwxURuZG51AiyU9E,شكلت ،كوفي,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%83%D9%84%D8%AA%20%D8%8C%D9%83%D9%88%D9%81%D9%8A&query_place_id=ChIJUdNEd-XbwxURuZG51AiyU9E
-10,147,ChIJPeWSiWvbwxUR4Vutt4hoZWs,عتيق بار,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%AA%D9%8A%D9%82%20%D8%A8%D8%A7%D8%B1&query_place_id=ChIJPeWSiWvbwxUR4Vutt4hoZWs
-10,148,ChIJDyIubwDbwxURPogCXbFXJ-E,غميق,النهضة,https://www.google.com/maps/search/?api=1&query=%D8%BA%D9%85%D9%8A%D9%82&query_place_id=ChIJDyIubwDbwxURPogCXbFXJ-E
-10,149,ChIJU4n5YgTbwxURfH2gUdazeM4,قهوجي مباشرين للجميع الحفلات والمناسبات,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%AC%D9%8A%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%D9%8A%D9%86%20%D9%84%D9%84%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AD%D9%81%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA&query_place_id=ChIJU4n5YgTbwxURfH2gUdazeM4
-10,150,ChIJ7W1_WLrbwxURxg3ZT_SFfuE,كافية جذور القهوة,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D8%A9%20%D8%AC%D8%B0%D9%88%D8%B1%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJ7W1_WLrbwxURxg3ZT_SFfuE
-10,151,ChIJi_spCgDbwxURWdsHH6LTdTs,كافيه انجلز Angles,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A7%D9%86%D8%AC%D9%84%D8%B2%20Angles&query_place_id=ChIJi_spCgDbwxURWdsHH6LTdTs
-10,152,ChIJTSLdeADbwxURBPAavEAQ248,كافيه بارنيز,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A8%D8%A7%D8%B1%D9%86%D9%8A%D8%B2&query_place_id=ChIJTSLdeADbwxURBPAavEAQ248
-10,153,ChIJr3I9LsnbwxUR88ov4PGt4Ds,كريب ووافل | CREPE AND WAFFLE,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D9%8A%D8%A8%20%D9%88%D9%88%D8%A7%D9%81%D9%84%20%7C%20CREPE%20AND%20WAFFLE&query_place_id=ChIJr3I9LsnbwxUR88ov4PGt4Ds
-10,154,ChIJA1tlOJHXwxURb5ZCWj1p7pk,كوفي قرافي Coffee graphy,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%81%D9%8A%20%D9%82%D8%B1%D8%A7%D9%81%D9%8A%20Coffee%20graphy&query_place_id=ChIJA1tlOJHXwxURb5ZCWj1p7pk
-10,155,ChIJ7cCuFwDbwxURyPJrjc7D-Oc,كويز,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%8A%D8%B2&query_place_id=ChIJ7cCuFwDbwxURyPJrjc7D-Oc
-10,156,ChIJHdYIMADbwxURMtyx2Vi3Jg8,كيمس الأمير سلطان,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%8A%D9%85%D8%B3%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%B3%D9%84%D8%B7%D8%A7%D9%86&query_place_id=ChIJHdYIMADbwxURMtyx2Vi3Jg8
-10,157,ChIJY0M01YjbwxURouyizKkNVI0,مركز آساج الرياضي,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D8%A2%D8%B3%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A&query_place_id=ChIJY0M01YjbwxURouyizKkNVI0
-10,158,ChIJP24OFTzbwxURSnjPQeiZTNU,مشربية حجازي,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B4%D8%B1%D8%A8%D9%8A%D8%A9%20%D8%AD%D8%AC%D8%A7%D8%B2%D9%8A&query_place_id=ChIJP24OFTzbwxURSnjPQeiZTNU
-10,159,ChIJuVGoFgDbwxURI1-khkNSaZA,مقهى ومحمصة كِفّة - حي النهضة,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D9%88%D9%85%D8%AD%D9%85%D8%B5%D8%A9%20%D9%83%D9%90%D9%81%D9%91%D8%A9%20-%20%D8%AD%D9%8A%20%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9&query_place_id=ChIJuVGoFgDbwxURI1-khkNSaZA
-10,160,ChIJ7-HTR4DbwxURfm7-UapIyCg,مود الشاي,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D8%AF%20%D8%A7%D9%84%D8%B4%D8%A7%D9%8A&query_place_id=ChIJ7-HTR4DbwxURfm7-UapIyCg
-10,161,ChIJJ5kRjlHbwxURTHkhL3kBsFY,نمش,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%86%D9%85%D8%B4&query_place_id=ChIJJ5kRjlHbwxURTHkhL3kBsFY
-10,162,ChIJ51vYLz3bwxURY8xzoH2mIOM,هرماس Hirmas cafe,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%87%D8%B1%D9%85%D8%A7%D8%B3%20Hirmas%20cafe&query_place_id=ChIJ51vYLz3bwxURY8xzoH2mIOM
-10,163,ChIJOWN-MgDbwxURj2zL6MdbKbE,واي كب Way Cup,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%88%D8%A7%D9%8A%20%D9%83%D8%A8%20Way%20Cup&query_place_id=ChIJOWN-MgDbwxURj2zL6MdbKbE
-10,164,ChIJ945COQDbwxURNdpe0g4w5w8,وايت هارت النهضه,النهضة,https://www.google.com/maps/search/?api=1&query=%D9%88%D8%A7%D9%8A%D8%AA%20%D9%87%D8%A7%D8%B1%D8%AA%20%D8%A7%D9%84%D9%86%D9%87%D8%B6%D9%87&query_place_id=ChIJ945COQDbwxURNdpe0g4w5w8
-10,165,ChIJdTmibQbLwxURnZu0w0x2FW8,Banice coffee / بانس كوفي,الهدا,https://www.google.com/maps/search/?api=1&query=Banice%20coffee%20/%20%D8%A8%D8%A7%D9%86%D8%B3%20%D9%83%D9%88%D9%81%D9%8A&query_place_id=ChIJdTmibQbLwxURnZu0w0x2FW8
-10,166,ChIJA1Xq-BTLwxURb6RrE5ixLao,road.com,الهدا,https://www.google.com/maps/search/?api=1&query=road.com&query_place_id=ChIJA1Xq-BTLwxURb6RrE5ixLao
-10,167,ChIJWUH-wcPLwxUR6tv-o_hqEUM,اربعه وشاي,الهدا,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B1%D8%A8%D8%B9%D9%87%20%D9%88%D8%B4%D8%A7%D9%8A&query_place_id=ChIJWUH-wcPLwxUR6tv-o_hqEUM
-10,168,ChIJM6iXlErLwxURJL2DreIn_Vs,روز لاونج,الهدا,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%88%D8%B2%20%D9%84%D8%A7%D9%88%D9%86%D8%AC&query_place_id=ChIJM6iXlErLwxURJL2DreIn_Vs
-10,169,ChIJ3c_SiFHLwxURkcfd-23KVEs,ريبوس كافيه,الهدا,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%8A%D8%A8%D9%88%D8%B3%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJ3c_SiFHLwxURkcfd-23KVEs
-10,170,ChIJSbIuGJfLwxURy2NF_pXCZo8,ريكسا كافية,الهدا,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%8A%D9%83%D8%B3%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D8%A9&query_place_id=ChIJSbIuGJfLwxURy2NF_pXCZo8
-10,171,ChIJoW7MUtrLwxURSg142dQisiA,كافيه جدة زون,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%AC%D8%AF%D8%A9%20%D8%B2%D9%88%D9%86&query_place_id=ChIJoW7MUtrLwxURSg142dQisiA
-10,172,ChIJ2wMnr3bLwxUR8__lKLbQzSI,كافيه ريشه,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B1%D9%8A%D8%B4%D9%87&query_place_id=ChIJ2wMnr3bLwxUR8__lKLbQzSI
-10,173,ChIJv0t8IwDLwxURY4RgGw5K-34,كوارتر كافيه,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%A7%D8%B1%D8%AA%D8%B1%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJv0t8IwDLwxURY4RgGw5K-34
-10,174,ChIJubMxFQDLwxURhPIAMRHGkzA,كوب فخم للعصيرات حي الهدى رقم 4,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%A8%20%D9%81%D8%AE%D9%85%20%D9%84%D9%84%D8%B9%D8%B5%D9%8A%D8%B1%D8%A7%D8%AA%20%D8%AD%D9%8A%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%B1%D9%82%D9%85%204&query_place_id=ChIJubMxFQDLwxURhPIAMRHGkzA
-10,175,ChIJJ2YHEwDLwxUR9xT190fZTu8,كوفي مصحصح | قهوة مختصة,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%81%D9%8A%20%D9%85%D8%B5%D8%AD%D8%B5%D8%AD%20%7C%20%D9%82%D9%87%D9%88%D8%A9%20%D9%85%D8%AE%D8%AA%D8%B5%D8%A9&query_place_id=ChIJJ2YHEwDLwxUR9xT190fZTu8
-10,176,ChIJVTZp4bHLwxURfJDsS-9otmA,كوفي نسيم,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%81%D9%8A%20%D9%86%D8%B3%D9%8A%D9%85&query_place_id=ChIJVTZp4bHLwxURfJDsS-9otmA
-10,177,ChIJ1wWhrSTLwxUR4IVo26X0HfU,لمة الاجاويد لتقديم المشروبات,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%84%D9%85%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AC%D8%A7%D9%88%D9%8A%D8%AF%20%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA&query_place_id=ChIJ1wWhrSTLwxUR4IVo26X0HfU
-10,178,ChIJed3RNkDLwxURrwYXwE3o8-U,ليفانزو كافيه Levanzo Cafe,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%84%D9%8A%D9%81%D8%A7%D9%86%D8%B2%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20Levanzo%20Cafe&query_place_id=ChIJed3RNkDLwxURrwYXwE3o8-U
-10,179,ChIJNQJ2QQDLwxURmHy_pfciy7U,مضغوط وشاي أبو تركي,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B6%D8%BA%D9%88%D8%B7%20%D9%88%D8%B4%D8%A7%D9%8A%20%D8%A3%D8%A8%D9%88%20%D8%AA%D8%B1%D9%83%D9%8A&query_place_id=ChIJNQJ2QQDLwxURmHy_pfciy7U
-10,180,ChIJ6fKKUADLwxUR9FT85p0fiKs,مقهى المزاج,الهدا,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%AC&query_place_id=ChIJ6fKKUADLwxUR9FT85p0fiKs
-10,181,ChIJNSFlJ4fPwxUR3zVMlsVPPrg,بن زهر كافي,الهنداوية,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%86%20%D8%B2%D9%87%D8%B1%20%D9%83%D8%A7%D9%81%D9%8A&query_place_id=ChIJNSFlJ4fPwxUR3zVMlsVPPrg
-10,182,ChIJ8b3bbvjPwxURFWs-urNYiQs,لكجري لمستلزمات المقاهي,الهنداوية,https://www.google.com/maps/search/?api=1&query=%D9%84%D9%83%D8%AC%D8%B1%D9%8A%20%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%87%D9%8A&query_place_id=ChIJ8b3bbvjPwxURFWs-urNYiQs
-10,183,ChIJkdMmA9_PwxURNh1FQ_0JZtY,مقهى عشاق القمر,الهنداوية,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%B9%D8%B4%D8%A7%D9%82%20%D8%A7%D9%84%D9%82%D9%85%D8%B1&query_place_id=ChIJkdMmA9_PwxURNh1FQ_0JZtY
-10,184,ChIJ-3CHPwDTwxURzkMC9k0001g,Anwa coffee,الواحة,https://www.google.com/maps/search/?api=1&query=Anwa%20coffee&query_place_id=ChIJ-3CHPwDTwxURzkMC9k0001g
-10,185,ChIJbXheTXjRwxURbe36SXF4Qqw,Aroma Roastery,الواحة,https://www.google.com/maps/search/?api=1&query=Aroma%20Roastery&query_place_id=ChIJbXheTXjRwxURbe36SXF4Qqw
-10,186,ChIJ0WLFbgDRwxURS91_E9AQ3hc,BART | بارت,الواحة,https://www.google.com/maps/search/?api=1&query=BART%20%7C%20%D8%A8%D8%A7%D8%B1%D8%AA&query_place_id=ChIJ0WLFbgDRwxURS91_E9AQ3hc
-10,187,ChIJeXWCDQDTwxUR6h4lcAaHddM,COCO CHICK,الواحة,https://www.google.com/maps/search/?api=1&query=COCO%20CHICK&query_place_id=ChIJeXWCDQDTwxUR6h4lcAaHddM
-10,188,ChIJtRlGTADTwxURBRlOhB_vtx4,Coffee little panda 🐼-باندا كوف,الواحة,https://www.google.com/maps/search/?api=1&query=Coffee%20little%20panda%20%F0%9F%90%BC-%D8%A8%D8%A7%D9%86%D8%AF%D8%A7%20%D9%83%D9%88%D9%81&query_place_id=ChIJtRlGTADTwxURBRlOhB_vtx4
-10,189,ChIJmfbQTADTwxURy1gipxmITFI,Cookie Lab | كوكي لاب,الواحة,https://www.google.com/maps/search/?api=1&query=Cookie%20Lab%20%7C%20%D9%83%D9%88%D9%83%D9%8A%20%D9%84%D8%A7%D8%A8&query_place_id=ChIJmfbQTADTwxURy1gipxmITFI
-10,190,ChIJvUUYFgDTwxURmdn61Z8SWzw,Dunkin دانكن,الواحة,https://www.google.com/maps/search/?api=1&query=Dunkin%20%D8%AF%D8%A7%D9%86%D9%83%D9%86&query_place_id=ChIJvUUYFgDTwxURmdn61Z8SWzw
-10,191,ChIJjacFZQDTwxURr5-T1ayqUoU,Hana coffee,الواحة,https://www.google.com/maps/search/?api=1&query=Hana%20coffee&query_place_id=ChIJjacFZQDTwxURr5-T1ayqUoU
-10,192,ChIJRTG4bgDTwxURfAVBRv6ebEM,Knafa dalal,الواحة,https://www.google.com/maps/search/?api=1&query=Knafa%20dalal&query_place_id=ChIJRTG4bgDTwxURfAVBRv6ebEM
-10,193,ChIJUxLi2BDTwxURm4PahNHYprc,Laymatcha لاي ماتشا (سحابي),الواحة,https://www.google.com/maps/search/?api=1&query=Laymatcha%20%D9%84%D8%A7%D9%8A%20%D9%85%D8%A7%D8%AA%D8%B4%D8%A7%20%28%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%29&query_place_id=ChIJUxLi2BDTwxURm4PahNHYprc
-10,194,ChIJqzkGNQDTwxUR5QWWJCCMfZY,Mi fav,الواحة,https://www.google.com/maps/search/?api=1&query=Mi%20fav&query_place_id=ChIJqzkGNQDTwxUR5QWWJCCMfZY
-10,195,ChIJcwwNAADTwxURSEdVcEUfVtA,MiX,الواحة,https://www.google.com/maps/search/?api=1&query=MiX&query_place_id=ChIJcwwNAADTwxURSEdVcEUfVtA
-10,196,ChIJK7kSkfvTwxUR6RYZJgCLsf8,M’s cafè,الواحة,https://www.google.com/maps/search/?api=1&query=M%E2%80%99s%20caf%C3%A8&query_place_id=ChIJK7kSkfvTwxUR6RYZJgCLsf8
-10,197,ChIJg6F5TvnTwxURWTE-ZjnK25Y,Shanz Cafe,الواحة,https://www.google.com/maps/search/?api=1&query=Shanz%20Cafe&query_place_id=ChIJg6F5TvnTwxURWTE-ZjnK25Y
-10,198,ChIJwVnAA-vTwxURy3uF6JGHKVI,Star cafe,الواحة,https://www.google.com/maps/search/?api=1&query=Star%20cafe&query_place_id=ChIJwVnAA-vTwxURy3uF6JGHKVI
-10,199,ChIJZXT_XADTwxUR0IFyUOTbzFk,اتاي 4U,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%AA%D8%A7%D9%8A%204U&query_place_id=ChIJZXT_XADTwxUR0IFyUOTbzFk
-10,200,ChIJO7JIGwDRwxUR-sKsFelhkjw,استكَـانة النوخذه,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D8%AA%D9%83%D9%8E%D9%80%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D9%86%D9%88%D8%AE%D8%B0%D9%87&query_place_id=ChIJO7JIGwDRwxUR-sKsFelhkjw
-10,201,ChIJzR2OTwDTwxURgFM1cwvG1Cs,الكوب المقلوب,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%83%D9%88%D8%A8%20%D8%A7%D9%84%D9%85%D9%82%D9%84%D9%88%D8%A8&query_place_id=ChIJzR2OTwDTwxURgFM1cwvG1Cs
-10,202,ChIJpUjxCgDTwxURqd3TjwQLuWM,المذاق المغربي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJpUjxCgDTwxURqd3TjwQLuWM
-10,203,ChIJLXDQKgDTwxUR__b_HEoZcAI,المذاق المغربي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJLXDQKgDTwxUR__b_HEoZcAI
-10,204,ChIJ1631XADRwxURzsPUSWjC_xk,الواحه,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D9%87&query_place_id=ChIJ1631XADRwxURzsPUSWjC_xk
-10,205,ChIJZc5MMADTwxURXzno9N4lbg0,بارنز,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJZc5MMADTwxURXzno9N4lbg0
-10,206,ChIJg4ZfbQDTwxURtaOE_1Bv_jU,بارنز,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJg4ZfbQDTwxURtaOE_1Bv_jU
-10,207,ChIJ_8DCd9PTwxURZhAsUgcr-zE,بارنز كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%A7%D8%B1%D9%86%D8%B2%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJ_8DCd9PTwxURZhAsUgcr-zE
-10,208,ChIJyZmGLBDRwxURy37taAGkYkg,براد الكيف ٢,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%A7%D8%AF%20%D8%A7%D9%84%D9%83%D9%8A%D9%81%20%D9%A2&query_place_id=ChIJyZmGLBDRwxURy37taAGkYkg
-10,209,ChIJzepWegDRwxURbqqYs6fc0EA,براد محكور,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%A7%D8%AF%20%D9%85%D8%AD%D9%83%D9%88%D8%B1&query_place_id=ChIJzepWegDRwxURbqqYs6fc0EA
-10,210,ChIJK6bby0LTwxURnJ7w3pEnhho,بريل كافي فرع سندس,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D9%8A%D9%84%20%D9%83%D8%A7%D9%81%D9%8A%20%D9%81%D8%B1%D8%B9%20%D8%B3%D9%86%D8%AF%D8%B3&query_place_id=ChIJK6bby0LTwxURnJ7w3pEnhho
-10,211,ChIJs9z0YADRwxURH4bIrB1QQ0o,بسطة أماني الجهني,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B3%D8%B7%D8%A9%20%D8%A3%D9%85%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AC%D9%87%D9%86%D9%8A&query_place_id=ChIJs9z0YADRwxURH4bIrB1QQ0o
-10,212,ChIJnz1gEQDTwxURuO1Vt-wMRfE,بسطه شاهي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B3%D8%B7%D9%87%20%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJnz1gEQDTwxURuO1Vt-wMRfE
-10,213,ChIJF0YcOgDTwxUR0Qp1-Q-Cs5Y,بوبا بيرلز - boba pearls,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D8%A8%D8%A7%20%D8%A8%D9%8A%D8%B1%D9%84%D8%B2%20-%20boba%20pearls&query_place_id=ChIJF0YcOgDTwxUR0Qp1-Q-Cs5Y
-10,214,ChIJF-CaQADRwxUR5InBUbHvj5I,ترك شيخه 🥭,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%B1%D9%83%20%D8%B4%D9%8A%D8%AE%D9%87%20%F0%9F%A5%AD&query_place_id=ChIJF-CaQADRwxUR5InBUbHvj5I
-10,215,ChIJzyCyjWLTwxURN99q32gpQxQ,جاب كوكيز - الواحة,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%A7%D8%A8%20%D9%83%D9%88%D9%83%D9%8A%D8%B2%20-%20%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%A9&query_place_id=ChIJzyCyjWLTwxURN99q32gpQxQ
-10,216,ChIJU5vtNwDRwxUR4rFdt-54Chc,جذوة .. للشاي العدني,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%B0%D9%88%D8%A9%20..%20%D9%84%D9%84%D8%B4%D8%A7%D9%8A%20%D8%A7%D9%84%D8%B9%D8%AF%D9%86%D9%8A&query_place_id=ChIJU5vtNwDRwxUR4rFdt-54Chc
-10,217,ChIJTaPtRwDTwxURhSlptnAgjnQ,جلسة عرب 2,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%84%D8%B3%D8%A9%20%D8%B9%D8%B1%D8%A8%202&query_place_id=ChIJTaPtRwDTwxURhSlptnAgjnQ
-10,218,ChIJ4YgtEgDTwxURwHwU5kIzBj4,جمرة ٩٢,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%85%D8%B1%D8%A9%20%D9%A9%D9%A2&query_place_id=ChIJ4YgtEgDTwxURwHwU5kIzBj4
-10,219,ChIJBzQDc3zTwxURo2RBN3ZGOJY,حبكه تي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AD%D8%A8%D9%83%D9%87%20%D8%AA%D9%8A&query_place_id=ChIJBzQDc3zTwxURo2RBN3ZGOJY
-10,220,ChIJB2WBFyXTwxURuQu3SnSQo38,دانجي | Danji,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%A7%D9%86%D8%AC%D9%8A%20%7C%20Danji&query_place_id=ChIJB2WBFyXTwxURuQu3SnSQo38
-10,221,ChIJLUc_uNPRwxURs-nVYXXtwXk,دريع,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AF%D8%B1%D9%8A%D8%B9&query_place_id=ChIJLUc_uNPRwxURs-nVYXXtwXk
-10,222,ChIJcbtO58DTwxURLL1QflWFlvQ,ديجون كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%8A%D8%AC%D9%88%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJcbtO58DTwxURLL1QflWFlvQ
-10,223,ChIJU1FQEwDTwxURMJXyoCKHkOk,رشفة شاي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%B4%D9%81%D8%A9%20%D8%B4%D8%A7%D9%8A&query_place_id=ChIJU1FQEwDTwxURMJXyoCKHkOk
-10,224,ChIJ5SIudADTwxUR1FFIZTjkv2c,روزيستا,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%88%D8%B2%D9%8A%D8%B3%D8%AA%D8%A7&query_place_id=ChIJ5SIudADTwxUR1FFIZTjkv2c
-10,225,ChIJlWUo4UXRwxURfTnjD3DSMmk,روقها,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%88%D9%82%D9%87%D8%A7&query_place_id=ChIJlWUo4UXRwxURfTnjD3DSMmk
-10,226,ChIJs1tPIDDTwxURYIQJVxxQdJQ,سبرنت Sprint,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B3%D8%A8%D8%B1%D9%86%D8%AA%20Sprint&query_place_id=ChIJs1tPIDDTwxURYIQJVxxQdJQ
-10,227,ChIJkQQEgMLTwxUROzMG-R3xMaY,سيد النكهات,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D9%83%D9%87%D8%A7%D8%AA&query_place_id=ChIJkQQEgMLTwxUROzMG-R3xMaY
-10,228,ChIJS9iLPADRwxURPxKu4eX9MGI,شاهي ابو تركي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D8%A7%D8%A8%D9%88%20%D8%AA%D8%B1%D9%83%D9%8A&query_place_id=ChIJS9iLPADRwxURPxKu4eX9MGI
-10,229,ChIJR2FmDgDTwxUR0LjKk1vrF7U,شاهي الشايب,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D8%A7%D9%84%D8%B4%D8%A7%D9%8A%D8%A8&query_place_id=ChIJR2FmDgDTwxUR0LjKk1vrF7U
-10,230,ChIJBfxJaQDTwxURf5UsQtz36SI,شاهي دعشوش,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D8%AF%D8%B9%D8%B4%D9%88%D8%B4&query_place_id=ChIJBfxJaQDTwxURf5UsQtz36SI
-10,231,ChIJ_bqW2EzTwxURV3TyM2VWaSU,شاهي رابح,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D8%B1%D8%A7%D8%A8%D8%AD&query_place_id=ChIJ_bqW2EzTwxURV3TyM2VWaSU
-10,232,ChIJUYu1LADTwxURRpDdikZAZYc,شاهينا (شاهي على الحطب),الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%A7%20%28%D8%B4%D8%A7%D9%87%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AD%D8%B7%D8%A8%29&query_place_id=ChIJUYu1LADTwxURRpDdikZAZYc
-10,233,ChIJESmHx3nTwxURCblsa5LfP1A,شاي جزة,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%AC%D8%B2%D8%A9&query_place_id=ChIJESmHx3nTwxURCblsa5LfP1A
-10,234,ChIJY5o9dQDTwxURTKTbBzCNTuE,شاي شّداد,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%B4%D9%91%D8%AF%D8%A7%D8%AF&query_place_id=ChIJY5o9dQDTwxURTKTbBzCNTuE
-10,235,ChIJpfJdXgDTwxURXeMMi4ys7Xk,شاي عذب,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%B9%D8%B0%D8%A8&query_place_id=ChIJpfJdXgDTwxURXeMMi4ys7Xk
-10,236,ChIJ3wdaQADTwxURPf2SMxsVZRg,شاي و قهوة الغربية,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D9%88%20%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9&query_place_id=ChIJ3wdaQADTwxURPf2SMxsVZRg
-10,237,ChIJjXorYEnNwxURGE6Tfy8oUBk,شاي و نكهات نادرز,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D9%88%20%D9%86%D9%83%D9%87%D8%A7%D8%AA%20%D9%86%D8%A7%D8%AF%D8%B1%D8%B2&query_place_id=ChIJjXorYEnNwxURGE6Tfy8oUBk
-10,238,ChIJiyOw2OjTwxURIo4ybJkrABY,شركة اللون بني,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D9%84%D9%88%D9%86%20%D8%A8%D9%86%D9%8A&query_place_id=ChIJiyOw2OjTwxURIo4ybJkrABY
-10,239,ChIJf7KidyDTwxUR5CBk4e1iMfc,صكة شاهي,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%83%D8%A9%20%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJf7KidyDTwxUR5CBk4e1iMfc
-10,240,ChIJFfXzQwDTwxURpFTryN2YHeM,عبودي احلى ذوق,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D9%88%D8%AF%D9%8A%20%D8%A7%D8%AD%D9%84%D9%89%20%D8%B0%D9%88%D9%82&query_place_id=ChIJFfXzQwDTwxURpFTryN2YHeM
-10,241,ChIJy7UvcADRwxURI7BsES3yjMU,عزيز كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B2%D9%8A%D8%B2%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJy7UvcADRwxURI7BsES3yjMU
-10,242,ChIJQSGDZgDTwxURG7PMKjWmyvM,عشق كافية,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B4%D9%82%20%D9%83%D8%A7%D9%81%D9%8A%D8%A9&query_place_id=ChIJQSGDZgDTwxURG7PMKjWmyvM
-10,243,ChIJ7yE6mCrTwxUR3gfbLBjolYU,عصيرات رواد المحترفون,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B5%D9%8A%D8%B1%D8%A7%D8%AA%20%D8%B1%D9%88%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%88%D9%86&query_place_id=ChIJ7yE6mCrTwxUR3gfbLBjolYU
-10,244,ChIJHf1DQwDTwxURaYZWgwbAFH0,عنوان القهوة,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJHf1DQwDTwxURaYZWgwbAFH0
-10,245,ChIJNcD5tkvTwxURbHE9lHxW6_A,عنوان القهوة,الواحة,https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJNcD5tkvTwxURbHE9lHxW6_A
-10,246,ChIJvc_CCgDRwxURBE_fWfiYef8,قمر,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%85%D8%B1&query_place_id=ChIJvc_CCgDRwxURBE_fWfiYef8
-10,247,ChIJ_QN9RwDRwxURGIxABggNaLo,قمرهـ QMRH,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%85%D8%B1%D9%87%D9%80%20QMRH&query_place_id=ChIJ_QN9RwDRwxURGIxABggNaLo
-10,248,ChIJiZQSTQDRwxUR0N3LubXePU8,قهوة النجوم,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85&query_place_id=ChIJiZQSTQDRwxUR0N3LubXePU8
-10,249,ChIJcwAuKADTwxURT7rQ8jktDaU,قهوة صحارى,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%B5%D8%AD%D8%A7%D8%B1%D9%89&query_place_id=ChIJcwAuKADTwxURT7rQ8jktDaU
-10,250,ChIJc8-KLgDTwxURck8OdYcvpWk,قهوة لوز,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D9%84%D9%88%D8%B2&query_place_id=ChIJc8-KLgDTwxURck8OdYcvpWk
-10,251,ChIJuaaBTFHTwxURRtqRHqFiugc,قييم مزاجك,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%8A%D9%8A%D9%85%20%D9%85%D8%B2%D8%A7%D8%AC%D9%83&query_place_id=ChIJuaaBTFHTwxURRtqRHqFiugc
-10,252,ChIJVROBTADRwxURPZXhDxuT1-Y,كاسه شاهي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D8%B3%D9%87%20%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJVROBTADRwxURPZXhDxuT1-Y
-10,253,ChIJNXygSADRwxURUFXopyLXHNk,كافتريا شباتي و صامولي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D8%AA%D8%B1%D9%8A%D8%A7%20%D8%B4%D8%A8%D8%A7%D8%AA%D9%8A%20%D9%88%20%D8%B5%D8%A7%D9%85%D9%88%D9%84%D9%8A&query_place_id=ChIJNXygSADRwxURUFXopyLXHNk
-10,254,ChIJVVp9QqPRwxUR-cq4Sq_OiVw,كباية شاي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A8%D8%A7%D9%8A%D8%A9%20%D8%B4%D8%A7%D9%8A&query_place_id=ChIJVVp9QqPRwxUR-cq4Sq_OiVw
-10,255,ChIJ-bJsI8_iBxYRUrHgeYgMTXA,كرسبي كريم,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D9%83%D8%B1%D9%8A%D9%85&query_place_id=ChIJ-bJsI8_iBxYRUrHgeYgMTXA
-10,256,ChIJv6HIKybTwxURbpnbSk7er8Q,كريب ووافل | CREPE AND WAFFLE,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D9%8A%D8%A8%20%D9%88%D9%88%D8%A7%D9%81%D9%84%20%7C%20CREPE%20AND%20WAFFLE&query_place_id=ChIJv6HIKybTwxURbpnbSk7er8Q
-10,257,ChIJOd70W67TwxURtlIiBDhIEY0,كم ترو كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%85%20%D8%AA%D8%B1%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJOd70W67TwxURtlIiBDhIEY0
-10,258,ChIJdcMELWrTwxURMJAILFzK_kc,كوفي ريفو,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%81%D9%8A%20%D8%B1%D9%8A%D9%81%D9%88&query_place_id=ChIJdcMELWrTwxURMJAILFzK_kc
-10,259,ChIJEZVgNgDRwxUR5n28JKaRXl4,كيف الشاي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%8A%D9%81%20%D8%A7%D9%84%D8%B4%D8%A7%D9%8A&query_place_id=ChIJEZVgNgDRwxUR5n28JKaRXl4
-10,260,ChIJn0iHRwDTwxUR3AI7-VYrZXU,كيمس,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%8A%D9%85%D8%B3&query_place_id=ChIJn0iHRwDTwxUR3AI7-VYrZXU
-10,261,ChIJAVEo1lTTwxURYoAmHymGFbc,لابيلا | درايف ثرو,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%84%D8%A7%D8%A8%D9%8A%D9%84%D8%A7%20%7C%20%D8%AF%D8%B1%D8%A7%D9%8A%D9%81%20%D8%AB%D8%B1%D9%88&query_place_id=ChIJAVEo1lTTwxURYoAmHymGFbc
-10,262,ChIJk5In-GTTwxURkwFdvG8hYds,لفه وشاهي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%84%D9%81%D9%87%20%D9%88%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJk5In-GTTwxURkwFdvG8hYds
-10,263,ChIJ0fTCXaXTwxURyz2ix_n-Bmo,مارنز القهوه العجيبه,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D9%86%D8%B2%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D9%87%20%D8%A7%D9%84%D8%B9%D8%AC%D9%8A%D8%A8%D9%87&query_place_id=ChIJ0fTCXaXTwxURyz2ix_n-Bmo
-10,264,ChIJr2p5AgDRwxURnn4ntCYW9PI,ماكدونالدز,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D9%83%D8%AF%D9%88%D9%86%D8%A7%D9%84%D8%AF%D8%B2&query_place_id=ChIJr2p5AgDRwxURnn4ntCYW9PI
-10,265,ChIJH5ptCADTwxUR7EiXOS_VbIk,متجر فوح قهوتنا ، قهوة سعودية,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AA%D8%AC%D8%B1%20%D9%81%D9%88%D8%AD%20%D9%82%D9%87%D9%88%D8%AA%D9%86%D8%A7%20%D8%8C%20%D9%82%D9%87%D9%88%D8%A9%20%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9&query_place_id=ChIJH5ptCADTwxUR7EiXOS_VbIk
-10,266,ChIJT3gBYlDRwxURtWX2LFTQfdQ,محمصة سَروُ | حي الواحة,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%85%D8%B5%D8%A9%20%D8%B3%D9%8E%D8%B1%D9%88%D9%8F%20%7C%20%D8%AD%D9%8A%20%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%A9&query_place_id=ChIJT3gBYlDRwxURtWX2LFTQfdQ
-10,267,ChIJgZZMKvHTwxURTUKS0KDQmzY,مربع القهوة,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D8%A8%D8%B9%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJgZZMKvHTwxURTUKS0KDQmzY
-10,268,ChIJM94u9hzTwxURQrE--go_O8A,مرواق,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%88%D8%A7%D9%82&query_place_id=ChIJM94u9hzTwxURQrE--go_O8A
-10,269,ChIJb8wOEQDTwxUR1qU542QJ8oo,مقهى التجمع الشرقي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A&query_place_id=ChIJb8wOEQDTwxUR1qU542QJ8oo
-10,270,ChIJO7t0bDrTwxURoJDGOcV5TWs,مقهى مطل الواحة,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D9%85%D8%B7%D9%84%20%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%A9&query_place_id=ChIJO7t0bDrTwxURoJDGOcV5TWs
-10,271,ChIJMQz-PQDRwxURotuL39dsj6o,منطقة التركات - عربات الطعام والمشروبات المتنقلة,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%B7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D8%A7%D8%AA%20-%20%D8%B9%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%86%D9%82%D9%84%D8%A9&query_place_id=ChIJMQz-PQDRwxURotuL39dsj6o
-10,272,ChIJk3yipFnTwxURQEXqCEVJ9Yw,موليه كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D9%84%D9%8A%D9%87%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJk3yipFnTwxURQEXqCEVJ9Yw
-10,273,ChIJ51g8GgDTwxURg7rQkFVdUvU,ميكاتو كافيه,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%8A%D9%83%D8%A7%D8%AA%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJ51g8GgDTwxURg7rQkFVdUvU
-10,274,ChIJC-5v1BnZwxURaOhPTCDCAnU,يافا سويت - YAVA SWEETS,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%8A%D8%A7%D9%81%D8%A7%20%D8%B3%D9%88%D9%8A%D8%AA%20-%20YAVA%20SWEETS&query_place_id=ChIJC-5v1BnZwxURaOhPTCDCAnU
-10,275,ChIJ9_3GBQDTwxURK8WuPxpuF_Y,يور ماتشا متجر سحابي,الواحة,https://www.google.com/maps/search/?api=1&query=%D9%8A%D9%88%D8%B1%20%D9%85%D8%A7%D8%AA%D8%B4%D8%A7%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A&query_place_id=ChIJ9_3GBQDTwxURK8WuPxpuF_Y
-10,276,ChIJ8SGNEQC7wxURnGOotrMXnZw,Shado,الوادي,https://www.google.com/maps/search/?api=1&query=Shado&query_place_id=ChIJ8SGNEQC7wxURnGOotrMXnZw
-10,277,ChIJm3S7_ka3wxURJ3DeSGeJpl8,مستودع كافيين لاب,الوادي,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%20%D9%83%D8%A7%D9%81%D9%8A%D9%8A%D9%86%20%D9%84%D8%A7%D8%A8&query_place_id=ChIJm3S7_ka3wxURJ3DeSGeJpl8
-10,278,ChIJzZojRgDPwxURzLSx4bt_pK8,Alesai apartment,الورود,https://www.google.com/maps/search/?api=1&query=Alesai%20apartment&query_place_id=ChIJzZojRgDPwxURzLSx4bt_pK8
-10,279,ChIJOwMlS2PPwxUR8CjqA55vL3M,Dunkin' - دانكن,الورود,https://www.google.com/maps/search/?api=1&query=Dunkin%27%20-%20%D8%AF%D8%A7%D9%86%D9%83%D9%86&query_place_id=ChIJOwMlS2PPwxUR8CjqA55vL3M
-10,280,ChIJneZ4TgDPwxURCTZCm7bRfCE,Enjoy cafe | Al Wurud,الورود,https://www.google.com/maps/search/?api=1&query=Enjoy%20cafe%20%7C%20Al%20Wurud&query_place_id=ChIJneZ4TgDPwxURCTZCm7bRfCE
-10,281,ChIJ56GXJwDPwxURixyH50U5cMY,Happy Food,الورود,https://www.google.com/maps/search/?api=1&query=Happy%20Food&query_place_id=ChIJ56GXJwDPwxURixyH50U5cMY
-10,282,ChIJfYO8hr7PwxUR5-9UpckgAyA,Kaz cookies,الورود,https://www.google.com/maps/search/?api=1&query=Kaz%20cookies&query_place_id=ChIJfYO8hr7PwxUR5-9UpckgAyA
-10,283,ChIJQxO5QO3PwxURG9XxvzOKupY,RAIN | رين,الورود,https://www.google.com/maps/search/?api=1&query=RAIN%20%7C%20%D8%B1%D9%8A%D9%86&query_place_id=ChIJQxO5QO3PwxURG9XxvzOKupY
-10,284,ChIJ4yYdDADPwxUR5lzTYh-I5aI,Saqara Cafe,الورود,https://www.google.com/maps/search/?api=1&query=Saqara%20Cafe&query_place_id=ChIJ4yYdDADPwxUR5lzTYh-I5aI
-10,285,ChIJg1MZtp_TwxURh9z3Js8K5XY,Swoop waffle & coffee,الورود,https://www.google.com/maps/search/?api=1&query=Swoop%20waffle%20%26%20coffee&query_place_id=ChIJg1MZtp_TwxURh9z3Js8K5XY
-10,286,ChIJIfsvG1zPwxURkqj-KxocnqQ,UCOFFEE,الورود,https://www.google.com/maps/search/?api=1&query=UCOFFEE&query_place_id=ChIJIfsvG1zPwxURkqj-KxocnqQ
-10,287,ChIJWZf-CwDPwxUR2jmnshbxZw8,barns,الورود,https://www.google.com/maps/search/?api=1&query=barns&query_place_id=ChIJWZf-CwDPwxUR2jmnshbxZw8
-10,288,ChIJeYeINYrPwxURS3gAPzgOgT0,أباريق,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%A8%D8%A7%D8%B1%D9%8A%D9%82&query_place_id=ChIJeYeINYrPwxURS3gAPzgOgT0
-10,289,ChIJSYmOSLzPwxURdIB46AowtaY,استكانة,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D8%AA%D9%83%D8%A7%D9%86%D8%A9&query_place_id=ChIJSYmOSLzPwxURdIB46AowtaY
-10,290,ChIJc8hebwDPwxURce92nwDqVaY,الدلة المهيلة,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AF%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D9%8A%D9%84%D8%A9&query_place_id=ChIJc8hebwDPwxURce92nwDqVaY
-10,291,ChIJcV3-fgDPwxURrVrHWPQN8ls,الغصن المغربي,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%BA%D8%B5%D9%86%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJcV3-fgDPwxURrVrHWPQN8ls
-10,292,ChIJK8RvTTzOwxURN_NFEDacitI,المذاق المغربي Moroccan Taste,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%20Moroccan%20Taste&query_place_id=ChIJK8RvTTzOwxURN_NFEDacitI
-10,293,ChIJSTnoCwDPwxUReL5WJ_YvYTs,المهند للشاهي,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%20%D9%84%D9%84%D8%B4%D8%A7%D9%87%D9%8A&query_place_id=ChIJSTnoCwDPwxUReL5WJ_YvYTs
-10,294,ChIJA-GGTADPwxUR9VzRZh_y-OU,بووم سلاش,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D9%88%D9%85%20%D8%B3%D9%84%D8%A7%D8%B4&query_place_id=ChIJA-GGTADPwxUR9VzRZh_y-OU
-10,295,ChIJAxwZsozPwxUR50Ec4WHRq7Y,بيو كافيه اوسيس مول,الورود,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%8A%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A7%D9%88%D8%B3%D9%8A%D8%B3%20%D9%85%D9%88%D9%84&query_place_id=ChIJAxwZsozPwxUR50Ec4WHRq7Y
-10,296,ChIJqd7KeQDPwxUR04GovlEvyzY,ترك قهوة ومديدة سودانية,الورود,https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%B1%D9%83%20%D9%82%D9%87%D9%88%D8%A9%20%D9%88%D9%85%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9&query_place_id=ChIJqd7KeQDPwxUR04GovlEvyzY
-10,297,ChIJlw6faQDPwxUR2RMxKHw1SWg,توب شاين كافيه,الورود,https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%88%D8%A8%20%D8%B4%D8%A7%D9%8A%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJlw6faQDPwxUR2RMxKHw1SWg
-10,298,ChIJUz3CcQDPwxURIyvn50E2tGU,جمرة الرويضان,الورود,https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%85%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D9%88%D9%8A%D8%B6%D8%A7%D9%86&query_place_id=ChIJUz3CcQDPwxURIyvn50E2tGU
-10,299,ChIJdwoRMofPwxURflzxnfvop6g,جمرة غضى,الورود,https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%85%D8%B1%D8%A9%20%D8%BA%D8%B6%D9%89&query_place_id=ChIJdwoRMofPwxURflzxnfvop6g
-10,300,ChIJEx2mVgDPwxURRNXBrnUp8pw,رشفة اتاي,الورود,https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%B4%D9%81%D8%A9%20%D8%A7%D8%AA%D8%A7%D9%8A&query_place_id=ChIJEx2mVgDPwxURRNXBrnUp8pw
-10,301,ChIJJbGT5_nPwxUROYqQFPM7mWE,شاي العسيري,الورود,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A7%D9%84%D8%B9%D8%B3%D9%8A%D8%B1%D9%8A&query_place_id=ChIJJbGT5_nPwxUROYqQFPM7mWE
-10,302,ChIJCTeHfwDPwxURyAXYwFF-8uI,شاي رفيق الليل,الورود,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%B1%D9%81%D9%8A%D9%82%20%D8%A7%D9%84%D9%84%D9%8A%D9%84&query_place_id=ChIJCTeHfwDPwxURyAXYwFF-8uI
-10,303,ChIJiz14wU7PwxUR4QPE_783Ij0,شاي مشـراق Meshraq.Tea,الورود,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D9%85%D8%B4%D9%80%D8%B1%D8%A7%D9%82%20Meshraq.Tea&query_place_id=ChIJiz14wU7PwxUR4QPE_783Ij0
-10,304,ChIJw6wN6yfRwxURLCsb6ilzOBY,قهوة لوز | almonds coffee,الورود,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D9%84%D9%88%D8%B2%20%7C%20almonds%20coffee&query_place_id=ChIJw6wN6yfRwxURLCsb6ilzOBY
-10,305,ChIJucyCu3zPwxURIaAyqTWKesI,كراج كافية,الورود,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B1%D8%A7%D8%AC%20%D9%83%D8%A7%D9%81%D9%8A%D8%A9&query_place_id=ChIJucyCu3zPwxURIaAyqTWKesI
-10,306,ChIJp_AIFwDPwxURIASNeuJvRK4,كوكيز مونستر (حي الورود) Cookies’ Monster,الورود,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%83%D9%8A%D8%B2%20%D9%85%D9%88%D9%86%D8%B3%D8%AA%D8%B1%20%28%D8%AD%D9%8A%20%D8%A7%D9%84%D9%88%D8%B1%D9%88%D8%AF%29%20Cookies%E2%80%99%20Monster&query_place_id=ChIJp_AIFwDPwxURIASNeuJvRK4
-10,307,ChIJ55IkVQDPwxUR5G4j2RjAoYo,مشراق / افضل مزاج,الورود,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B4%D8%B1%D8%A7%D9%82%20/%20%D8%A7%D9%81%D8%B6%D9%84%20%D9%85%D8%B2%D8%A7%D8%AC&query_place_id=ChIJ55IkVQDPwxUR5G4j2RjAoYo
-10,308,ChIJhb8X8sjPwxURg-eXTbRHfHM,مقهى حبق,الورود,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%AD%D8%A8%D9%82&query_place_id=ChIJhb8X8sjPwxURg-eXTbRHfHM
-10,309,ChIJX9kMLADLwxURc4wqeCfRHD8,شاي اتريك | Etreek,الوزيرية,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%A7%D8%AA%D8%B1%D9%8A%D9%83%20%7C%20Etreek&query_place_id=ChIJX9kMLADLwxURc4wqeCfRHD8
-10,310,ChIJf9j5ZfQChAURfSCZ7Inf_p8,قهوة الهيف والضيف,الوزيرية,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%87%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%B6%D9%8A%D9%81&query_place_id=ChIJf9j5ZfQChAURfSCZ7Inf_p8
-10,311,ChIJdRpeCjh7raMR7XRSnV4sAN0,متجر شجرة بُن لتجارة القهوة,الوزيرية,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B4%D8%AC%D8%B1%D8%A9%20%D8%A8%D9%8F%D9%86%20%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJdRpeCjh7raMR7XRSnV4sAN0
-10,312,ChIJXV_4PADNwxURwRBV_ziE6yM,مقهى,الوزيرية,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89&query_place_id=ChIJXV_4PADNwxURwRBV_ziE6yM
-10,313,ChIJIcUBm9rJwxUR4Hkdr3MxtOk,Dunkin' - دانكن,بترومين,https://www.google.com/maps/search/?api=1&query=Dunkin%27%20-%20%D8%AF%D8%A7%D9%86%D9%83%D9%86&query_place_id=ChIJIcUBm9rJwxUR4Hkdr3MxtOk
-10,314,ChIJB4UYMgDJwxUR7-PpMRpH9eg,Gulail,بترومين,https://www.google.com/maps/search/?api=1&query=Gulail&query_place_id=ChIJB4UYMgDJwxUR7-PpMRpH9eg
-10,315,ChIJU_WmDgDJwxUR1dbX9lj2tYE,Old Dellah,بترومين,https://www.google.com/maps/search/?api=1&query=Old%20Dellah&query_place_id=ChIJU_WmDgDJwxUR1dbX9lj2tYE
-10,316,ChIJ83U5aQDJwxURLjZV2FWchvE,Yasin house,بترومين,https://www.google.com/maps/search/?api=1&query=Yasin%20house&query_place_id=ChIJ83U5aQDJwxURLjZV2FWchvE
-10,317,ChIJm02HWHDVwxUR7n37Z5N4svQ,#space,بريمان,https://www.google.com/maps/search/?api=1&query=%23space&query_place_id=ChIJm02HWHDVwxUR7n37Z5N4svQ
-10,318,ChIJFRVROwDXwxUROg__XJrSQw4,Kims,بريمان,https://www.google.com/maps/search/?api=1&query=Kims&query_place_id=ChIJFRVROwDXwxUROg__XJrSQw4
-10,319,ChIJj4v6PQDXwxURDfruoqIbO7M,MY JUICE,بريمان,https://www.google.com/maps/search/?api=1&query=MY%20JUICE&query_place_id=ChIJj4v6PQDXwxURDfruoqIbO7M
-10,320,ChIJAV_0AwDXwxURdsRRjJqluIk,Nearby wok town,بريمان,https://www.google.com/maps/search/?api=1&query=Nearby%20wok%20town&query_place_id=ChIJAV_0AwDXwxURdsRRjJqluIk
-10,321,ChIJ6bZ9_Y3VwxURkJAOeXB31-M,آركا كافيه,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A2%D8%B1%D9%83%D8%A7%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJ6bZ9_Y3VwxURkJAOeXB31-M
-10,322,ChIJi2sFr3zWwxURLOSLnXtNEls,إسطبل د/حامد المطبقاني,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A5%D8%B3%D8%B7%D8%A8%D9%84%20%D8%AF/%D8%AD%D8%A7%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D9%82%D8%A7%D9%86%D9%8A&query_place_id=ChIJi2sFr3zWwxURLOSLnXtNEls
-10,323,ChIJJ1nkWADXwxURici0DqLLymA,ارض الخير للقهوه السودانية,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%84%D9%84%D9%82%D9%87%D9%88%D9%87%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D8%A9&query_place_id=ChIJJ1nkWADXwxURici0DqLLymA
-10,324,ChIJazHTHwDXwxURezlDIIky24Y,ام ون M1,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%85%20%D9%88%D9%86%20M1&query_place_id=ChIJazHTHwDXwxURezlDIIky24Y
-10,325,ChIJZwTiawDXwxURT-Lmur1-I_I,بريما,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D9%8A%D9%85%D8%A7&query_place_id=ChIJZwTiawDXwxURT-Lmur1-I_I
-10,326,ChIJ8ZIvSADXwxURkSDhvWn1rzs,بسطة ابو غامد 07 الفرع 2,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B3%D8%B7%D8%A9%20%D8%A7%D8%A8%D9%88%20%D8%BA%D8%A7%D9%85%D8%AF%2007%20%D8%A7%D9%84%D9%81%D8%B1%D8%B9%202&query_place_id=ChIJ8ZIvSADXwxURkSDhvWn1rzs
-10,327,ChIJ86uVLCTVwxURr_ixImq_i-s,تفضل,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%81%D8%B6%D9%84&query_place_id=ChIJ86uVLCTVwxURr_ixImq_i-s
-10,328,ChIJM79oawDXwxURnkZd1j8A7LU,حلا امولة,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%84%D8%A7%20%D8%A7%D9%85%D9%88%D9%84%D8%A9&query_place_id=ChIJM79oawDXwxURnkZd1j8A7LU
-10,329,ChIJUcTtZ4DVwxURAWSXkIQCouo,حمسة للقهوة المختصة,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%85%D8%B3%D8%A9%20%D9%84%D9%84%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B5%D8%A9&query_place_id=ChIJUcTtZ4DVwxURAWSXkIQCouo
-10,330,ChIJa-qpfQDXwxURgVZp3RhLE1c,خواضه يتنا,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%AE%D9%88%D8%A7%D8%B6%D9%87%20%D9%8A%D8%AA%D9%86%D8%A7&query_place_id=ChIJa-qpfQDXwxURgVZp3RhLE1c
-10,331,ChIJQbPCLADXwxURCOqsIZLcn1A,سيف قهوة مختصة,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%8A%D9%81%20%D9%82%D9%87%D9%88%D8%A9%20%D9%85%D8%AE%D8%AA%D8%B5%D8%A9&query_place_id=ChIJQbPCLADXwxURCOqsIZLcn1A
-10,332,ChIJ0z7jOADXwxURKNI49e2L8AE,شاهي جمر موزون,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D8%AC%D9%85%D8%B1%20%D9%85%D9%88%D8%B2%D9%88%D9%86&query_place_id=ChIJ0z7jOADXwxURKNI49e2L8AE
-10,333,ChIJGWfWTgDVwxURIyq7XewljKc,شاهي قديمك نديمك,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%87%D9%8A%20%D9%82%D8%AF%D9%8A%D9%85%D9%83%20%D9%86%D8%AF%D9%8A%D9%85%D9%83&query_place_id=ChIJGWfWTgDVwxURIyq7XewljKc
-10,334,ChIJNyHysXjXwxURFSv04sbRSwU,شاي عُبُورٌ,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%20%D8%B9%D9%8F%D8%A8%D9%8F%D9%88%D8%B1%D9%8C&query_place_id=ChIJNyHysXjXwxURFSv04sbRSwU
-10,335,ChIJE8HNfgDXwxURYK3ocxs5Jn8,شباتي وشاي كرك ابو احمد,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A8%D8%A7%D8%AA%D9%8A%20%D9%88%D8%B4%D8%A7%D9%8A%20%D9%83%D8%B1%D9%83%20%D8%A7%D8%A8%D9%88%20%D8%A7%D8%AD%D9%85%D8%AF&query_place_id=ChIJE8HNfgDXwxURYK3ocxs5Jn8
-10,336,ChIJCWMhMOzXwxURuh2KPqpulls,شدا احمد عيسى ال مطلق,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%AF%D8%A7%20%D8%A7%D8%AD%D9%85%D8%AF%20%D8%B9%D9%8A%D8%B3%D9%89%20%D8%A7%D9%84%20%D9%85%D8%B7%D9%84%D9%82&query_place_id=ChIJCWMhMOzXwxURuh2KPqpulls
-10,337,ChIJs_xURyjVwxURVVu1tYkWbus,عصيرات ألسلطان,بريمان,https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B5%D9%8A%D8%B1%D8%A7%D8%AA%20%D8%A3%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86&query_place_id=ChIJs_xURyjVwxURVVu1tYkWbus
-10,338,ChIJ2QU7RgDVwxURHK9-wgO1KRo,فلفله القاهره,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%81%D9%84%D9%81%D9%84%D9%87%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D9%87&query_place_id=ChIJ2QU7RgDVwxURHK9-wgO1KRo
-10,339,ChIJmaJhCkXTwxURzFu0oCI4dIA,قمر قهوة مختصة,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%85%D8%B1%20%D9%82%D9%87%D9%88%D8%A9%20%D9%85%D8%AE%D8%AA%D8%B5%D8%A9&query_place_id=ChIJmaJhCkXTwxURzFu0oCI4dIA
-10,340,ChIJb-XuGsTXwxURtcDOrN0D9qE,قهوة الآصاله الحجازيه(حجاز),بريمان,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D8%A2%D8%B5%D8%A7%D9%84%D9%87%20%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%B2%D9%8A%D9%87%28%D8%AD%D8%AC%D8%A7%D8%B2%29&query_place_id=ChIJb-XuGsTXwxURtcDOrN0D9qE
-10,341,ChIJCxDkxVrWwxUR5kC5hQyrZjI,قهوة الفستق,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82&query_place_id=ChIJCxDkxVrWwxUR5kC5hQyrZjI
-10,342,ChIJzeldrS3OwxURTO2Xd5Zo6U0,كافتريا نهر النيل,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D8%AA%D8%B1%D9%8A%D8%A7%20%D9%86%D9%87%D8%B1%20%D8%A7%D9%84%D9%86%D9%8A%D9%84&query_place_id=ChIJzeldrS3OwxURTO2Xd5Zo6U0
-10,343,ChIJw0exfgXXwxURNEG8ztxiq0U,كويك كافية,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D9%8A%D9%83%20%D9%83%D8%A7%D9%81%D9%8A%D8%A9&query_place_id=ChIJw0exfgXXwxURNEG8ztxiq0U
-10,344,ChIJV4MRoe_XwxURxvJOoy3WgTs,كيان,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%8A%D8%A7%D9%86&query_place_id=ChIJV4MRoe_XwxURxvJOoy3WgTs
-10,345,ChIJF4uDXADXwxURv6PM--MAfoo,مطل حائل,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D9%84%20%D8%AD%D8%A7%D8%A6%D9%84&query_place_id=ChIJF4uDXADXwxURv6PM--MAfoo
-10,346,ChIJrc67FiTXwxURbjBqBXoNZ9I,مقهى سوالف روقان,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%B3%D9%88%D8%A7%D9%84%D9%81%20%D8%B1%D9%88%D9%82%D8%A7%D9%86&query_place_id=ChIJrc67FiTXwxURbjBqBXoNZ9I
-10,347,ChIJ3cNofADXwxURxhS8m2LIco8,مقهي الصبايا الاربعه,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%8A%20%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%A7%D8%B1%D8%A8%D8%B9%D9%87&query_place_id=ChIJ3cNofADXwxURxhS8m2LIco8
-10,348,ChIJe5e_2WHXwxUR8ORXzEtbo3g,منعنع,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%B9%D9%86%D8%B9&query_place_id=ChIJe5e_2WHXwxUR8ORXzEtbo3g
-10,349,ChIJwaJ2D57XwxURDQ1xxbgvaiU,نقطه قهوه مختصه,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%86%D9%82%D8%B7%D9%87%20%D9%82%D9%87%D9%88%D9%87%20%D9%85%D8%AE%D8%AA%D8%B5%D9%87&query_place_id=ChIJwaJ2D57XwxURDQ1xxbgvaiU
-10,350,ChIJ7VkDX__XwxURsZ_UGNHlrB0,هيف كافيه,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%87%D9%8A%D9%81%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJ7VkDX__XwxURsZ_UGNHlrB0
-10,351,ChIJGRLJLgDXwxURg0z4jnFc1Fg,وقت القهوة - coffee time,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%88%D9%82%D8%AA%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9%20-%20coffee%20time&query_place_id=ChIJGRLJLgDXwxURg0z4jnFc1Fg
-10,352,ChIJNwjU4wrXwxURnpKAQg2NvcQ,وناسة كافيه,بريمان,https://www.google.com/maps/search/?api=1&query=%D9%88%D9%86%D8%A7%D8%B3%D8%A9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJNwjU4wrXwxURnpKAQg2NvcQ
-10,353,ChIJBYO_LSHOwxUREGW6Ndl7a0I,Arabian Gulf cafe | مقهى الخليج العربي,بني مالك,https://www.google.com/maps/search/?api=1&query=Arabian%20Gulf%20cafe%20%7C%20%D9%85%D9%82%D9%87%D9%89%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A&query_place_id=ChIJBYO_LSHOwxUREGW6Ndl7a0I
-10,354,ChIJmaN6Qo7RwxURizA04wdNXeU,Barn's | بارنز,بني مالك,https://www.google.com/maps/search/?api=1&query=Barn%27s%20%7C%20%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJmaN6Qo7RwxURizA04wdNXeU
-10,355,ChIJj0E-ORfPwxURO-7xipGJb0Q,Coffee Address | عنوان القهوة,بني مالك,https://www.google.com/maps/search/?api=1&query=Coffee%20Address%20%7C%20%D8%B9%D9%86%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJj0E-ORfPwxURO-7xipGJb0Q
-10,356,ChIJJaZ3IADTwxURWOfOtwL-xCs,Drive Hub,بني مالك,https://www.google.com/maps/search/?api=1&query=Drive%20Hub&query_place_id=ChIJJaZ3IADTwxURWOfOtwL-xCs
-10,357,ChIJ5RdeV-DRwxURwH0CloPhoU4,Presso,بني مالك,https://www.google.com/maps/search/?api=1&query=Presso&query_place_id=ChIJ5RdeV-DRwxURwH0CloPhoU4
-10,358,ChIJ9xjNSwDRwxURnQECHtwytMw,Samiha imran,بني مالك,https://www.google.com/maps/search/?api=1&query=Samiha%20imran&query_place_id=ChIJ9xjNSwDRwxURnQECHtwytMw
-10,359,ChIJVUOUIIfRwxURDM2yX58qK5M,diamond coffee,بني مالك,https://www.google.com/maps/search/?api=1&query=diamond%20coffee&query_place_id=ChIJVUOUIIfRwxURDM2yX58qK5M
-10,360,ChIJAxvtdPjRwxUR-5XfsPkekxc,المذاق المغربي,بني مالك,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJAxvtdPjRwxUR-5XfsPkekxc
-10,361,ChIJbaJ8GMTRwxUR1l6TCGVFboU,المذاق المغربي Moroccan Taste,بني مالك,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%20Moroccan%20Taste&query_place_id=ChIJbaJ8GMTRwxUR1l6TCGVFboU
-10,362,ChIJUQ_KaQDRwxURGeBYDqZmyHI,بريسو,بني مالك,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D9%8A%D8%B3%D9%88&query_place_id=ChIJUQ_KaQDRwxURGeBYDqZmyHI
-10,363,ChIJ3cwAPwDTwxURh60HtIWPw8M,ريفيرا مول,بني مالك,https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%8A%D9%81%D9%8A%D8%B1%D8%A7%20%D9%85%D9%88%D9%84&query_place_id=ChIJ3cwAPwDTwxURh60HtIWPw8M
-10,364,ChIJQ7di97LRwxUR7JVoFsslYpA,زد ZED,بني مالك,https://www.google.com/maps/search/?api=1&query=%D8%B2%D8%AF%20ZED&query_place_id=ChIJQ7di97LRwxUR7JVoFsslYpA
-10,365,ChIJO-n-LSHOwxURgc6f_RnRZ0I,قهوة شاي كافتيريا,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D8%B4%D8%A7%D9%8A%20%D9%83%D8%A7%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7&query_place_id=ChIJO-n-LSHOwxURgc6f_RnRZ0I
-10,366,ChIJy6NHwCbOwxURKa3z4kCxyIY,كافتريا الجزيرة . قهوة مصرين,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%A7%D9%81%D8%AA%D8%B1%D9%8A%D8%A7%20%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9%20.%20%D9%82%D9%87%D9%88%D8%A9%20%D9%85%D8%B5%D8%B1%D9%8A%D9%86&query_place_id=ChIJy6NHwCbOwxURKa3z4kCxyIY
-10,367,ChIJ87t-HgDTwxURqaXxzbkj3wk,كشك ام راكان,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D9%83%20%D8%A7%D9%85%20%D8%B1%D8%A7%D9%83%D8%A7%D9%86&query_place_id=ChIJ87t-HgDTwxURqaXxzbkj3wk
-10,368,ChIJI_pWuybOwxURqNklNdXwpss,كفتيريا عدن,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7%20%D8%B9%D8%AF%D9%86&query_place_id=ChIJI_pWuybOwxURqNklNdXwpss
-10,369,ChIJZ2pAw-XPwxURx2HD8zFbmMI,كفتيريا يافع,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7%20%D9%8A%D8%A7%D9%81%D8%B9&query_place_id=ChIJZ2pAw-XPwxURx2HD8zFbmMI
-10,370,ChIJwx0sE7rTwxURsADfiyENdQo,كورس جرايند | Coarse Grind,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B1%D8%B3%20%D8%AC%D8%B1%D8%A7%D9%8A%D9%86%D8%AF%20%7C%20Coarse%20Grind&query_place_id=ChIJwx0sE7rTwxURsADfiyENdQo
-10,371,ChIJKSpKM-nRwxURLzDjK4qpKEU,مقهى وكافيه عمو كرم لتقديم المشروبات والشيشة,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D9%88%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%B9%D9%85%D9%88%20%D9%83%D8%B1%D9%85%20%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B4%D9%8A%D8%B4%D8%A9&query_place_id=ChIJKSpKM-nRwxURLzDjK4qpKEU
-10,372,ChIJVSOMCADRwxUR0p65DvrGx5E,نيو جوس,بني مالك,https://www.google.com/maps/search/?api=1&query=%D9%86%D9%8A%D9%88%20%D8%AC%D9%88%D8%B3&query_place_id=ChIJVSOMCADRwxUR0p65DvrGx5E
-10,373,ChIJJ8Wx-SnPwxURX_eLit3eu3I,ASH Cafe | آش كافيه,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=ASH%20Cafe%20%7C%20%D8%A2%D8%B4%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJJ8Wx-SnPwxURX_eLit3eu3I
-10,374,ChIJYwXMJOLPwxURVLV_oZWYtgc,Barn's | بارنز - Jammeh Jeddah Female,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=Barn%27s%20%7C%20%D8%A8%D8%A7%D8%B1%D9%86%D8%B2%20-%20Jammeh%20Jeddah%20Female&query_place_id=ChIJYwXMJOLPwxURVLV_oZWYtgc
-10,375,ChIJ914WXADPwxURmLCsCm_36b0,BarnceCafe,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=BarnceCafe&query_place_id=ChIJ914WXADPwxURmLCsCm_36b0
-10,376,ChIJx9jdFJHPwxURoLNkvb4CFJE,Boho Bistro,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=Boho%20Bistro&query_place_id=ChIJx9jdFJHPwxURoLNkvb4CFJE
-10,377,ChIJe8njFHbPwxUR1dSrmUFX6Tg,RED Cafe,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=RED%20Cafe&query_place_id=ChIJe8njFHbPwxUR1dSrmUFX6Tg
-10,378,ChIJOTHgGXfOwxURliR1I-YfyBc,بارنز,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJOTHgGXfOwxURliR1I-YfyBc
-10,379,ChIJtQbCuIHNwxURuHszp5JqN18,بارنز,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%A7%D8%B1%D9%86%D8%B2&query_place_id=ChIJtQbCuIHNwxURuHszp5JqN18
-10,380,ChIJOXrufyTPwxURPj_BX1Xv6_I,زد | ZED,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D8%B2%D8%AF%20%7C%20ZED&query_place_id=ChIJOXrufyTPwxURPj_BX1Xv6_I
-10,381,ChIJ5cOA_I7NwxURPGMPhqrFgpQ,ستاربكس,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D8%B3%D8%AA%D8%A7%D8%B1%D8%A8%D9%83%D8%B3&query_place_id=ChIJ5cOA_I7NwxURPGMPhqrFgpQ
-10,382,ChIJ9-1ZDwDPwxURNxGfXnycmso,فرع بارنز كافيه - مكتبة الملك فهد,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D9%81%D8%B1%D8%B9%20%D8%A8%D8%A7%D8%B1%D9%86%D8%B2%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20-%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D9%81%D9%87%D8%AF&query_place_id=ChIJ9-1ZDwDPwxURNxGfXnycmso
-10,383,ChIJa2flPVrNwxUR8u23i6FczLk,كفتريا,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D9%83%D9%81%D8%AA%D8%B1%D9%8A%D8%A7&query_place_id=ChIJa2flPVrNwxUR8u23i6FczLk
-10,384,ChIJk3E9803PwxUROSV7ebwynHA,لوسان كافيه فرع مستشفى جامعة الملك عبدالعزيز,جامعة الملك عبدالعزيز,https://www.google.com/maps/search/?api=1&query=%D9%84%D9%88%D8%B3%D8%A7%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D9%81%D8%B1%D8%B9%20%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2&query_place_id=ChIJk3E9803PwxUROSV7ebwynHA
-10,385,ChIJiR3pEpVjwRURlxtcG6q3ebk,44X Forty Four X فورتي فور إكس,طيبة,https://www.google.com/maps/search/?api=1&query=44X%20Forty%20Four%20X%20%D9%81%D9%88%D8%B1%D8%AA%D9%8A%20%D9%81%D9%88%D8%B1%20%D8%A5%D9%83%D8%B3&query_place_id=ChIJiR3pEpVjwRURlxtcG6q3ebk
-10,386,ChIJOTrkNiRjwRURs8QZ4gqvouw,BON CAFE | بون كافيه,طيبة,https://www.google.com/maps/search/?api=1&query=BON%20CAFE%20%7C%20%D8%A8%D9%88%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJOTrkNiRjwRURs8QZ4gqvouw
-10,387,ChIJ49NYoANlwRURKyTMCnXSl5I,Espresso,طيبة,https://www.google.com/maps/search/?api=1&query=Espresso&query_place_id=ChIJ49NYoANlwRURKyTMCnXSl5I
-10,388,ChIJC3ex3MZjwRUR9d9hNx8sSsQ,Esso,طيبة,https://www.google.com/maps/search/?api=1&query=Esso&query_place_id=ChIJC3ex3MZjwRUR9d9hNx8sSsQ
-10,389,ChIJg1klM_ljwRURC8eZo_Q1DyU,Nights coffee - نايتس كافي,طيبة,https://www.google.com/maps/search/?api=1&query=Nights%20coffee%20-%20%D9%86%D8%A7%D9%8A%D8%AA%D8%B3%20%D9%83%D8%A7%D9%81%D9%8A&query_place_id=ChIJg1klM_ljwRURC8eZo_Q1DyU
-10,390,ChIJO5n0ON5jwRURvXuTjYbjFEg,المذاق المغربي,طيبة,https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A&query_place_id=ChIJO5n0ON5jwRURvXuTjYbjFEg
-10,391,ChIJUf7p67RlwRURBKcKfGsbTaw,شيكيلار,طيبة,https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%8A%D9%83%D9%8A%D9%84%D8%A7%D8%B1&query_place_id=ChIJUf7p67RlwRURBKcKfGsbTaw
-10,392,ChIJ05K7SABlwRURQYKSG5HJdPk,قهوة ليمون لاونج,طيبة,https://www.google.com/maps/search/?api=1&query=%D9%82%D9%87%D9%88%D8%A9%20%D9%84%D9%8A%D9%85%D9%88%D9%86%20%D9%84%D8%A7%D9%88%D9%86%D8%AC&query_place_id=ChIJ05K7SABlwRURQYKSG5HJdPk
-10,393,ChIJ4YqBfQBlwRURsXhiiRilDxA,متعة القهوة,طيبة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AA%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9&query_place_id=ChIJ4YqBfQBlwRURsXhiiRilDxA
-10,394,ChIJS6Sc2J9kwRURQ4fAyPm0op8,محامص ومطاحن المملكة,طيبة,https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D8%A7%D9%85%D8%B5%20%D9%88%D9%85%D8%B7%D8%A7%D8%AD%D9%86%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9&query_place_id=ChIJS6Sc2J9kwRURQ4fAyPm0op8
-10,395,ChIJZcZ0HRllwRURzwx5YuoX0oU,مقهى حمصة سعادة Hamsah Happiness,طيبة,https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89%20%D8%AD%D9%85%D8%B5%D8%A9%20%D8%B3%D8%B9%D8%A7%D8%AF%D8%A9%20Hamsah%20Happiness&query_place_id=ChIJZcZ0HRllwRURzwx5YuoX0oU
-10,396,ChIJv7G0WgBjwRURduSBoI_rwpM,يو كافيه,طيبة,https://www.google.com/maps/search/?api=1&query=%D9%8A%D9%88%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJv7G0WgBjwRURduSBoI_rwpM
-10,397,ChIJm9uA7zHJwxURcdpcLHKFnCs,Bon Cafe | بون كافيه,غليل,https://www.google.com/maps/search/?api=1&query=Bon%20Cafe%20%7C%20%D8%A8%D9%88%D9%86%20%D9%83%D8%A7%D9%81%D9%8A%D9%87&query_place_id=ChIJm9uA7zHJwxURcdpcLHKFnCs
-10,398,ChIJiXNpcH3PwxURufzpWTfdPAU,بوفية أحمد,غليل,https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%88%D9%81%D9%8A%D8%A9%20%D8%A3%D8%AD%D9%85%D8%AF&query_place_id=ChIJiXNpcH3PwxURufzpWTfdPAU
-10,399,ChIJ8_SFOgDPwxUR4ilwBlBe4B0,جلسة الكواهلا,غليل,https://www.google.com/maps/search/?api=1&query=%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%87%D9%84%D8%A7&query_place_id=ChIJ8_SFOgDPwxUR4ilwBlBe4B0
-10,400,ChIJwekxBQDPwxURf-1334bNMfo,صفية للقدو قدو,غليل,https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%81%D9%8A%D8%A9%20%D9%84%D9%84%D9%82%D8%AF%D9%88%20%D9%82%D8%AF%D9%88&query_place_id=ChIJwekxBQDPwxURf-1334bNMfo
+10,1,ChIJB_13dADPwxUR-9uIuiP8__Y,شاي العسيري,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJB_13dADPwxUR-9uIuiP8__Y
+10,2,ChIJWzw6BfbPwxUR9tybnKTtJiQ,شاي حياة الزهراني,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJWzw6BfbPwxUR9tybnKTtJiQ
+10,3,ChIJLcwcByjPwxURjyawQzIrcK8,شاي رابح,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJLcwcByjPwxURjyawQzIrcK8
+10,4,ChIJY2u0QgDPwxUR1C0ehOSG7eQ,شقفه - Shqaf,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJY2u0QgDPwxUR1C0ehOSG7eQ
+10,5,ChIJdUwzy2_PwxURUxxE4wIgaD4,صدف كافيه 2,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJdUwzy2_PwxURUxxE4wIgaD4
+10,6,ChIJ_ez3LADPwxURRCvKXduSDgE,عنوان القهوة,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJ_ez3LADPwxURRCvKXduSDgE
+10,7,ChIJz9vRkWTPwxUR3uZtgES5G_M,غين-Gahyn,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJz9vRkWTPwxUR3uZtgES5G_M
+10,8,ChIJtVFSqM7PwxURcVIwBdZ-_f4,قمرة وشاهي,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJtVFSqM7PwxURcVIwBdZ-_f4
+10,9,ChIJeRFcfv7RwxURqyrtIEeKfIY,قهوة النجوم النسيم,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJeRFcfv7RwxURqyrtIEeKfIY
+10,10,ChIJr9SbgDvPwxURZ3crDu309uE,قهوة سودانية ومديدة,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJr9SbgDvPwxURZ3crDu309uE
+10,11,ChIJJ7bo3jnPwxURHfJAx-vdgN8,قهوة لوز,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJJ7bo3jnPwxURHfJAx-vdgN8
+10,12,ChIJr0EydwDPwxURrMNtgtmja4Y,كافتيريا الهنا,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJr0EydwDPwxURrMNtgtmja4Y
+10,13,ChIJDQxYj-jPwxURueVW1elLbt0,كافيه db,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJDQxYj-jPwxURueVW1elLbt0
+10,14,ChIJqedtbqrNwxUREPFxPkQY1nk,كافيه كازانوسترا,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJqedtbqrNwxUREPFxPkQY1nk
+10,15,ChIJT-dQoubNwxURQdFzwJ3oB8Y,كافيه كوارتز برادايس,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJT-dQoubNwxURQdFzwJ3oB8Y
+10,16,ChIJ11xcThLPwxUR1VY_uotVQ4I,كرسبي كريم,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJ11xcThLPwxUR1VY_uotVQ4I
+10,17,ChIJIdHMVADPwxURpSVXdNDRHOI,كركديش,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJIdHMVADPwxURpSVXdNDRHOI
+10,18,ChIJVTY0OwDPwxURZ34yTbWFI1M,كرنشي كريب . Crunchy Crepe,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJVTY0OwDPwxURZ34yTbWFI1M
+10,19,ChIJeUGFSc7PwxURdV-5x4N1znc,كريب ووافل | CREPE AND WAFFLE,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJeUGFSc7PwxURdV-5x4N1znc
+10,20,ChIJax6nNvrPwxURBQ18wxMtb9E,كوب جدة,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJax6nNvrPwxURBQ18wxMtb9E
+10,21,ChIJ6UTzvdjPwxURpaImmyUp1RM,كوستا كوفي,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJ6UTzvdjPwxURpaImmyUp1RM
+10,22,ChIJf3BD94fNwxURNzBqRm1Fj9g,كوستا كوفي,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJf3BD94fNwxURNzBqRm1Fj9g
+10,23,ChIJ-V53agDPwxURUa9hRZPIP20,كوكي بوكس Cookie box مش اي كوكيز,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJ-V53agDPwxURUa9hRZPIP20
+10,24,ChIJwxCDbwDPwxURrp65Qclkl4Q,كوكي لاب | Cookie lab,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJwxCDbwDPwxURrp65Qclkl4Q
+10,25,ChIJO63-cQDPwxURONdFMM_hDW0,كوكيز مونستر (حي النسيم) Cookies’ Monster,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJO63-cQDPwxURONdFMM_hDW0
+10,26,ChIJB_HSt4HPwxURSVdPSGSIKQw,كيمس النسيم,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJB_HSt4HPwxURSVdPSGSIKQw
+10,27,ChIJC1lb4mHPwxURNOTHdVWXbN8,ماتشا واتشا النسيم جدة,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJC1lb4mHPwxURNOTHdVWXbN8
+10,28,ChIJd_GQ6uHPwxURarRDNkX9vK0,محبوك,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJd_GQ6uHPwxURarRDNkX9vK0
+10,29,ChIJpWr9cazPwxURN1VmD-GTTFk,مستهلك القهوة Coffee Consumer,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJpWr9cazPwxURN1VmD-GTTFk
+10,30,ChIJ0V_DfDjPwxURh9RPejco7Lw,هاف مليون | Half Million,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJ0V_DfDjPwxURh9RPejco7Lw
+10,31,ChIJd0s3GwDPwxUR3ItwePJWLG0,ويند كافيه | النسيم | wind cafe,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJd0s3GwDPwxUR3ItwePJWLG0
+10,32,ChIJf915Jh3PwxURO102kVMYSNk,ڤولكا كافيه,النسيم,https://www.google.com/maps/place/?q=place_id:ChIJf915Jh3PwxURO102kVMYSNk
+10,33,ChIJ04TyCADbwxUR0xQpiFK8swU,AV ON,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ04TyCADbwxUR0xQpiFK8swU
+10,34,ChIJg7s0e-7ZwxURZ6E3517C2bo,Barn's,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJg7s0e-7ZwxURZ6E3517C2bo
+10,35,ChIJC4I4sCnbwxURs0l_3DuJ1x0,Barn's,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJC4I4sCnbwxURs0l_3DuJ1x0
+10,36,ChIJk_XzxHjZwxURTPqR3HqjdII,Barn's | بارنز,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJk_XzxHjZwxURTPqR3HqjdII
+10,37,ChIJexXU6fbbwxURXpM3Ow6l6gE,Bon Cafee,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJexXU6fbbwxURXpM3Ow6l6gE
+10,38,ChIJX7zkMyXZwxURIcuhj0QWMqU,Brewlab,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJX7zkMyXZwxURIcuhj0QWMqU
+10,39,ChIJc_wt167ZwxURZEBmO179kOM,CHARO LOUNGE,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJc_wt167ZwxURZEBmO179kOM
+10,40,ChIJx0cXJYfbwxURJlbBONEgXp0,COFFEE AURA,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJx0cXJYfbwxURJlbBONEgXp0
+10,41,ChIJQcOGwurZwxURKAg-PyEzSUs,Caffeine Lab,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJQcOGwurZwxURKAg-PyEzSUs
+10,42,ChIJ8SkuWEjZwxURDz-M3HAt3vc,Caffeine Lab | Drive Thru,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ8SkuWEjZwxURDz-M3HAt3vc
+10,43,ChIJHVs8yoTZwxURS-WbRADIAMo,Camel | جمل,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJHVs8yoTZwxURS-WbRADIAMo
+10,44,ChIJJV_gJv3bwxURhaNPdb6f1vo,Chapter Tea,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJJV_gJv3bwxURhaNPdb6f1vo
+10,45,ChIJQXxdTwTbwxURgs5FuRE-0V8,Coffee Address | عنوان القهوة,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJQXxdTwTbwxURgs5FuRE-0V8
+10,46,ChIJj1nhewDbwxURYrdF2lHsYfg,Coffee Corner,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJj1nhewDbwxURYrdF2lHsYfg
+10,47,ChIJqayINGLZwxURdVfH-cyYnYI,Coffee Mood,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqayINGLZwxURdVfH-cyYnYI
+10,48,ChIJ33xt6fDZwxURSi8Dx424b7c,Coffee Sack خيشة البن,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ33xt6fDZwxURSi8Dx424b7c
+10,49,ChIJ-af6aIvZwxUR71uWI68n72w,Darat Al-Qahwa,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ-af6aIvZwxUR71uWI68n72w
+10,50,ChIJM51uRNTZwxURFgvkTu18nGk,Essbar,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJM51uRNTZwxURFgvkTu18nGk
+10,51,ChIJHX_LPDzZwxURB3rZ51LkHZo,Gathering,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJHX_LPDzZwxURB3rZ51LkHZo
+10,52,ChIJsQrYwwbZwxURowV4hgbXM-M,Grand Rix Lounge Cafe,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJsQrYwwbZwxURowV4hgbXM-M
+10,53,ChIJ2bojrIzZwxUR-JjbGc1w30o,HAWAND,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ2bojrIzZwxUR-JjbGc1w30o
+10,54,ChIJSTPCXQDbwxURgfHlhe_Nq6w,JOE & THE JUICE,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJSTPCXQDbwxURgfHlhe_Nq6w
+10,55,ChIJ9XmdJwDbwxURjDF36jAz2pE,Jeddah,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ9XmdJwDbwxURjDF36jAz2pE
+10,56,ChIJxS5bzTHbwxURLcCMFjeJhdg,LINE COFFEE - لاين كوفي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJxS5bzTHbwxURLcCMFjeJhdg
+10,57,ChIJxzHELwXZwxURi447lizjyDE,MATCHEA ماتشيا ا,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJxzHELwXZwxURi447lizjyDE
+10,58,ChIJ0e6H0irbwxURvTmCCxyPyhE,Manuel Signature Cafe - Heraa Mall,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ0e6H0irbwxURvTmCCxyPyhE
+10,59,ChIJqfjaf8TZwxURKWbIOCuEdF8,Mozn,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqfjaf8TZwxURKWbIOCuEdF8
+10,60,ChIJE31tEOLZwxUR-NoPNXXbJws,Qcafe,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJE31tEOLZwxUR-NoPNXXbJws
+10,61,ChIJqbtOt0jZwxURcs7RgT4-2EU,RISE CAFE,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqbtOt0jZwxURcs7RgT4-2EU
+10,62,ChIJH3_4S4vZwxUR4pw_Nw8rdkU,Sculpture Café,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJH3_4S4vZwxUR4pw_Nw8rdkU
+10,63,ChIJdxODMhHawxURPgk0I0LP4Nw,Starbucks,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJdxODMhHawxURPgk0I0LP4Nw
+10,64,ChIJEclpVrjbwxURuoM0xyaT2P0,Tim Hortons,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJEclpVrjbwxURuoM0xyaT2P0
+10,65,ChIJa3wfLgDZwxURG2i1VS5QEUM,White cup,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJa3wfLgDZwxURG2i1VS5QEUM
+10,66,ChIJFdR1_x7ZwxURnF38JKJYX7Q,أصحاب كافيه,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJFdR1_x7ZwxURnF38JKJYX7Q
+10,67,ChIJG5-IKgDZwxURt1yhzqHWsD0,الكريب المقرمش والقهوة المختصة (جدة),النعيم,https://www.google.com/maps/place/?q=place_id:ChIJG5-IKgDZwxURt1yhzqHWsD0
+10,68,ChIJnbBqbgDZwxURB0DwyoSuVyg,المذاق المغربي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJnbBqbgDZwxURB0DwyoSuVyg
+10,69,ChIJ6y6SWWbbwxURFWXbJMQH744,المذاق المغربي - Moroccan Taste,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ6y6SWWbbwxURFWXbJMQH744
+10,70,ChIJjRwMXADZwxURHyqh2G-fXeQ,المقهى المغربي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJjRwMXADZwxURHyqh2G-fXeQ
+10,71,ChIJS8E-Wc7bwxURsogOvZvaiUY,المقهى المغربي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJS8E-Wc7bwxURsogOvZvaiUY
+10,72,ChIJNX3EROfbwxURSK0e7mxkycA,ام وهيب,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJNX3EROfbwxURSK0e7mxkycA
+10,73,ChIJgRTOAEzZwxUReX2y1-zoz7k,انسكاب الغذائية,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJgRTOAEzZwxUReX2y1-zoz7k
+10,74,ChIJjy7afdnZwxURIjSBqHMfP_o,بريهانت قهوة ومحمصة,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJjy7afdnZwxURIjSBqHMfP_o
+10,75,ChIJqa5aMwDZwxURh6mutaXdsz0,بسطة المهندس,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqa5aMwDZwxURh6mutaXdsz0
+10,76,ChIJj_OxVQDZwxURrZHhSoJuJT0,بسطة كشمش,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJj_OxVQDZwxURrZHhSoJuJT0
+10,77,ChIJ6URJcA7ZwxURlJr0YvLnUos,بون كافيه | Bon Cafe,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ6URJcA7ZwxURlJr0YvLnUos
+10,78,ChIJSfuoeAnbwxURx4nY1pSRxlk,جافانا JAVANA,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJSfuoeAnbwxURx4nY1pSRxlk
+10,79,ChIJWcSgRCvbwxURX74W5lb3LJo,جزيل قهوة اليوم,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJWcSgRCvbwxURX74W5lb3LJo
+10,80,ChIJ97f7QwDZwxURpDk6ZNT62XU,خطير ❗️| قهوة | وافل 🧇,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ97f7QwDZwxURpDk6ZNT62XU
+10,81,ChIJicOhslPbwxUR7wCzbROpukU,درة الـبن,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJicOhslPbwxUR7wCzbROpukU
+10,82,ChIJT21aKwDbwxUR0ZAvev-4rpM,راشيندا Rashinda cafe,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJT21aKwDbwxUR0ZAvev-4rpM
+10,83,ChIJIZF2az3bwxURtKI3qf70DBM,زد | ZED,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJIZF2az3bwxURtKI3qf70DBM
+10,84,ChIJqfnnSInZwxURdxpmaNh3pMM,زِد النعيم,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqfnnSInZwxURdxpmaNh3pMM
+10,85,ChIJj7lJNwjawxUR3oxTb17SI6M,ستاربكس,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJj7lJNwjawxUR3oxTb17SI6M
+10,86,ChIJZQ2qIGHbwxURf6yEnLhGYvM,سيسام,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJZQ2qIGHbwxURf6yEnLhGYvM
+10,87,ChIJt7xD44nbwxURomkQrlVQDlE,شانت بيسترو,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJt7xD44nbwxURomkQrlVQDlE
+10,88,ChIJqYWyGADbwxUR2uXiPIiQDcE,شاي الهواء جنوبي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJqYWyGADbwxUR2uXiPIiQDcE
+10,89,ChIJQyRp0KbZwxUR47rhGDTmR6w,شركة بنة المحدودة | Bunnah Co. Ltd.,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJQyRp0KbZwxUR47rhGDTmR6w
+10,90,ChIJ1aoMXgDZwxUREcE5aBMFEmQ,شوجر رايمز,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ1aoMXgDZwxUREcE5aBMFEmQ
+10,91,ChIJPzg8j8DZwxUR8mrx1VwHfng,قهوان لاونج,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJPzg8j8DZwxUR8mrx1VwHfng
+10,92,ChIJsyYvMgDZwxURhQDup58gXFw,قهوة حجر,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJsyYvMgDZwxURhQDup58gXFw
+10,93,ChIJyxj-jhrbwxURFA3iUXmEJZA,قهوة سين,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJyxj-jhrbwxURFA3iUXmEJZA
+10,94,ChIJadLjBADbwxURu_sQxp1FLdA,قهوة عسلية,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJadLjBADbwxURu_sQxp1FLdA
+10,95,ChIJNY6PRwDZwxURbCV0kA2XIGY,قهوة هيام,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJNY6PRwDZwxURbCV0kA2XIGY
+10,96,ChIJ80zWQtLbwxUR4pMSRnIiq-o,كافي الشرم,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ80zWQtLbwxUR4pMSRnIiq-o
+10,97,ChIJgUsaLwDbwxURetostRUbO3E,كافي نفس وحكايه,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJgUsaLwDbwxURetostRUbO3E
+10,98,ChIJQ8T1nNLbwxUReR-ad-Bkn78,كافيه العمر,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJQ8T1nNLbwxUReR-ad-Bkn78
+10,99,ChIJsYfiHTPbwxURJawgb0TiA8M,كافيه دروبز 35 | Cafe Drops 35,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJsYfiHTPbwxURJawgb0TiA8M
+10,100,ChIJedyWaQDbwxURyXTh_ePR3YU,كالميرا كافيه,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJedyWaQDbwxURyXTh_ePR3YU
+10,101,ChIJAzKKNQDbwxURrEtPItL3h0c,كوفي كروان,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJAzKKNQDbwxURrEtPItL3h0c
+10,102,ChIJ40K9kTfbwxUR2mv0VCqL-Xk,كوكب آخر,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJ40K9kTfbwxUR2mv0VCqL-Xk
+10,103,ChIJU7TYSnzbwxURzoS-IVUFyvM,مؤسسة عبدالعزيز احمد يحيى آل بودهمان,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJU7TYSnzbwxURzoS-IVUFyvM
+10,104,ChIJgfLmZgDZwxURTBcdl5Kzlg8,ماتشا ريترو ( كوفي سحابي ),النعيم,https://www.google.com/maps/place/?q=place_id:ChIJgfLmZgDZwxURTBcdl5Kzlg8
+10,105,ChIJv9LURSvZwxURXbxmqY11ov8,محمصة صُواع,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJv9LURSvZwxURXbxmqY11ov8
+10,106,ChIJRzNAABnZwxURwaA_YFnAEUY,مصادر القهوة origins,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJRzNAABnZwxURwaA_YFnAEUY
+10,107,ChIJQ5I79WXbwxURV2OustutOE4,مقهى ووندر لوست,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJQ5I79WXbwxURV2OustutOE4
+10,108,ChIJjVI6nZXbwxURkZym3lPyqN8,ميلو كافي,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJjVI6nZXbwxURkZym3lPyqN8
+10,109,ChIJb3VnbtDbwxURWAY1LKue5Sk,ويند | النعيم | Wind,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJb3VnbtDbwxURWAY1LKue5Sk
+10,110,ChIJHaK3SqPZwxUR6350etAfIqE,وَيَانْز | Wayan’s,النعيم,https://www.google.com/maps/place/?q=place_id:ChIJHaK3SqPZwxUR6350etAfIqE
+10,111,ChIJfzGCPk_awxUR7OqZrTo79Bo,3 SiS,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJfzGCPk_awxUR7OqZrTo79Bo
+10,112,ChIJO93fukzbwxURwpP9Stf2mjU,367 BAR & BRUNSH,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJO93fukzbwxURwpP9Stf2mjU
+10,113,ChIJ1abDjE_awxURfK40zGbd-2c,Al Rifai Roastery,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ1abDjE_awxURfK40zGbd-2c
+10,114,ChIJgYpVRhjbwxURaPI39wfdPus,ArshoCafe,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJgYpVRhjbwxURaPI39wfdPus
+10,115,ChIJs3fnfmjbwxUR_qJY_aMqftA,BON cafe,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJs3fnfmjbwxUR_qJY_aMqftA
+10,116,ChIJ8zXY_W7bwxURVr6eLvu_SPs,Barbies coffee,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ8zXY_W7bwxURVr6eLvu_SPs
+10,117,ChIJcwUGbdXbwxURx7iGG_HiEms,Bello,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJcwUGbdXbwxURx7iGG_HiEms
+10,118,ChIJ4xb_ldTbwxUR6XsDKo8jSno,By Mai | باي مي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ4xb_ldTbwxUR6XsDKo8jSno
+10,119,ChIJ_QrojIbbwxURVqseDvHeN64,Crepeccino,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ_QrojIbbwxURVqseDvHeN64
+10,120,ChIJT9B8bizbwxUR61vCVZU1Tng,Daily Cup,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJT9B8bizbwxUR61vCVZU1Tng
+10,121,ChIJ_SDe9CHbwxUR2c4W-KYk_s0,Dunkin' - دانكن,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ_SDe9CHbwxUR2c4W-KYk_s0
+10,122,ChIJY9WUFpbbwxURFvZxioYie8s,Dutch it,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJY9WUFpbbwxURFvZxioYie8s
+10,123,ChIJxc0SXfbbwxUReVhUKmQm16Y,Elevenses,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJxc0SXfbbwxUReVhUKmQm16Y
+10,124,ChIJx6JZ_PDbwxURT9h9M_oKUdo,Kiaora Roastery,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJx6JZ_PDbwxURT9h9M_oKUdo
+10,125,ChIJzzFHrxfawxUR3qdTy8diB3E,Koozl Karak|كُوز كَرك,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJzzFHrxfawxUR3qdTy8diB3E
+10,126,ChIJoYJwbh_awxURWlDXkV3xcKU,Krispy Kreme,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJoYJwbh_awxURWlDXkV3xcKU
+10,127,ChIJjZUHEyPbwxURjJnX-rksXuE,Nas Space,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJjZUHEyPbwxURjJnX-rksXuE
+10,128,ChIJMSpMMQDbwxURO1fJqDN1IcI,Oui Cafè,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJMSpMMQDbwxURO1fJqDN1IcI
+10,129,ChIJIbg80u7bwxURu-CwrHoUvow,Past Nine,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJIbg80u7bwxURu-CwrHoUvow
+10,130,ChIJx-ZkZn_bwxURFMNHVsMDmkE,Rusa coffee - محمصة رسى,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJx-ZkZn_bwxURFMNHVsMDmkE
+10,131,ChIJeS_DPlzbwxUR-DqHE59YKdM,Three sixty seven,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJeS_DPlzbwxUR-DqHE59YKdM
+10,132,ChIJi4U-vH_bwxURzp2kM-SMB8c,Thuluth cafe,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJi4U-vH_bwxURzp2kM-SMB8c
+10,133,ChIJgY1majvbwxURK2zaFCVbtB8,Wait Cup,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJgY1majvbwxURK2zaFCVbtB8
+10,134,ChIJNw23DUHawxURHyP261jAgPc,أصل الكيف عطارة ومحامص ومطاحن,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJNw23DUHawxURHyP261jAgPc
+10,135,ChIJ3Up22i7bwxURu4Du8YfVlvI,ارشو كافيه- Arsho cafe,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ3Up22i7bwxURu4Du8YfVlvI
+10,136,ChIJhYFkPgDbwxURQWCSW-N6nzI,الغزالة - Alghazalah,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJhYFkPgDbwxURQWCSW-N6nzI
+10,137,ChIJ50Ze1r3bwxUR_BjW_HEQW1c,اوبال,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ50Ze1r3bwxUR_BjW_HEQW1c
+10,138,ChIJ8RghS4_bwxUR_g0uhK7pbnc,بوباتي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ8RghS4_bwxUR_g0uhK7pbnc
+10,139,ChIJFXc96fjbwxUR7OX4cTXywQ8,بيكري بار,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJFXc96fjbwxUR7OX4cTXywQ8
+10,140,ChIJ4a5GFTvbwxURpwZVOQvw8zA,حُجرَة شاي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ4a5GFTvbwxURpwZVOQvw8zA
+10,141,ChIJK_UAJAXbwxURSYj7kzsMQU8,خطوة جمل,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJK_UAJAXbwxURSYj7kzsMQU8
+10,142,ChIJT79I7T3awxUR2AL37hk8zPc,ديوانية أبو حمد,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJT79I7T3awxUR2AL37hk8zPc
+10,143,ChIJt2ygOADbwxURBbTiAwxVAqk,سموزي باراديس,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJt2ygOADbwxURBbTiAwxVAqk
+10,144,ChIJ5-eoBgDbwxURzx3CvXTFlnY,شاي الدرعية,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ5-eoBgDbwxURzx3CvXTFlnY
+10,145,ChIJ9x4fFgDbwxUR_4SG-rRTaM4,شاي بادريق,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ9x4fFgDbwxUR_4SG-rRTaM4
+10,146,ChIJUdNEd-XbwxURuZG51AiyU9E,شكلت ،كوفي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJUdNEd-XbwxURuZG51AiyU9E
+10,147,ChIJPeWSiWvbwxUR4Vutt4hoZWs,عتيق بار,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJPeWSiWvbwxUR4Vutt4hoZWs
+10,148,ChIJDyIubwDbwxURPogCXbFXJ-E,غميق,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJDyIubwDbwxURPogCXbFXJ-E
+10,149,ChIJU4n5YgTbwxURfH2gUdazeM4,قهوجي مباشرين للجميع الحفلات والمناسبات,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJU4n5YgTbwxURfH2gUdazeM4
+10,150,ChIJ7W1_WLrbwxURxg3ZT_SFfuE,كافية جذور القهوة,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ7W1_WLrbwxURxg3ZT_SFfuE
+10,151,ChIJi_spCgDbwxURWdsHH6LTdTs,كافيه انجلز Angles,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJi_spCgDbwxURWdsHH6LTdTs
+10,152,ChIJTSLdeADbwxURBPAavEAQ248,كافيه بارنيز,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJTSLdeADbwxURBPAavEAQ248
+10,153,ChIJr3I9LsnbwxUR88ov4PGt4Ds,كريب ووافل | CREPE AND WAFFLE,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJr3I9LsnbwxUR88ov4PGt4Ds
+10,154,ChIJA1tlOJHXwxURb5ZCWj1p7pk,كوفي قرافي Coffee graphy,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJA1tlOJHXwxURb5ZCWj1p7pk
+10,155,ChIJ7cCuFwDbwxURyPJrjc7D-Oc,كويز,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ7cCuFwDbwxURyPJrjc7D-Oc
+10,156,ChIJHdYIMADbwxURMtyx2Vi3Jg8,كيمس الأمير سلطان,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJHdYIMADbwxURMtyx2Vi3Jg8
+10,157,ChIJY0M01YjbwxURouyizKkNVI0,مركز آساج الرياضي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJY0M01YjbwxURouyizKkNVI0
+10,158,ChIJP24OFTzbwxURSnjPQeiZTNU,مشربية حجازي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJP24OFTzbwxURSnjPQeiZTNU
+10,159,ChIJuVGoFgDbwxURI1-khkNSaZA,مقهى ومحمصة كِفّة - حي النهضة,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJuVGoFgDbwxURI1-khkNSaZA
+10,160,ChIJ7-HTR4DbwxURfm7-UapIyCg,مود الشاي,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ7-HTR4DbwxURfm7-UapIyCg
+10,161,ChIJJ5kRjlHbwxURTHkhL3kBsFY,نمش,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJJ5kRjlHbwxURTHkhL3kBsFY
+10,162,ChIJ51vYLz3bwxURY8xzoH2mIOM,هرماس Hirmas cafe,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ51vYLz3bwxURY8xzoH2mIOM
+10,163,ChIJOWN-MgDbwxURj2zL6MdbKbE,واي كب Way Cup,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJOWN-MgDbwxURj2zL6MdbKbE
+10,164,ChIJ945COQDbwxURNdpe0g4w5w8,وايت هارت النهضه,النهضة,https://www.google.com/maps/place/?q=place_id:ChIJ945COQDbwxURNdpe0g4w5w8
+10,165,ChIJdTmibQbLwxURnZu0w0x2FW8,Banice coffee / بانس كوفي,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJdTmibQbLwxURnZu0w0x2FW8
+10,166,ChIJA1Xq-BTLwxURb6RrE5ixLao,road.com,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJA1Xq-BTLwxURb6RrE5ixLao
+10,167,ChIJWUH-wcPLwxUR6tv-o_hqEUM,اربعه وشاي,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJWUH-wcPLwxUR6tv-o_hqEUM
+10,168,ChIJM6iXlErLwxURJL2DreIn_Vs,روز لاونج,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJM6iXlErLwxURJL2DreIn_Vs
+10,169,ChIJ3c_SiFHLwxURkcfd-23KVEs,ريبوس كافيه,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJ3c_SiFHLwxURkcfd-23KVEs
+10,170,ChIJSbIuGJfLwxURy2NF_pXCZo8,ريكسا كافية,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJSbIuGJfLwxURy2NF_pXCZo8
+10,171,ChIJoW7MUtrLwxURSg142dQisiA,كافيه جدة زون,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJoW7MUtrLwxURSg142dQisiA
+10,172,ChIJ2wMnr3bLwxUR8__lKLbQzSI,كافيه ريشه,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJ2wMnr3bLwxUR8__lKLbQzSI
+10,173,ChIJv0t8IwDLwxURY4RgGw5K-34,كوارتر كافيه,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJv0t8IwDLwxURY4RgGw5K-34
+10,174,ChIJubMxFQDLwxURhPIAMRHGkzA,كوب فخم للعصيرات حي الهدى رقم 4,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJubMxFQDLwxURhPIAMRHGkzA
+10,175,ChIJJ2YHEwDLwxUR9xT190fZTu8,كوفي مصحصح | قهوة مختصة,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJJ2YHEwDLwxUR9xT190fZTu8
+10,176,ChIJVTZp4bHLwxURfJDsS-9otmA,كوفي نسيم,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJVTZp4bHLwxURfJDsS-9otmA
+10,177,ChIJ1wWhrSTLwxUR4IVo26X0HfU,لمة الاجاويد لتقديم المشروبات,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJ1wWhrSTLwxUR4IVo26X0HfU
+10,178,ChIJed3RNkDLwxURrwYXwE3o8-U,ليفانزو كافيه Levanzo Cafe,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJed3RNkDLwxURrwYXwE3o8-U
+10,179,ChIJNQJ2QQDLwxURmHy_pfciy7U,مضغوط وشاي أبو تركي,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJNQJ2QQDLwxURmHy_pfciy7U
+10,180,ChIJ6fKKUADLwxUR9FT85p0fiKs,مقهى المزاج,الهدا,https://www.google.com/maps/place/?q=place_id:ChIJ6fKKUADLwxUR9FT85p0fiKs
+10,181,ChIJNSFlJ4fPwxUR3zVMlsVPPrg,بن زهر كافي,الهنداوية,https://www.google.com/maps/place/?q=place_id:ChIJNSFlJ4fPwxUR3zVMlsVPPrg
+10,182,ChIJ8b3bbvjPwxURFWs-urNYiQs,لكجري لمستلزمات المقاهي,الهنداوية,https://www.google.com/maps/place/?q=place_id:ChIJ8b3bbvjPwxURFWs-urNYiQs
+10,183,ChIJkdMmA9_PwxURNh1FQ_0JZtY,مقهى عشاق القمر,الهنداوية,https://www.google.com/maps/place/?q=place_id:ChIJkdMmA9_PwxURNh1FQ_0JZtY
+10,184,ChIJ-3CHPwDTwxURzkMC9k0001g,Anwa coffee,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ-3CHPwDTwxURzkMC9k0001g
+10,185,ChIJbXheTXjRwxURbe36SXF4Qqw,Aroma Roastery,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJbXheTXjRwxURbe36SXF4Qqw
+10,186,ChIJ0WLFbgDRwxURS91_E9AQ3hc,BART | بارت,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ0WLFbgDRwxURS91_E9AQ3hc
+10,187,ChIJeXWCDQDTwxUR6h4lcAaHddM,COCO CHICK,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJeXWCDQDTwxUR6h4lcAaHddM
+10,188,ChIJtRlGTADTwxURBRlOhB_vtx4,Coffee little panda 🐼-باندا كوف,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJtRlGTADTwxURBRlOhB_vtx4
+10,189,ChIJmfbQTADTwxURy1gipxmITFI,Cookie Lab | كوكي لاب,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJmfbQTADTwxURy1gipxmITFI
+10,190,ChIJvUUYFgDTwxURmdn61Z8SWzw,Dunkin دانكن,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJvUUYFgDTwxURmdn61Z8SWzw
+10,191,ChIJjacFZQDTwxURr5-T1ayqUoU,Hana coffee,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJjacFZQDTwxURr5-T1ayqUoU
+10,192,ChIJRTG4bgDTwxURfAVBRv6ebEM,Knafa dalal,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJRTG4bgDTwxURfAVBRv6ebEM
+10,193,ChIJUxLi2BDTwxURm4PahNHYprc,Laymatcha لاي ماتشا (سحابي),الواحة,https://www.google.com/maps/place/?q=place_id:ChIJUxLi2BDTwxURm4PahNHYprc
+10,194,ChIJqzkGNQDTwxUR5QWWJCCMfZY,Mi fav,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJqzkGNQDTwxUR5QWWJCCMfZY
+10,195,ChIJcwwNAADTwxURSEdVcEUfVtA,MiX,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJcwwNAADTwxURSEdVcEUfVtA
+10,196,ChIJK7kSkfvTwxUR6RYZJgCLsf8,M’s cafè,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJK7kSkfvTwxUR6RYZJgCLsf8
+10,197,ChIJg6F5TvnTwxURWTE-ZjnK25Y,Shanz Cafe,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJg6F5TvnTwxURWTE-ZjnK25Y
+10,198,ChIJwVnAA-vTwxURy3uF6JGHKVI,Star cafe,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJwVnAA-vTwxURy3uF6JGHKVI
+10,199,ChIJZXT_XADTwxUR0IFyUOTbzFk,اتاي 4U,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJZXT_XADTwxUR0IFyUOTbzFk
+10,200,ChIJO7JIGwDRwxUR-sKsFelhkjw,استكَـانة النوخذه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJO7JIGwDRwxUR-sKsFelhkjw
+10,201,ChIJzR2OTwDTwxURgFM1cwvG1Cs,الكوب المقلوب,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJzR2OTwDTwxURgFM1cwvG1Cs
+10,202,ChIJpUjxCgDTwxURqd3TjwQLuWM,المذاق المغربي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJpUjxCgDTwxURqd3TjwQLuWM
+10,203,ChIJLXDQKgDTwxUR__b_HEoZcAI,المذاق المغربي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJLXDQKgDTwxUR__b_HEoZcAI
+10,204,ChIJ1631XADRwxURzsPUSWjC_xk,الواحه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ1631XADRwxURzsPUSWjC_xk
+10,205,ChIJZc5MMADTwxURXzno9N4lbg0,بارنز,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJZc5MMADTwxURXzno9N4lbg0
+10,206,ChIJg4ZfbQDTwxURtaOE_1Bv_jU,بارنز,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJg4ZfbQDTwxURtaOE_1Bv_jU
+10,207,ChIJ_8DCd9PTwxURZhAsUgcr-zE,بارنز كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ_8DCd9PTwxURZhAsUgcr-zE
+10,208,ChIJyZmGLBDRwxURy37taAGkYkg,براد الكيف ٢,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJyZmGLBDRwxURy37taAGkYkg
+10,209,ChIJzepWegDRwxURbqqYs6fc0EA,براد محكور,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJzepWegDRwxURbqqYs6fc0EA
+10,210,ChIJK6bby0LTwxURnJ7w3pEnhho,بريل كافي فرع سندس,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJK6bby0LTwxURnJ7w3pEnhho
+10,211,ChIJs9z0YADRwxURH4bIrB1QQ0o,بسطة أماني الجهني,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJs9z0YADRwxURH4bIrB1QQ0o
+10,212,ChIJnz1gEQDTwxURuO1Vt-wMRfE,بسطه شاهي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJnz1gEQDTwxURuO1Vt-wMRfE
+10,213,ChIJF0YcOgDTwxUR0Qp1-Q-Cs5Y,بوبا بيرلز - boba pearls,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJF0YcOgDTwxUR0Qp1-Q-Cs5Y
+10,214,ChIJF-CaQADRwxUR5InBUbHvj5I,ترك شيخه 🥭,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJF-CaQADRwxUR5InBUbHvj5I
+10,215,ChIJzyCyjWLTwxURN99q32gpQxQ,جاب كوكيز - الواحة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJzyCyjWLTwxURN99q32gpQxQ
+10,216,ChIJU5vtNwDRwxUR4rFdt-54Chc,جذوة .. للشاي العدني,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJU5vtNwDRwxUR4rFdt-54Chc
+10,217,ChIJTaPtRwDTwxURhSlptnAgjnQ,جلسة عرب 2,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJTaPtRwDTwxURhSlptnAgjnQ
+10,218,ChIJ4YgtEgDTwxURwHwU5kIzBj4,جمرة ٩٢,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ4YgtEgDTwxURwHwU5kIzBj4
+10,219,ChIJBzQDc3zTwxURo2RBN3ZGOJY,حبكه تي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJBzQDc3zTwxURo2RBN3ZGOJY
+10,220,ChIJB2WBFyXTwxURuQu3SnSQo38,دانجي | Danji,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJB2WBFyXTwxURuQu3SnSQo38
+10,221,ChIJLUc_uNPRwxURs-nVYXXtwXk,دريع,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJLUc_uNPRwxURs-nVYXXtwXk
+10,222,ChIJcbtO58DTwxURLL1QflWFlvQ,ديجون كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJcbtO58DTwxURLL1QflWFlvQ
+10,223,ChIJU1FQEwDTwxURMJXyoCKHkOk,رشفة شاي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJU1FQEwDTwxURMJXyoCKHkOk
+10,224,ChIJ5SIudADTwxUR1FFIZTjkv2c,روزيستا,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ5SIudADTwxUR1FFIZTjkv2c
+10,225,ChIJlWUo4UXRwxURfTnjD3DSMmk,روقها,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJlWUo4UXRwxURfTnjD3DSMmk
+10,226,ChIJs1tPIDDTwxURYIQJVxxQdJQ,سبرنت Sprint,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJs1tPIDDTwxURYIQJVxxQdJQ
+10,227,ChIJkQQEgMLTwxUROzMG-R3xMaY,سيد النكهات,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJkQQEgMLTwxUROzMG-R3xMaY
+10,228,ChIJS9iLPADRwxURPxKu4eX9MGI,شاهي ابو تركي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJS9iLPADRwxURPxKu4eX9MGI
+10,229,ChIJR2FmDgDTwxUR0LjKk1vrF7U,شاهي الشايب,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJR2FmDgDTwxUR0LjKk1vrF7U
+10,230,ChIJBfxJaQDTwxURf5UsQtz36SI,شاهي دعشوش,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJBfxJaQDTwxURf5UsQtz36SI
+10,231,ChIJ_bqW2EzTwxURV3TyM2VWaSU,شاهي رابح,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ_bqW2EzTwxURV3TyM2VWaSU
+10,232,ChIJUYu1LADTwxURRpDdikZAZYc,شاهينا (شاهي على الحطب),الواحة,https://www.google.com/maps/place/?q=place_id:ChIJUYu1LADTwxURRpDdikZAZYc
+10,233,ChIJESmHx3nTwxURCblsa5LfP1A,شاي جزة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJESmHx3nTwxURCblsa5LfP1A
+10,234,ChIJY5o9dQDTwxURTKTbBzCNTuE,شاي شّداد,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJY5o9dQDTwxURTKTbBzCNTuE
+10,235,ChIJpfJdXgDTwxURXeMMi4ys7Xk,شاي عذب,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJpfJdXgDTwxURXeMMi4ys7Xk
+10,236,ChIJ3wdaQADTwxURPf2SMxsVZRg,شاي و قهوة الغربية,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ3wdaQADTwxURPf2SMxsVZRg
+10,237,ChIJjXorYEnNwxURGE6Tfy8oUBk,شاي و نكهات نادرز,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJjXorYEnNwxURGE6Tfy8oUBk
+10,238,ChIJiyOw2OjTwxURIo4ybJkrABY,شركة اللون بني,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJiyOw2OjTwxURIo4ybJkrABY
+10,239,ChIJf7KidyDTwxUR5CBk4e1iMfc,صكة شاهي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJf7KidyDTwxUR5CBk4e1iMfc
+10,240,ChIJFfXzQwDTwxURpFTryN2YHeM,عبودي احلى ذوق,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJFfXzQwDTwxURpFTryN2YHeM
+10,241,ChIJy7UvcADRwxURI7BsES3yjMU,عزيز كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJy7UvcADRwxURI7BsES3yjMU
+10,242,ChIJQSGDZgDTwxURG7PMKjWmyvM,عشق كافية,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJQSGDZgDTwxURG7PMKjWmyvM
+10,243,ChIJ7yE6mCrTwxUR3gfbLBjolYU,عصيرات رواد المحترفون,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ7yE6mCrTwxUR3gfbLBjolYU
+10,244,ChIJHf1DQwDTwxURaYZWgwbAFH0,عنوان القهوة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJHf1DQwDTwxURaYZWgwbAFH0
+10,245,ChIJNcD5tkvTwxURbHE9lHxW6_A,عنوان القهوة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJNcD5tkvTwxURbHE9lHxW6_A
+10,246,ChIJvc_CCgDRwxURBE_fWfiYef8,قمر,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJvc_CCgDRwxURBE_fWfiYef8
+10,247,ChIJ_QN9RwDRwxURGIxABggNaLo,قمرهـ QMRH,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ_QN9RwDRwxURGIxABggNaLo
+10,248,ChIJiZQSTQDRwxUR0N3LubXePU8,قهوة النجوم,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJiZQSTQDRwxUR0N3LubXePU8
+10,249,ChIJcwAuKADTwxURT7rQ8jktDaU,قهوة صحارى,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJcwAuKADTwxURT7rQ8jktDaU
+10,250,ChIJc8-KLgDTwxURck8OdYcvpWk,قهوة لوز,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJc8-KLgDTwxURck8OdYcvpWk
+10,251,ChIJuaaBTFHTwxURRtqRHqFiugc,قييم مزاجك,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJuaaBTFHTwxURRtqRHqFiugc
+10,252,ChIJVROBTADRwxURPZXhDxuT1-Y,كاسه شاهي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJVROBTADRwxURPZXhDxuT1-Y
+10,253,ChIJNXygSADRwxURUFXopyLXHNk,كافتريا شباتي و صامولي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJNXygSADRwxURUFXopyLXHNk
+10,254,ChIJVVp9QqPRwxUR-cq4Sq_OiVw,كباية شاي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJVVp9QqPRwxUR-cq4Sq_OiVw
+10,255,ChIJ-bJsI8_iBxYRUrHgeYgMTXA,كرسبي كريم,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ-bJsI8_iBxYRUrHgeYgMTXA
+10,256,ChIJv6HIKybTwxURbpnbSk7er8Q,كريب ووافل | CREPE AND WAFFLE,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJv6HIKybTwxURbpnbSk7er8Q
+10,257,ChIJOd70W67TwxURtlIiBDhIEY0,كم ترو كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJOd70W67TwxURtlIiBDhIEY0
+10,258,ChIJdcMELWrTwxURMJAILFzK_kc,كوفي ريفو,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJdcMELWrTwxURMJAILFzK_kc
+10,259,ChIJEZVgNgDRwxUR5n28JKaRXl4,كيف الشاي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJEZVgNgDRwxUR5n28JKaRXl4
+10,260,ChIJn0iHRwDTwxUR3AI7-VYrZXU,كيمس,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJn0iHRwDTwxUR3AI7-VYrZXU
+10,261,ChIJAVEo1lTTwxURYoAmHymGFbc,لابيلا | درايف ثرو,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJAVEo1lTTwxURYoAmHymGFbc
+10,262,ChIJk5In-GTTwxURkwFdvG8hYds,لفه وشاهي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJk5In-GTTwxURkwFdvG8hYds
+10,263,ChIJ0fTCXaXTwxURyz2ix_n-Bmo,مارنز القهوه العجيبه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ0fTCXaXTwxURyz2ix_n-Bmo
+10,264,ChIJr2p5AgDRwxURnn4ntCYW9PI,ماكدونالدز,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJr2p5AgDRwxURnn4ntCYW9PI
+10,265,ChIJH5ptCADTwxUR7EiXOS_VbIk,متجر فوح قهوتنا ، قهوة سعودية,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJH5ptCADTwxUR7EiXOS_VbIk
+10,266,ChIJT3gBYlDRwxURtWX2LFTQfdQ,محمصة سَروُ | حي الواحة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJT3gBYlDRwxURtWX2LFTQfdQ
+10,267,ChIJgZZMKvHTwxURTUKS0KDQmzY,مربع القهوة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJgZZMKvHTwxURTUKS0KDQmzY
+10,268,ChIJM94u9hzTwxURQrE--go_O8A,مرواق,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJM94u9hzTwxURQrE--go_O8A
+10,269,ChIJb8wOEQDTwxUR1qU542QJ8oo,مقهى التجمع الشرقي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJb8wOEQDTwxUR1qU542QJ8oo
+10,270,ChIJO7t0bDrTwxURoJDGOcV5TWs,مقهى مطل الواحة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJO7t0bDrTwxURoJDGOcV5TWs
+10,271,ChIJMQz-PQDRwxURotuL39dsj6o,منطقة التركات - عربات الطعام والمشروبات المتنقلة,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJMQz-PQDRwxURotuL39dsj6o
+10,272,ChIJk3yipFnTwxURQEXqCEVJ9Yw,موليه كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJk3yipFnTwxURQEXqCEVJ9Yw
+10,273,ChIJ51g8GgDTwxURg7rQkFVdUvU,ميكاتو كافيه,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ51g8GgDTwxURg7rQkFVdUvU
+10,274,ChIJC-5v1BnZwxURaOhPTCDCAnU,يافا سويت - YAVA SWEETS,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJC-5v1BnZwxURaOhPTCDCAnU
+10,275,ChIJ9_3GBQDTwxURK8WuPxpuF_Y,يور ماتشا متجر سحابي,الواحة,https://www.google.com/maps/place/?q=place_id:ChIJ9_3GBQDTwxURK8WuPxpuF_Y
+10,276,ChIJ8SGNEQC7wxURnGOotrMXnZw,Shado,الوادي,https://www.google.com/maps/place/?q=place_id:ChIJ8SGNEQC7wxURnGOotrMXnZw
+10,277,ChIJm3S7_ka3wxURJ3DeSGeJpl8,مستودع كافيين لاب,الوادي,https://www.google.com/maps/place/?q=place_id:ChIJm3S7_ka3wxURJ3DeSGeJpl8
+10,278,ChIJzZojRgDPwxURzLSx4bt_pK8,Alesai apartment,الورود,https://www.google.com/maps/place/?q=place_id:ChIJzZojRgDPwxURzLSx4bt_pK8
+10,279,ChIJOwMlS2PPwxUR8CjqA55vL3M,Dunkin' - دانكن,الورود,https://www.google.com/maps/place/?q=place_id:ChIJOwMlS2PPwxUR8CjqA55vL3M
+10,280,ChIJneZ4TgDPwxURCTZCm7bRfCE,Enjoy cafe | Al Wurud,الورود,https://www.google.com/maps/place/?q=place_id:ChIJneZ4TgDPwxURCTZCm7bRfCE
+10,281,ChIJ56GXJwDPwxURixyH50U5cMY,Happy Food,الورود,https://www.google.com/maps/place/?q=place_id:ChIJ56GXJwDPwxURixyH50U5cMY
+10,282,ChIJfYO8hr7PwxUR5-9UpckgAyA,Kaz cookies,الورود,https://www.google.com/maps/place/?q=place_id:ChIJfYO8hr7PwxUR5-9UpckgAyA
+10,283,ChIJQxO5QO3PwxURG9XxvzOKupY,RAIN | رين,الورود,https://www.google.com/maps/place/?q=place_id:ChIJQxO5QO3PwxURG9XxvzOKupY
+10,284,ChIJ4yYdDADPwxUR5lzTYh-I5aI,Saqara Cafe,الورود,https://www.google.com/maps/place/?q=place_id:ChIJ4yYdDADPwxUR5lzTYh-I5aI
+10,285,ChIJg1MZtp_TwxURh9z3Js8K5XY,Swoop waffle & coffee,الورود,https://www.google.com/maps/place/?q=place_id:ChIJg1MZtp_TwxURh9z3Js8K5XY
+10,286,ChIJIfsvG1zPwxURkqj-KxocnqQ,UCOFFEE,الورود,https://www.google.com/maps/place/?q=place_id:ChIJIfsvG1zPwxURkqj-KxocnqQ
+10,287,ChIJWZf-CwDPwxUR2jmnshbxZw8,barns,الورود,https://www.google.com/maps/place/?q=place_id:ChIJWZf-CwDPwxUR2jmnshbxZw8
+10,288,ChIJeYeINYrPwxURS3gAPzgOgT0,أباريق,الورود,https://www.google.com/maps/place/?q=place_id:ChIJeYeINYrPwxURS3gAPzgOgT0
+10,289,ChIJSYmOSLzPwxURdIB46AowtaY,استكانة,الورود,https://www.google.com/maps/place/?q=place_id:ChIJSYmOSLzPwxURdIB46AowtaY
+10,290,ChIJc8hebwDPwxURce92nwDqVaY,الدلة المهيلة,الورود,https://www.google.com/maps/place/?q=place_id:ChIJc8hebwDPwxURce92nwDqVaY
+10,291,ChIJcV3-fgDPwxURrVrHWPQN8ls,الغصن المغربي,الورود,https://www.google.com/maps/place/?q=place_id:ChIJcV3-fgDPwxURrVrHWPQN8ls
+10,292,ChIJK8RvTTzOwxURN_NFEDacitI,المذاق المغربي Moroccan Taste,الورود,https://www.google.com/maps/place/?q=place_id:ChIJK8RvTTzOwxURN_NFEDacitI
+10,293,ChIJSTnoCwDPwxUReL5WJ_YvYTs,المهند للشاهي,الورود,https://www.google.com/maps/place/?q=place_id:ChIJSTnoCwDPwxUReL5WJ_YvYTs
+10,294,ChIJA-GGTADPwxUR9VzRZh_y-OU,بووم سلاش,الورود,https://www.google.com/maps/place/?q=place_id:ChIJA-GGTADPwxUR9VzRZh_y-OU
+10,295,ChIJAxwZsozPwxUR50Ec4WHRq7Y,بيو كافيه اوسيس مول,الورود,https://www.google.com/maps/place/?q=place_id:ChIJAxwZsozPwxUR50Ec4WHRq7Y
+10,296,ChIJqd7KeQDPwxUR04GovlEvyzY,ترك قهوة ومديدة سودانية,الورود,https://www.google.com/maps/place/?q=place_id:ChIJqd7KeQDPwxUR04GovlEvyzY
+10,297,ChIJlw6faQDPwxUR2RMxKHw1SWg,توب شاين كافيه,الورود,https://www.google.com/maps/place/?q=place_id:ChIJlw6faQDPwxUR2RMxKHw1SWg
+10,298,ChIJUz3CcQDPwxURIyvn50E2tGU,جمرة الرويضان,الورود,https://www.google.com/maps/place/?q=place_id:ChIJUz3CcQDPwxURIyvn50E2tGU
+10,299,ChIJdwoRMofPwxURflzxnfvop6g,جمرة غضى,الورود,https://www.google.com/maps/place/?q=place_id:ChIJdwoRMofPwxURflzxnfvop6g
+10,300,ChIJEx2mVgDPwxURRNXBrnUp8pw,رشفة اتاي,الورود,https://www.google.com/maps/place/?q=place_id:ChIJEx2mVgDPwxURRNXBrnUp8pw
+10,301,ChIJJbGT5_nPwxUROYqQFPM7mWE,شاي العسيري,الورود,https://www.google.com/maps/place/?q=place_id:ChIJJbGT5_nPwxUROYqQFPM7mWE
+10,302,ChIJCTeHfwDPwxURyAXYwFF-8uI,شاي رفيق الليل,الورود,https://www.google.com/maps/place/?q=place_id:ChIJCTeHfwDPwxURyAXYwFF-8uI
+10,303,ChIJiz14wU7PwxUR4QPE_783Ij0,شاي مشـراق Meshraq.Tea,الورود,https://www.google.com/maps/place/?q=place_id:ChIJiz14wU7PwxUR4QPE_783Ij0
+10,304,ChIJw6wN6yfRwxURLCsb6ilzOBY,قهوة لوز | almonds coffee,الورود,https://www.google.com/maps/place/?q=place_id:ChIJw6wN6yfRwxURLCsb6ilzOBY
+10,305,ChIJucyCu3zPwxURIaAyqTWKesI,كراج كافية,الورود,https://www.google.com/maps/place/?q=place_id:ChIJucyCu3zPwxURIaAyqTWKesI
+10,306,ChIJp_AIFwDPwxURIASNeuJvRK4,كوكيز مونستر (حي الورود) Cookies’ Monster,الورود,https://www.google.com/maps/place/?q=place_id:ChIJp_AIFwDPwxURIASNeuJvRK4
+10,307,ChIJ55IkVQDPwxUR5G4j2RjAoYo,مشراق / افضل مزاج,الورود,https://www.google.com/maps/place/?q=place_id:ChIJ55IkVQDPwxUR5G4j2RjAoYo
+10,308,ChIJhb8X8sjPwxURg-eXTbRHfHM,مقهى حبق,الورود,https://www.google.com/maps/place/?q=place_id:ChIJhb8X8sjPwxURg-eXTbRHfHM
+10,309,ChIJX9kMLADLwxURc4wqeCfRHD8,شاي اتريك | Etreek,الوزيرية,https://www.google.com/maps/place/?q=place_id:ChIJX9kMLADLwxURc4wqeCfRHD8
+10,310,ChIJf9j5ZfQChAURfSCZ7Inf_p8,قهوة الهيف والضيف,الوزيرية,https://www.google.com/maps/place/?q=place_id:ChIJf9j5ZfQChAURfSCZ7Inf_p8
+10,311,ChIJdRpeCjh7raMR7XRSnV4sAN0,متجر شجرة بُن لتجارة القهوة,الوزيرية,https://www.google.com/maps/place/?q=place_id:ChIJdRpeCjh7raMR7XRSnV4sAN0
+10,312,ChIJXV_4PADNwxURwRBV_ziE6yM,مقهى,الوزيرية,https://www.google.com/maps/place/?q=place_id:ChIJXV_4PADNwxURwRBV_ziE6yM
+10,313,ChIJIcUBm9rJwxUR4Hkdr3MxtOk,Dunkin' - دانكن,بترومين,https://www.google.com/maps/place/?q=place_id:ChIJIcUBm9rJwxUR4Hkdr3MxtOk
+10,314,ChIJB4UYMgDJwxUR7-PpMRpH9eg,Gulail,بترومين,https://www.google.com/maps/place/?q=place_id:ChIJB4UYMgDJwxUR7-PpMRpH9eg
+10,315,ChIJU_WmDgDJwxUR1dbX9lj2tYE,Old Dellah,بترومين,https://www.google.com/maps/place/?q=place_id:ChIJU_WmDgDJwxUR1dbX9lj2tYE
+10,316,ChIJ83U5aQDJwxURLjZV2FWchvE,Yasin house,بترومين,https://www.google.com/maps/place/?q=place_id:ChIJ83U5aQDJwxURLjZV2FWchvE
+10,317,ChIJm02HWHDVwxUR7n37Z5N4svQ,#space,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJm02HWHDVwxUR7n37Z5N4svQ
+10,318,ChIJFRVROwDXwxUROg__XJrSQw4,Kims,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJFRVROwDXwxUROg__XJrSQw4
+10,319,ChIJj4v6PQDXwxURDfruoqIbO7M,MY JUICE,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJj4v6PQDXwxURDfruoqIbO7M
+10,320,ChIJAV_0AwDXwxURdsRRjJqluIk,Nearby wok town,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJAV_0AwDXwxURdsRRjJqluIk
+10,321,ChIJ6bZ9_Y3VwxURkJAOeXB31-M,آركا كافيه,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ6bZ9_Y3VwxURkJAOeXB31-M
+10,322,ChIJi2sFr3zWwxURLOSLnXtNEls,إسطبل د/حامد المطبقاني,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJi2sFr3zWwxURLOSLnXtNEls
+10,323,ChIJJ1nkWADXwxURici0DqLLymA,ارض الخير للقهوه السودانية,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJJ1nkWADXwxURici0DqLLymA
+10,324,ChIJazHTHwDXwxURezlDIIky24Y,ام ون M1,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJazHTHwDXwxURezlDIIky24Y
+10,325,ChIJZwTiawDXwxURT-Lmur1-I_I,بريما,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJZwTiawDXwxURT-Lmur1-I_I
+10,326,ChIJ8ZIvSADXwxURkSDhvWn1rzs,بسطة ابو غامد 07 الفرع 2,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ8ZIvSADXwxURkSDhvWn1rzs
+10,327,ChIJ86uVLCTVwxURr_ixImq_i-s,تفضل,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ86uVLCTVwxURr_ixImq_i-s
+10,328,ChIJM79oawDXwxURnkZd1j8A7LU,حلا امولة,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJM79oawDXwxURnkZd1j8A7LU
+10,329,ChIJUcTtZ4DVwxURAWSXkIQCouo,حمسة للقهوة المختصة,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJUcTtZ4DVwxURAWSXkIQCouo
+10,330,ChIJa-qpfQDXwxURgVZp3RhLE1c,خواضه يتنا,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJa-qpfQDXwxURgVZp3RhLE1c
+10,331,ChIJQbPCLADXwxURCOqsIZLcn1A,سيف قهوة مختصة,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJQbPCLADXwxURCOqsIZLcn1A
+10,332,ChIJ0z7jOADXwxURKNI49e2L8AE,شاهي جمر موزون,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ0z7jOADXwxURKNI49e2L8AE
+10,333,ChIJGWfWTgDVwxURIyq7XewljKc,شاهي قديمك نديمك,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJGWfWTgDVwxURIyq7XewljKc
+10,334,ChIJNyHysXjXwxURFSv04sbRSwU,شاي عُبُورٌ,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJNyHysXjXwxURFSv04sbRSwU
+10,335,ChIJE8HNfgDXwxURYK3ocxs5Jn8,شباتي وشاي كرك ابو احمد,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJE8HNfgDXwxURYK3ocxs5Jn8
+10,336,ChIJCWMhMOzXwxURuh2KPqpulls,شدا احمد عيسى ال مطلق,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJCWMhMOzXwxURuh2KPqpulls
+10,337,ChIJs_xURyjVwxURVVu1tYkWbus,عصيرات ألسلطان,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJs_xURyjVwxURVVu1tYkWbus
+10,338,ChIJ2QU7RgDVwxURHK9-wgO1KRo,فلفله القاهره,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ2QU7RgDVwxURHK9-wgO1KRo
+10,339,ChIJmaJhCkXTwxURzFu0oCI4dIA,قمر قهوة مختصة,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJmaJhCkXTwxURzFu0oCI4dIA
+10,340,ChIJb-XuGsTXwxURtcDOrN0D9qE,قهوة الآصاله الحجازيه(حجاز),بريمان,https://www.google.com/maps/place/?q=place_id:ChIJb-XuGsTXwxURtcDOrN0D9qE
+10,341,ChIJCxDkxVrWwxUR5kC5hQyrZjI,قهوة الفستق,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJCxDkxVrWwxUR5kC5hQyrZjI
+10,342,ChIJzeldrS3OwxURTO2Xd5Zo6U0,كافتريا نهر النيل,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJzeldrS3OwxURTO2Xd5Zo6U0
+10,343,ChIJw0exfgXXwxURNEG8ztxiq0U,كويك كافية,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJw0exfgXXwxURNEG8ztxiq0U
+10,344,ChIJV4MRoe_XwxURxvJOoy3WgTs,كيان,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJV4MRoe_XwxURxvJOoy3WgTs
+10,345,ChIJF4uDXADXwxURv6PM--MAfoo,مطل حائل,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJF4uDXADXwxURv6PM--MAfoo
+10,346,ChIJrc67FiTXwxURbjBqBXoNZ9I,مقهى سوالف روقان,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJrc67FiTXwxURbjBqBXoNZ9I
+10,347,ChIJ3cNofADXwxURxhS8m2LIco8,مقهي الصبايا الاربعه,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ3cNofADXwxURxhS8m2LIco8
+10,348,ChIJe5e_2WHXwxUR8ORXzEtbo3g,منعنع,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJe5e_2WHXwxUR8ORXzEtbo3g
+10,349,ChIJwaJ2D57XwxURDQ1xxbgvaiU,نقطه قهوه مختصه,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJwaJ2D57XwxURDQ1xxbgvaiU
+10,350,ChIJ7VkDX__XwxURsZ_UGNHlrB0,هيف كافيه,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJ7VkDX__XwxURsZ_UGNHlrB0
+10,351,ChIJGRLJLgDXwxURg0z4jnFc1Fg,وقت القهوة - coffee time,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJGRLJLgDXwxURg0z4jnFc1Fg
+10,352,ChIJNwjU4wrXwxURnpKAQg2NvcQ,وناسة كافيه,بريمان,https://www.google.com/maps/place/?q=place_id:ChIJNwjU4wrXwxURnpKAQg2NvcQ
+10,353,ChIJBYO_LSHOwxUREGW6Ndl7a0I,Arabian Gulf cafe | مقهى الخليج العربي,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJBYO_LSHOwxUREGW6Ndl7a0I
+10,354,ChIJmaN6Qo7RwxURizA04wdNXeU,Barn's | بارنز,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJmaN6Qo7RwxURizA04wdNXeU
+10,355,ChIJj0E-ORfPwxURO-7xipGJb0Q,Coffee Address | عنوان القهوة,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJj0E-ORfPwxURO-7xipGJb0Q
+10,356,ChIJJaZ3IADTwxURWOfOtwL-xCs,Drive Hub,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJJaZ3IADTwxURWOfOtwL-xCs
+10,357,ChIJ5RdeV-DRwxURwH0CloPhoU4,Presso,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJ5RdeV-DRwxURwH0CloPhoU4
+10,358,ChIJ9xjNSwDRwxURnQECHtwytMw,Samiha imran,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJ9xjNSwDRwxURnQECHtwytMw
+10,359,ChIJVUOUIIfRwxURDM2yX58qK5M,diamond coffee,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJVUOUIIfRwxURDM2yX58qK5M
+10,360,ChIJAxvtdPjRwxUR-5XfsPkekxc,المذاق المغربي,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJAxvtdPjRwxUR-5XfsPkekxc
+10,361,ChIJbaJ8GMTRwxUR1l6TCGVFboU,المذاق المغربي Moroccan Taste,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJbaJ8GMTRwxUR1l6TCGVFboU
+10,362,ChIJUQ_KaQDRwxURGeBYDqZmyHI,بريسو,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJUQ_KaQDRwxURGeBYDqZmyHI
+10,363,ChIJ3cwAPwDTwxURh60HtIWPw8M,ريفيرا مول,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJ3cwAPwDTwxURh60HtIWPw8M
+10,364,ChIJQ7di97LRwxUR7JVoFsslYpA,زد ZED,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJQ7di97LRwxUR7JVoFsslYpA
+10,365,ChIJO-n-LSHOwxURgc6f_RnRZ0I,قهوة شاي كافتيريا,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJO-n-LSHOwxURgc6f_RnRZ0I
+10,366,ChIJy6NHwCbOwxURKa3z4kCxyIY,كافتريا الجزيرة . قهوة مصرين,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJy6NHwCbOwxURKa3z4kCxyIY
+10,367,ChIJ87t-HgDTwxURqaXxzbkj3wk,كشك ام راكان,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJ87t-HgDTwxURqaXxzbkj3wk
+10,368,ChIJI_pWuybOwxURqNklNdXwpss,كفتيريا عدن,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJI_pWuybOwxURqNklNdXwpss
+10,369,ChIJZ2pAw-XPwxURx2HD8zFbmMI,كفتيريا يافع,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJZ2pAw-XPwxURx2HD8zFbmMI
+10,370,ChIJwx0sE7rTwxURsADfiyENdQo,كورس جرايند | Coarse Grind,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJwx0sE7rTwxURsADfiyENdQo
+10,371,ChIJKSpKM-nRwxURLzDjK4qpKEU,مقهى وكافيه عمو كرم لتقديم المشروبات والشيشة,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJKSpKM-nRwxURLzDjK4qpKEU
+10,372,ChIJVSOMCADRwxUR0p65DvrGx5E,نيو جوس,بني مالك,https://www.google.com/maps/place/?q=place_id:ChIJVSOMCADRwxUR0p65DvrGx5E
+10,373,ChIJJ8Wx-SnPwxURX_eLit3eu3I,ASH Cafe | آش كافيه,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJJ8Wx-SnPwxURX_eLit3eu3I
+10,374,ChIJYwXMJOLPwxURVLV_oZWYtgc,Barn's | بارنز - Jammeh Jeddah Female,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJYwXMJOLPwxURVLV_oZWYtgc
+10,375,ChIJ914WXADPwxURmLCsCm_36b0,BarnceCafe,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJ914WXADPwxURmLCsCm_36b0
+10,376,ChIJx9jdFJHPwxURoLNkvb4CFJE,Boho Bistro,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJx9jdFJHPwxURoLNkvb4CFJE
+10,377,ChIJe8njFHbPwxUR1dSrmUFX6Tg,RED Cafe,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJe8njFHbPwxUR1dSrmUFX6Tg
+10,378,ChIJOTHgGXfOwxURliR1I-YfyBc,بارنز,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJOTHgGXfOwxURliR1I-YfyBc
+10,379,ChIJtQbCuIHNwxURuHszp5JqN18,بارنز,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJtQbCuIHNwxURuHszp5JqN18
+10,380,ChIJOXrufyTPwxURPj_BX1Xv6_I,زد | ZED,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJOXrufyTPwxURPj_BX1Xv6_I
+10,381,ChIJ5cOA_I7NwxURPGMPhqrFgpQ,ستاربكس,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJ5cOA_I7NwxURPGMPhqrFgpQ
+10,382,ChIJ9-1ZDwDPwxURNxGfXnycmso,فرع بارنز كافيه - مكتبة الملك فهد,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJ9-1ZDwDPwxURNxGfXnycmso
+10,383,ChIJa2flPVrNwxUR8u23i6FczLk,كفتريا,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJa2flPVrNwxUR8u23i6FczLk
+10,384,ChIJk3E9803PwxUROSV7ebwynHA,لوسان كافيه فرع مستشفى جامعة الملك عبدالعزيز,جامعة الملك عبدالعزيز,https://www.google.com/maps/place/?q=place_id:ChIJk3E9803PwxUROSV7ebwynHA
+10,385,ChIJiR3pEpVjwRURlxtcG6q3ebk,44X Forty Four X فورتي فور إكس,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJiR3pEpVjwRURlxtcG6q3ebk
+10,386,ChIJOTrkNiRjwRURs8QZ4gqvouw,BON CAFE | بون كافيه,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJOTrkNiRjwRURs8QZ4gqvouw
+10,387,ChIJ49NYoANlwRURKyTMCnXSl5I,Espresso,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJ49NYoANlwRURKyTMCnXSl5I
+10,388,ChIJC3ex3MZjwRUR9d9hNx8sSsQ,Esso,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJC3ex3MZjwRUR9d9hNx8sSsQ
+10,389,ChIJg1klM_ljwRURC8eZo_Q1DyU,Nights coffee - نايتس كافي,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJg1klM_ljwRURC8eZo_Q1DyU
+10,390,ChIJO5n0ON5jwRURvXuTjYbjFEg,المذاق المغربي,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJO5n0ON5jwRURvXuTjYbjFEg
+10,391,ChIJUf7p67RlwRURBKcKfGsbTaw,شيكيلار,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJUf7p67RlwRURBKcKfGsbTaw
+10,392,ChIJ05K7SABlwRURQYKSG5HJdPk,قهوة ليمون لاونج,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJ05K7SABlwRURQYKSG5HJdPk
+10,393,ChIJ4YqBfQBlwRURsXhiiRilDxA,متعة القهوة,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJ4YqBfQBlwRURsXhiiRilDxA
+10,394,ChIJS6Sc2J9kwRURQ4fAyPm0op8,محامص ومطاحن المملكة,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJS6Sc2J9kwRURQ4fAyPm0op8
+10,395,ChIJZcZ0HRllwRURzwx5YuoX0oU,مقهى حمصة سعادة Hamsah Happiness,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJZcZ0HRllwRURzwx5YuoX0oU
+10,396,ChIJv7G0WgBjwRURduSBoI_rwpM,يو كافيه,طيبة,https://www.google.com/maps/place/?q=place_id:ChIJv7G0WgBjwRURduSBoI_rwpM
+10,397,ChIJm9uA7zHJwxURcdpcLHKFnCs,Bon Cafe | بون كافيه,غليل,https://www.google.com/maps/place/?q=place_id:ChIJm9uA7zHJwxURcdpcLHKFnCs
+10,398,ChIJiXNpcH3PwxURufzpWTfdPAU,بوفية أحمد,غليل,https://www.google.com/maps/place/?q=place_id:ChIJiXNpcH3PwxURufzpWTfdPAU
+10,399,ChIJ8_SFOgDPwxUR4ilwBlBe4B0,جلسة الكواهلا,غليل,https://www.google.com/maps/place/?q=place_id:ChIJ8_SFOgDPwxUR4ilwBlBe4B0
+10,400,ChIJwekxBQDPwxURf-1334bNMfo,صفية للقدو قدو,غليل,https://www.google.com/maps/place/?q=place_id:ChIJwekxBQDPwxURf-1334bNMfo
