@@ -1,9 +1,13 @@
 """Load the pipeline outputs into the Supabase (PostgreSQL + PostGIS) database built by
 supabase/migrations/20261107000000_init_schema.sql.
 
-usage (from the repository root, after running the pipeline up to 06_opportunity.py):
+usage (from the repository root, after running the pipeline up to 06_opportunity.py, and 12_cafe_types.py for v3):
     python db/load_supabase.py --dry-run      check the data and print row counts, no database needed
     python db/load_supabase.py                load into the database in SUPABASE_DB_URL
+
+Pipeline version: v3 by default (open data + Google t0 scan, café types; needs migration
+20261116020000_v3_types.sql). Set PIPELINE_VERSION=v1 to load the open-data-only pilot instead.
+The version and headline validation numbers are written to the table pipeline_meta.
 
 SUPABASE_DB_URL is the connection string from Supabase > Project Settings > Database > Connection string
 (URI, "Session pooler"), with your database password filled in. Set it in your own terminal; it is
@@ -26,14 +30,20 @@ from shapely.geometry import MultiPolygon
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pilot"))
-from config import CRS_LL, INTERIM, PROCESSED, RAW  # noqa: E402
+os.environ.setdefault("PIPELINE_VERSION", "v3")
+from config import CAFES, CLOSED, CRS_LL, GRID, INTERIM, PROCESSED, RAW, TAB, VERSION  # noqa: E402
+TYPE_FLAGS = {"t_drive": "is_drive", "t_quick": "is_quick", "t_study": "is_study", "t_seating": "is_seating"}
 
 INPUTS = ROOT / "pilot" / "inputs"
 QUARTERS = ["Q4-2025", "Q1-2026", "Q2-2026", "Q3-2026"]
 
 
 def none_if_nan(v):
-    return None if v is None or (isinstance(v, float) and np.isnan(v)) else v
+    if v is None or v is pd.NaT or v is pd.NA:
+        return None
+    if isinstance(v, np.generic):          # numpy scalars (e.g. bool_) -> Python, which psycopg can adapt
+        v = v.item()
+    return None if isinstance(v, float) and np.isnan(v) else v
 
 
 def districts():
@@ -61,19 +71,29 @@ def rents():
 
 
 def cafes(dist):
+    typed = INTERIM / "cafes_typed.parquet"
+    open_file = typed if VERSION == "v3" and typed.exists() else CAFES
+    if VERSION == "v3" and not typed.exists():
+        print("warning: cafes_typed.parquet missing (run pilot/12_cafe_types.py); loading cafés without types")
     parts = []
-    for fname, status in [("cafes_open.parquet", "open"), ("cafes_closed.parquet", "closed")]:
-        c = pd.read_parquet(INTERIM / fname)
-        parts.append(pd.DataFrame({"name": c["name"], "status": status, "sources": c.get("sources"),
-                                   "created": pd.to_datetime(c.get("created")).dt.date, "lon": c.lon, "lat": c.lat}))
+    for path, status in [(open_file, "open"), (CLOSED, "closed")]:
+        c = pd.read_parquet(path)
+        src = c["source_layer"] if "source_layer" in c else c.get("sources")
+        part = pd.DataFrame({"name": c["name"], "status": status, "sources": src,
+                             "created": pd.to_datetime(c.get("created")).dt.date, "lon": c.lon, "lat": c.lat,
+                             "place_id": c.get("place_id"), "cafe_type": c.get("type")})
+        for k, col in TYPE_FLAGS.items():
+            part[col] = c[k].astype(bool) if k in c else None
+        parts.append(part)
     c = pd.concat(parts, ignore_index=True)
+    c["created"] = c.created.astype(object).where(c.created.notna(), None)
     g = gpd.GeoDataFrame(c, geometry=gpd.points_from_xy(c.lon, c.lat), crs=CRS_LL)
     j = gpd.sjoin(g, dist[["name", "geometry"]].rename(columns={"name": "district"}), how="left", predicate="within")
     return j[~j.index.duplicated()].drop(columns="index_right")
 
 
 def cells_and_scores():
-    grid = pd.read_parquet(PROCESSED / "grid.parquet")[["h3", "lat", "lon", "built_frac", "pop"]]
+    grid = pd.read_parquet(GRID)[["h3", "lat", "lon", "built_frac", "pop"]]
     opp = pd.read_parquet(PROCESSED / "opportunity.parquet")
     d = opp.merge(grid, on="h3", how="left", suffixes=("", "_g"))
     cells = pd.DataFrame({"h3": d.h3, "district": d.district, "candidate": d.candidate.astype(bool),
@@ -89,29 +109,68 @@ def cells_and_scores():
     return cells, scores.reset_index(drop=True)
 
 
+def type_status():
+    p = TAB / "district_type_status.csv"
+    if VERSION != "v3" or not p.exists():
+        return pd.DataFrame(columns=["district", "type", "suitability", "suitability_pct", "cafes_of_type",
+                                     "expected_of_type", "SI", "status"])
+    t = pd.read_csv(p, encoding="utf-8-sig")
+    t["cafes_of_type"] = t.cafes_of_type.round().astype(int)
+    return t
+
+
+def meta(cafe):
+    m = {"pipeline_version": VERSION, "loaded_at": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+         "cafes_open": int((cafe.status == "open").sum()), "cafes_closed": int((cafe.status == "closed").sum())}
+    mc = TAB / "model_comparison.csv"
+    if mc.exists():
+        r = pd.read_csv(mc)
+        r = r[(r.variant == "A_surroundings") & (r.model == "XGBoost") & (r.cv == "spatial_4km")]
+        if len(r):
+            m["spatial_auc_xgboost"] = round(float(r.roc_auc.iloc[0]), 3)
+    vt = TAB / "validation_temporal.csv"
+    if vt.exists():
+        r = pd.read_csv(vt)
+        r = r[(r.scope == "all candidate cells") & (r.score == "P")]
+        if len(r):
+            m["temporal_auc_suitability"] = round(float(r.auc.iloc[0]), 3)
+    m["note"] = (f"Only the suitability score passed external validation; gap / saturation scores did not "
+                 f"({TAB.relative_to(ROOT).as_posix()}/validation_*.csv).")
+    if VERSION == "v3":
+        m["note"] += " Review texts in google_reviews are synthetic demo data where is_synthetic = true."
+    return pd.DataFrame({"key": list(m), "value": [str(v) for v in m.values()]})
+
+
 def rows(df, cols):
     return [tuple(none_if_nan(v) for v in r) for r in df[cols].itertuples(index=False, name=None)]
 
 
-def load(url, dist, rent, quarterly, cafe, cells, scores):
+def load(url, dist, rent, quarterly, cafe, cells, scores, tstat, meta_df):
     import psycopg
     with psycopg.connect(url) as con, con.cursor() as cur:
-        cur.execute("truncate district_scores, cells, cafes, rent_quarterly, district_rent, districts restart identity")
+        cur.execute("truncate district_scores, cells, cafes, rent_quarterly, district_rent, districts, "
+                    "district_type_status, pipeline_meta restart identity")
         cur.executemany("insert into districts (name, name_en, km2, geom) values (%s, %s, %s, ST_GeomFromWKB(%s, 4326))",
                         [(r.name, none_if_nan(r.name_en), none_if_nan(r.km2), r.geometry.wkb) for r in dist.itertuples()])
         cur.executemany("insert into district_rent values (%s, %s, %s, %s, %s, %s)",
                         rows(rent, ["name", "rent_sar_m2_year", "contracts_12m", "quarters_used", "period", "source"]))
         cur.executemany("insert into rent_quarterly values (%s, %s, %s, %s)",
                         rows(quarterly, ["name", "quarter", "avg_rent", "contracts"]))
-        cur.executemany("insert into cafes (name, status, sources, created, district, geom) "
-                        "values (%s, %s, %s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
-                        rows(cafe, ["name", "status", "sources", "created", "district", "lon", "lat"]))
+        cur.executemany("insert into cafes (name, status, sources, created, district, place_id, cafe_type, "
+                        "is_drive, is_quick, is_study, is_seating, geom) values (%s, %s, %s, %s, %s, %s, %s, "
+                        "%s, %s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
+                        rows(cafe, ["name", "status", "sources", "created", "district", "place_id", "cafe_type",
+                                    "is_drive", "is_quick", "is_study", "is_seating", "lon", "lat"]))
         cur.executemany("insert into cells values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, "
                         "ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
                         rows(cells, ["h3", "district", "candidate", "built_frac", "population", "cafes",
                                      "suitability_raw", "suitability", "expected_cafes", "saturation_si", "lon", "lat"]))
         cur.executemany("insert into district_scores values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
                         rows(scores, list(scores.columns)))
+        cur.executemany("insert into district_type_status values (%s, %s, %s, %s, %s, %s, %s, %s)",
+                        rows(tstat, ["district", "type", "suitability", "suitability_pct", "cafes_of_type",
+                                     "expected_of_type", "SI", "status"]))
+        cur.executemany("insert into pipeline_meta values (%s, %s)", rows(meta_df, ["key", "value"]))
         con.commit()
 
 
@@ -123,10 +182,15 @@ def main():
     rent, quarterly = rents()
     cafe = cafes(dist)
     cells, scores = cells_and_scores()
-    counts = {"districts": len(dist), "district_rent": len(rent), "rent_quarterly": len(quarterly),
+    tstat, meta_df = type_status(), meta(cafe)
+    counts = {"pipeline version": VERSION, "districts": len(dist), "district_rent": len(rent),
+              "rent_quarterly": len(quarterly),
               "cafes (open / closed)": f"{(cafe.status == 'open').sum()} / {(cafe.status == 'closed').sum()}",
               "cafes without a district": int(cafe.district.isna().sum()),
-              "cells": len(cells), "district_scores": len(scores)}
+              "cafes with a Google place_id": int(cafe.place_id.notna().sum()),
+              "cafes by type": cafe.cafe_type.value_counts().to_dict() if cafe.cafe_type.notna().any() else "-",
+              "cells": len(cells), "district_scores": len(scores), "district_type_status": len(tstat),
+              "pipeline_meta": dict(zip(meta_df.key, meta_df.value))}
     for k, v in counts.items():
         print(f"{k:28s} {v}")
     if a.dry_run:
@@ -135,7 +199,7 @@ def main():
     url = os.environ.get("SUPABASE_DB_URL")
     if not url:
         sys.exit("SUPABASE_DB_URL is not set (see the docstring)")
-    load(url, dist, rent, quarterly, cafe, cells, scores)
+    load(url, dist, rent, quarterly, cafe, cells, scores, tstat, meta_df)
     print("loaded into Supabase")
 
 

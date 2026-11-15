@@ -50,8 +50,26 @@ Overture and WorldPop files are still downloaded and step 2 waits for `fsq_place
 `supabase/migrations/` holds the PostgreSQL + PostGIS schema of the project database: districts, district
 rents, cafés, H3 cells with model outputs, district scores and an overview view, all read-only for the app.
 It can be pasted into the Supabase SQL editor, or applied by the Supabase GitHub integration.
-`db/load_supabase.py` fills the tables from the pipeline outputs; set `SUPABASE_DB_URL` in your own terminal
-first (see its docstring) and try `--dry-run` without it. Only open-data layers are loaded.
+Run the migrations in file-name order:
+
+| Migration | Adds |
+|---|---|
+| `20261107000000_init_schema.sql` | districts, rents, cafés, cells, district scores (public read). Re-running it empties these tables |
+| `20261108140535_google_places.sql` | `google_places`: raw Apify A1/A2 places (private) |
+| `20261116000000_google_reviews.sql` | `google_reviews`, `google_review_status` (private) |
+| `20261116010000_reviews_source.sql` | review `source` / `is_synthetic`, view `v_reviews_real` |
+| `20261116020000_v3_types.sql` | café `place_id` and type columns, `district_type_status`, `pipeline_meta` (public read) |
+
+Set `SUPABASE_DB_URL` in your own terminal first (see the loaders' docstrings); every loader has `--dry-run`.
+
+| Loader | Fills |
+|---|---|
+| `db/load_supabase.py` | districts, rents, cafés, cells, scores, type status, metadata; pipeline **v3** by default (`PIPELINE_VERSION=v1` for the pilot) |
+| `db/load_google_places.py` | `google_places`, one Apify file per run |
+| `db/load_reviews.py` | `google_reviews`: real files from `data/raw/reviews_t0/`, synthetic demo file `data/synthetic/reviews_synthetic.csv` |
+
+Google ratings, review counts and review texts stay in the private tables; the public tables hold names,
+locations, districts, sources and types only.
 
 ## Data and licences
 
