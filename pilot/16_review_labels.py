@@ -29,6 +29,7 @@ Labels (same scheme as the Riyadh training set, Al-Dossari 2025, so the model ca
   sentiment: ايجابي / سلبي / محايد
 """
 import sys
+from copy import copy
 
 import numpy as np
 import pandas as pd
@@ -207,9 +208,9 @@ def import_page(csv_path, name=MAIN_FILE):
     ws = wb["التصنيف"]
     if ws.cell(1, 6).value is None:
         ws.cell(1, 6, "جوانب إضافية")
-        ws.cell(1, 6).font = ws.cell(1, 5).font.copy()
-        ws.cell(1, 6).fill = ws.cell(1, 5).fill.copy()
-        ws.cell(1, 6).alignment = ws.cell(1, 5).alignment.copy()
+        ws.cell(1, 6).font = copy(ws.cell(1, 5).font)
+        ws.cell(1, 6).fill = copy(ws.cell(1, 5).fill)
+        ws.cell(1, 6).alignment = copy(ws.cell(1, 5).alignment)
         ws.column_dimensions["F"].width = 34
     n = 0
     for r in range(2, ws.max_row + 1):
