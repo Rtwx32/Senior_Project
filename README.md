@@ -35,6 +35,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 12 | `12_cafe_types.py` | v3: café types (drive-through, quick, study, seating), supply per district, per-type models and temporal test (H6), 300-café manual-labelling sheet |
 | 13 | `13_sensitivity.py` | v3: reruns 03–06 at H3 resolution 8 and σ = 0.75 / 1.5 km; spatial AUC and top-10 district stability |
 | 14 | `14_completeness.py` | v3: coverage against the May 2026 survey, open data vs Google, Starbucks, capped A2 searches |
+| 15 | `15_reviews_mvp.py` | MVP demo review layer: the team's real reviews where cafés match, **synthetic** reviews (labelled `is_synthetic`, `source = synthetic`) for all other cafés — demo only, never for report results |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan

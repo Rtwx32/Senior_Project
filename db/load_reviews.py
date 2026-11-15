@@ -27,6 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CAFES = ROOT / "pilot" / "inputs" / "a4_reviews" / "all_cafes.csv"
 COLS = ["place_id", "review_no", "stars", "review_text", "review_age", "has_owner_reply", "status", "collected_on"]
 STATUS = {"ok", "fewer_than_10", "no_reviews", "not_found", "closed"}
+# optional columns (20261116010000_reviews_source.sql) and their value when a file does not have them
+OPTIONAL = {"source": "google", "is_synthetic": "false", "aspects": "", "sentiment": ""}
+SOURCES = {"google", "google_team", "places_api", "manual", "synthetic"}
 PERSONAL_COL = re.compile(r"author|reviewer|user|profile|photo|avatar|guide|اسم|مراجع|صورة", re.I)
 PHONE = re.compile(r"(?:\+?966|0)?5\d(?:[\s-]?\d){7}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -43,7 +46,16 @@ def check(path):
     if missing:
         errors.append(f"missing columns: {missing}")
         return d, errors, {}
-    d = d[COLS].apply(lambda s: s.str.strip())
+    for c, default in OPTIONAL.items():
+        if c not in d:
+            d[c] = default
+    d = d[COLS + list(OPTIONAL)].apply(lambda s: s.str.strip())
+    d["is_synthetic"] = d.is_synthetic.str.lower().isin(["true", "1", "yes"])
+    bad_src = sorted(set(d.source) - SOURCES)
+    if bad_src:
+        errors.append(f"unknown source values: {bad_src}")
+    if (d.is_synthetic != d.source.eq("synthetic")).any():
+        errors.append("is_synthetic must be true exactly when source is 'synthetic'")
     cafes = pd.read_csv(CAFES, dtype={"place_id": str}, encoding="utf-8-sig").set_index("place_id")
     unknown = sorted(set(d.place_id) - set(cafes.index))
     if unknown:
@@ -77,7 +89,8 @@ def check(path):
     rev["collected_on"] = pd.to_datetime(rev.collected_on, errors="coerce").dt.date
     rev["batch"] = rev.place_id.map(cafes.batch).astype("Int64")
 
-    st = d.groupby("place_id").agg(status=("status", "first"), collected_on=("collected_on", "first"))
+    st = d.groupby("place_id").agg(status=("status", "first"), collected_on=("collected_on", "first"),
+                                   source=("source", "first"), is_synthetic=("is_synthetic", "first"))
     st["n_reviews"] = per.reindex(st.index).fillna(0).astype(int)
     st["batch"] = st.index.map(cafes.batch).astype("Int64")
     st["collected_on"] = pd.to_datetime(st.collected_on, errors="coerce").dt.date
@@ -86,6 +99,8 @@ def check(path):
                "status": st.status.value_counts().to_dict(),
                "status 'ok' with fewer than 5 reviews (warning)": len(mism),
                "phones / e-mails masked": n_pii,
+               "source": d.source.value_counts().to_dict(),
+               "SYNTHETIC reviews (demo only, never for results)": int(rev.is_synthetic.sum()),
                "batch cafés not in this file": None}
     batches = st.batch.dropna().unique()
     if len(batches) == 1:
@@ -119,16 +134,18 @@ def main():
     with psycopg.connect(url) as con, con.cursor() as cur:
         cur.executemany(
             """insert into google_reviews (place_id, review_no, stars, review_text, review_age, has_owner_reply,
-                                           batch, collected_on)
-               values (%s, %s, %s, %s, %s, %s, %s, %s) on conflict do nothing""",
+                                           batch, collected_on, source, is_synthetic, aspects, sentiment)
+               values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) on conflict do nothing""",
             [(r.place_id, int(r.review_no), int(r.stars), r.review_text, r.review_age or None,
-              to_none(r.has_owner_reply), to_none(r.batch), r.collected_on) for r in rev.itertuples()])
+              to_none(r.has_owner_reply), to_none(r.batch), r.collected_on, r.source, bool(r.is_synthetic),
+              r.aspects or None, r.sentiment or None) for r in rev.itertuples()])
         cur.executemany(
-            """insert into google_review_status (place_id, status, n_reviews, batch, collected_on)
-               values (%s, %s, %s, %s, %s)
+            """insert into google_review_status (place_id, status, n_reviews, batch, collected_on, source, is_synthetic)
+               values (%s, %s, %s, %s, %s, %s, %s)
                on conflict (place_id, collected_on) do update set status = excluded.status,
                                                                   n_reviews = excluded.n_reviews""",
-            [(r.place_id, r.status, int(r.n_reviews), to_none(r.batch), r.collected_on) for r in st.itertuples()])
+            [(r.place_id, r.status, int(r.n_reviews), to_none(r.batch), r.collected_on, r.source,
+              bool(r.is_synthetic)) for r in st.itertuples()])
         cur.execute("select count(*), count(distinct place_id) from google_reviews")
         n, k = cur.fetchone()
         print(f"google_reviews now holds {n} reviews for {k} cafés")
