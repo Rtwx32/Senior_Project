@@ -1,4 +1,5 @@
-"""Check an A4 review file (collected by hand / ChatGPT from pilot/inputs/a4_reviews/PROMPT.md) and load it
+"""Check an A4 review file (from db/fetch_reviews_places_api.py, or collected by hand from
+pilot/inputs/a4_reviews/PROMPT.md) and load it
 into the Supabase tables google_reviews and google_review_status
 (supabase/migrations/20261116000000_google_reviews.sql).
 
@@ -80,10 +81,10 @@ def check(path):
     st["n_reviews"] = per.reindex(st.index).fillna(0).astype(int)
     st["batch"] = st.index.map(cafes.batch).astype("Int64")
     st["collected_on"] = pd.to_datetime(st.collected_on, errors="coerce").dt.date
-    mism = st[(st.status == "ok") & (st.n_reviews < 10)]
+    mism = st[(st.status == "ok") & (st.n_reviews < 5)]          # API files hold 5, manual files 10
     summary = {"rows": len(d), "cafés": len(st), "reviews": len(rev),
                "status": st.status.value_counts().to_dict(),
-               "status 'ok' with fewer than 10 reviews (warning)": len(mism),
+               "status 'ok' with fewer than 5 reviews (warning)": len(mism),
                "phones / e-mails masked": n_pii,
                "batch cafés not in this file": None}
     batches = st.batch.dropna().unique()
