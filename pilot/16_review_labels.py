@@ -1,12 +1,12 @@
 """Step 16 - manual labelling of 300 Jeddah reviews (aspect + sentiment), blind, with inter-annotator agreement.
 
-Plan item 9.1: 300 Jeddah reviews, 15 per member, Cohen's kappa >= 0.6 -> data/interim/jeddah_reviews_labeled.csv.
+Plan item 9.1: 300 Jeddah reviews, Cohen's kappa >= 0.6 -> data/interim/jeddah_reviews_labeled.csv.
 The labels are the answer key for the NLP model: the model must not see them and the labellers must not see the
 model's output (blind labelling), otherwise the accuracy we report would be measuring agreement with itself.
 
-  python 16_review_labels.py make      build the 20 labelling workbooks and the answer key (fixed seed). The key
-                                       (stars, café, who labels what) is git-ignored so labellers cannot see
-                                       the stars; re-running make rebuilds it and never overwrites a workbook
+  python 16_review_labels.py make      build the two labelling workbooks and the answer key (fixed seed). The key
+                                       (stars, café) is git-ignored so labellers cannot see the stars;
+                                       re-running make rebuilds it and never overwrites a workbook
   python 16_review_labels.py collect   read the filled workbooks back, report kappa, write the labelled file
 
 Sample (make):
@@ -16,11 +16,11 @@ Sample (make):
     1*: 60, 2*: 45, 3*: 60, 4*: 60, 5*: 75 = 300; at most 25 reviews per café
   - only the review text goes into the workbooks: no stars (they would bias the sentiment label), no café,
     no reviewer data
-Assignment:
-  - 20 labellers x 15 reviews = 300 (each review has one main labeller)
-  - 60 of the 300 (20%) are also given to a second labeller for Cohen's kappa: 3 of each labeller's 15 go to
-    labeller k + 7, so everyone gets exactly 3 extra rows
-  - each labeller gets 18 rows in random order and does not know which rows are shared
+Assignment (one main labeller, as the team decided on 2026-11-15):
+  - labeller_01_main.xlsx: all 300 reviews, labelled by one person (the labels used for scoring the model)
+  - labeller_02_agreement.xlsx: 60 of the 300 (20%, random), for a second person who labels them blind and
+    independently; Cohen's kappa between the two on these 60 is the agreement figure the plan asks for.
+    If nobody fills it, collect still writes the labels and says that agreement was not measured
 Labels (same scheme as the Riyadh training set, Al-Dossari 2025, so the model can be scored on Jeddah):
   aspect: المشروبات / المأكولات / الخدمة / الجلسات / الاسعار  (+ "أخرى" when none fits; excluded from scoring)
   sentiment: ايجابي / سلبي / محايد
@@ -40,8 +40,8 @@ OUT_DIR = INTERIM / "review_labels"
 KEY = OUT_DIR / "_key_do_not_share.csv"          # sample + assignment + stars; not for labellers
 LABELLED = INTERIM / "jeddah_reviews_labeled.csv"
 
-N_LABELLERS = 20
-PER_LABELLER = 15
+MAIN_FILE = "labeller_01_main.xlsx"
+AGREEMENT_FILE = "labeller_02_agreement.xlsx"
 N_OVERLAP = 60
 STAR_QUOTA = {1: 60, 2: 45, 3: 60, 4: 60, 5: 75}
 MAX_PER_CAFE = 25
@@ -95,23 +95,17 @@ def make():
     s = s.sample(frac=1, random_state=SEED).reset_index(drop=True)
     s.insert(0, "review_id", [f"R{i + 1:03d}" for i in range(len(s))])
 
-    s["labeller"] = np.repeat(np.arange(1, N_LABELLERS + 1), PER_LABELLER)
-    # 3 rows from each labeller's 15 also go to labeller (k + 7), so everyone gets exactly 3 extra rows
-    s["second_labeller"] = 0
-    per = N_OVERLAP // N_LABELLERS
-    for k in range(1, N_LABELLERS + 1):
-        idx = rng.choice(s.index[s.labeller == k], per, replace=False)
-        s.loc[idx, "second_labeller"] = (k + 6) % N_LABELLERS + 1
+    s["in_agreement_set"] = False
+    s.loc[rng.choice(len(s), N_OVERLAP, replace=False), "in_agreement_set"] = True
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     s.to_csv(KEY, index=False, encoding="utf-8-sig")
-    for k in range(1, N_LABELLERS + 1):
-        path = OUT_DIR / f"labeller_{k:02d}.xlsx"
+    for name, rows in ((MAIN_FILE, s), (AGREEMENT_FILE, s[s.in_agreement_set])):
+        path = OUT_DIR / name
         if path.exists():                            # never overwrite a workbook someone may have filled
             continue
-        rows = s[(s.labeller == k) | (s.second_labeller == k)].sample(frac=1, random_state=SEED + k)
-        write_sheet(path, rows)
-    print(f"{len(s)} reviews, {N_OVERLAP} double-labelled; stars {s.stars.value_counts().sort_index().to_dict()};"
+        write_sheet(path, rows.sample(frac=1, random_state=SEED + len(rows)))
+    print(f"{len(s)} reviews ({N_OVERLAP} also in the agreement file); stars {s.stars.value_counts().sort_index().to_dict()};"
           f" cafés {s.cafe.nunique()}; workbooks in {OUT_DIR}")
 
 
@@ -168,30 +162,27 @@ def cohen_kappa(a, b):
     return (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 
+def read_labels(name):
+    ws = load_workbook(OUT_DIR / name, data_only=True)["التصنيف"]
+    lab = pd.DataFrame([dict(review_id=rid, aspect=asp, sentiment=sen, note=note)
+                        for rid, _, asp, sen, note in ws.iter_rows(min_row=2, values_only=True) if rid])
+    empty = (lab.aspect.isna() | lab.sentiment.isna()).sum()
+    print(f"{name}: {len(lab) - empty} of {len(lab)} rows labelled")
+    return lab.dropna(subset=["aspect", "sentiment"])
+
+
 def collect():
     key = pd.read_csv(KEY)
-    got = []
-    for k in range(1, N_LABELLERS + 1):
-        path = OUT_DIR / f"labeller_{k:02d}.xlsx"
-        ws = load_workbook(path, data_only=True)["التصنيف"]
-        for rid, _, asp, sen, note in ws.iter_rows(min_row=2, values_only=True):
-            if rid:
-                got.append(dict(review_id=rid, labeller=k, aspect=asp, sentiment=sen, note=note))
-    lab = pd.DataFrame(got)
-    missing = lab[lab.aspect.isna() | lab.sentiment.isna()]
-    if len(missing):
-        print(f"{len(missing)} rows still empty, by labeller: {missing.labeller.value_counts().sort_index().to_dict()}")
-    lab = lab.dropna(subset=["aspect", "sentiment"])
-
-    main = key.merge(lab, on=["review_id", "labeller"])
-    sec = key[key.second_labeller > 0].merge(lab.rename(columns={"labeller": "second_labeller"}),
-                                              on=["review_id", "second_labeller"], suffixes=("", "_2"))
-    pair = main[["review_id", "aspect", "sentiment"]].merge(sec[["review_id", "aspect", "sentiment"]],
+    main = key.merge(read_labels(MAIN_FILE), on="review_id")
+    second = read_labels(AGREEMENT_FILE)
+    pair = main[["review_id", "aspect", "sentiment"]].merge(second[["review_id", "aspect", "sentiment"]],
                                                            on="review_id", suffixes=("_1", "_2"))
     if len(pair):
         print(f"kappa on {len(pair)} double-labelled reviews: aspect {cohen_kappa(pair.aspect_1, pair.aspect_2):.2f}, "
               f"sentiment {cohen_kappa(pair.sentiment_1, pair.sentiment_2):.2f} (target >= 0.6)")
-    out = main[["review_id", "text", "aspect", "sentiment", "stars", "cafe", "labeller"]]
+    else:
+        print("agreement NOT measured: nobody has filled the agreement file yet (the plan asks for kappa >= 0.6)")
+    out = main[["review_id", "text", "aspect", "sentiment", "stars", "cafe"]]
     out.to_csv(LABELLED, index=False, encoding="utf-8-sig")
     print(f"{len(out)} labelled reviews -> {LABELLED}  ({(out.aspect == 'أخرى').sum()} marked أخرى)")
 
