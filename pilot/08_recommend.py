@@ -59,8 +59,10 @@ def main(budget, area, ctype, region):
     rent = pd.read_csv(ROOT / "pilot" / "inputs" / "district_rent.csv")
     city = float(rent.loc[rent.district == "__CITY__", "shop_rent_sar_m2_year"].iloc[0])
     rmap = rent.set_index("district")["shop_rent_sar_m2_year"]
+    estimated = t.index.map(rent.set_index("district")["source"]).fillna("").str.contains("neighbour")
     t["rent_m2"] = t.index.map(rmap).astype(float)
-    t["rent_source"] = np.where(t.rent_m2.notna(), "REGA (الحي)", "تقدير: متوسط جدة")
+    t["rent_source"] = np.where(t.rent_m2.isna(), "تقدير: متوسط جدة",
+                                np.where(estimated, "تقدير: الأحياء المجاورة (REGA)", "REGA (الحي)"))
     t["rent_m2"] = t.rent_m2.fillna(city)
     t["annual_rent"] = t.rent_m2 * area
     t = t[t.annual_rent <= budget]

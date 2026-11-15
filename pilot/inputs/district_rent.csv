@@ -118,4 +118,26 @@ district,shop_rent_sar_m2_year,source,period,note
 الخالدية,1170,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 352 contracts
 الأصيل,1615,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 3 quarters; 416 contracts
 الغولاء,261,REGA rei.rega.gov.sa detailed indicator (تجاري/محل),Q4-2025 to Q3-2026,mean of 4 quarters; 71 contracts
+المروج,474,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: الخليج، البحيرات
+الراية,458,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: النور، المنارات
+النجمة,496,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: الخليج، النور; own REGA contracts too few (22)
+العشيرية,429,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: بلدة ذهبان، الرياض; own REGA contracts too few (3)
+الشرقية,429,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: بلدة ذهبان، الرياض; own REGA contracts too few (53)
+الوسام,471,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 4 touching districts: المنارات، قباء، الرياض، طيبة
+مطار الملك عبد العزيز,834,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 10 touching districts: النزهة، النعيم، المحمدية، البساتين، أبحر الجنوبية، المروة، بريمان، الكوثر، الحمدانية، أم حبلين الغربية
+الثعالبة,810,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 3 touching districts: الهنداوية، بترومين، القريات; own REGA contracts too few (8)
+ميناء جدة الاسلامي,812,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 3 touching districts: البلد، الهنداوية، بترومين; own REGA contracts too few (1)
+قاعدة الملك فيصل البحرية,424,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 6 touching districts: الساحل، الوادي، الضاحية، السرورية، السروات، المحجر; own REGA contracts too few (44)
+المنطقة الصناعية,463,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 6 touching districts: السرورية، السروات، الخمرة، السنابل، الجوهرة، المحجر
+التضامن,607,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 3 touching districts: الفضيلة، الهدا، السنابل
+التعاون,644,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 4 touching districts: الخمرة، القرينية، الفضيلة، السنابل; own REGA contracts too few (36)
+الوزيرية,702,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 6 touching districts: الفاروق، مدائن الفهد، الجوهرة، النزلة اليمانية، غليل، المحجر; own REGA contracts too few (10)
+السبيل,812,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 7 touching districts: البلد، الهنداوية، الثغر، النزلة اليمانية، القريات، العمارية، الكندرة
+التلال,391,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: بريمان، المنتزة; own REGA contracts too few (1)
+العسلاء,399,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 3 touching districts: بريمان، المنتزة، الشروق; own REGA contracts too few (1)
+الحفنة,499,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 4 touching districts: مريخ، المنتزة، الشروق، القوس; own REGA contracts too few (1)
+العليا,522,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: أم السلم، الفضل; own REGA contracts too few (18)
+البركة,644,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 2 touching districts: القرينية، الفضيلة; own REGA contracts too few (3)
+المسرة,681,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 3 touching districts: الضاحية، القرينية، الفضيلة; own REGA contracts too few (5)
+المليساء,717,REGA neighbour estimate (تقدير من الأحياء المجاورة),Q4-2025 to Q3-2026,median of 4 touching districts: الوادي، الضاحية، القرينية، القوزين; own REGA contracts too few (23)
 __CITY__,776,REGA rei.rega.gov.sa detailed indicator (تجاري/محل) Jeddah city,Q4-2025 to Q3-2026,"deal-weighted city mean per quarter, averaged over 4 quarters; fallback for districts without enough contracts"

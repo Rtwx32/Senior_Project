@@ -25,7 +25,8 @@ HEADERS = {"الحي": "district", "درجة_الملاءمة": "suitability", "
            "أهم_الأسباب": "top_reasons"}
 
 SATURATION = {"منخفض": "low", "متوازن": "balanced", "مرتفع": "high"}
-RENT_SOURCE = {"REGA (الحي)": "REGA (district)", "تقدير: متوسط جدة": "estimate: Jeddah average"}
+RENT_SOURCE = {"REGA (الحي)": "REGA (district)", "تقدير: متوسط جدة": "estimate: Jeddah average",
+               "تقدير: الأحياء المجاورة (REGA)": "estimate: neighbouring districts (REGA)"}
 
 # one English phrase per model feature, matching the Arabic reasons in 08_recommend.py
 REASONS = {
