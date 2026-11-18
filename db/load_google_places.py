@@ -12,10 +12,17 @@ Reviewer personal data is never loaded (only place-level fields are read).
 import argparse
 import json
 import os
-import re
 import sys
 
-CAFE = re.compile(r"كافيه|مقهى|قهوة|محمصة|café|cafe|coffee|espresso|tea|شاي", re.I)
+# A place is a café when Google's MAIN category is one of these (bakeries, supermarkets and restaurants that
+# merely sell coffee are excluded). When a place was scraped more than once, its most recent scrape decides.
+CAFE_CATS = ("كافيه", "مقهى", "متجر القهوة", "محمصة قهوة", "مقهى للشيشة/الأرجيلة", "مقهى لشرب الشاي", "كشك لبيع القهوة",
+             "مقهى إسبرسو", "مقهى مشروبات الشيكولاتة", "شاي الحليب اللؤلؤي", "مقهى فني", "مقهى تقليدي")
+SYNC_CAFE = """with latest as (
+                 select distinct on (place_id) place_id, coalesce(category, '') = any(%s) cafe
+                 from google_places order by place_id, scraped_at desc nulls last, run_label desc)
+               update google_places g set is_cafe = l.cafe from latest l
+               where g.place_id = l.place_id and g.is_cafe is distinct from l.cafe"""
 SQL = """insert into google_places (place_id, run_label, task, title, category, categories, is_cafe, permanently_closed,
            temporarily_closed, rating, reviews_count, address, neighborhood, scraped_at, geom)
          values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
@@ -34,7 +41,7 @@ def rows(items, run, task):
         cat = p.get("categoryName") if isinstance(p.get("categoryName"), str) else None
         loc = p.get("location") or {}
         lng, lat = loc.get("lng"), loc.get("lat")
-        yield (pid, run, task, p.get("title"), cat, cats, bool(CAFE.search((cat or "") + " " + " ".join(cats))),
+        yield (pid, run, task, p.get("title"), cat, cats, cat in CAFE_CATS,
                p.get("permanentlyClosed"), p.get("temporarilyClosed"), p.get("totalScore"), p.get("reviewsCount"),
                p.get("address"), p.get("neighborhood"), p.get("scrapedAt"), lng, lng, lat)
 
@@ -56,6 +63,7 @@ def main():
     import psycopg
     with psycopg.connect(url) as con, con.cursor() as cur:
         cur.executemany(SQL, data)
+        cur.execute(SYNC_CAFE, (list(CAFE_CATS),))   # keep one café flag per place across all runs
         cur.execute("select count(*) from google_places where run_label = %s", (a.run,))
         print(f"rows in google_places for {a.run}: {cur.fetchone()[0]}")
 
