@@ -83,6 +83,18 @@ def main(budget, area, ctype, region):
     feats = json.load(open(PROCESSED / "feature_list.json"))["features"]
     model = XGBClassifier(); model.load_model(PROCESSED / "xgb_variantA.json")
     expl = shap.TreeExplainer(model)
+    # type supply per district (v3, 12_cafe_types.py): a café counts under every type it has
+    mix_path = TAB / "district_type_mix.csv"
+    mix = pd.read_csv(mix_path, encoding="utf-8-sig").set_index("district") if mix_path.exists() else None
+    type_cols = ["درايف ثرو", "سريع/تيك أواي", "مذاكرة/عمل", "جلسات/عائلي"]
+
+    def supply(name):
+        if mix is None or name not in mix.index:
+            return ""
+        m = mix.loc[name]
+        return "، ".join(f"{t} {int(m[t])}" for t in type_cols if t in m) + \
+            f" (من {int(m.cafes_with_type_info)} كافيه معروف نوعه)"
+
     out = []
     for name, r in top.iterrows():
         cells = d[(d.district == name) & d.candidate].nlargest(max(3, int(0.2 * r.cells)), "p_cal")
@@ -91,7 +103,7 @@ def main(budget, area, ctype, region):
         out.append(dict(الحي=name, درجة_الملاءمة=round(r.suitability, 2), مستوى_التشبع=str(r.saturation),
                         كافيهات_حالية=int(r.cafes), متوقع_حسب_المحيط=round(r.expected, 1),
                         إيجار_سنوي_تقديري=int(round(r.annual_rent, -3)), مصدر_الإيجار=r.rent_source,
-                        أهم_الأسباب="، ".join(drivers)))
+                        أهم_الأسباب="، ".join(drivers), معروض_الأنواع=supply(name)))
     res = pd.DataFrame(out)
     res.to_csv(TAB / f"recommendation_{ctype}_{int(budget)}_{int(area)}.csv", index=False, encoding="utf-8-sig")
     print(f"budget={budget:,.0f} SAR/yr  area={area} m²  type={ctype}  region={region}")

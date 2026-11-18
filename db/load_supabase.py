@@ -81,7 +81,8 @@ def cafes(dist):
         src = c["source_layer"] if "source_layer" in c else c.get("sources")
         part = pd.DataFrame({"name": c["name"], "status": status, "sources": src,
                              "created": pd.to_datetime(c.get("created")).dt.date, "lon": c.lon, "lat": c.lat,
-                             "place_id": c.get("place_id"), "cafe_type": c.get("type")})
+                             "place_id": c.get("place_id"), "cafe_type": c.get("type"),
+                             "cafe_types": c.get("types")})
         for k, col in TYPE_FLAGS.items():
             part[col] = c[k].astype(bool) if k in c else None
         parts.append(part)
@@ -156,10 +157,10 @@ def load(url, dist, rent, quarterly, cafe, cells, scores, tstat, meta_df):
                         rows(rent, ["name", "rent_sar_m2_year", "contracts_12m", "quarters_used", "period", "source"]))
         cur.executemany("insert into rent_quarterly values (%s, %s, %s, %s)",
                         rows(quarterly, ["name", "quarter", "avg_rent", "contracts"]))
-        cur.executemany("insert into cafes (name, status, sources, created, district, place_id, cafe_type, "
-                        "is_drive, is_quick, is_study, is_seating, geom) values (%s, %s, %s, %s, %s, %s, %s, "
+        cur.executemany("insert into cafes (name, status, sources, created, district, place_id, cafe_type, cafe_types, "
+                        "is_drive, is_quick, is_study, is_seating, geom) values (%s, %s, %s, %s, %s, %s, %s, %s, "
                         "%s, %s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
-                        rows(cafe, ["name", "status", "sources", "created", "district", "place_id", "cafe_type",
+                        rows(cafe, ["name", "status", "sources", "created", "district", "place_id", "cafe_type", "cafe_types",
                                     "is_drive", "is_quick", "is_study", "is_seating", "lon", "lat"]))
         cur.executemany("insert into cells values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, "
                         "ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
@@ -188,7 +189,7 @@ def main():
               "cafes (open / closed)": f"{(cafe.status == 'open').sum()} / {(cafe.status == 'closed').sum()}",
               "cafes without a district": int(cafe.district.isna().sum()),
               "cafes with a Google place_id": int(cafe.place_id.notna().sum()),
-              "cafes by type": cafe.cafe_type.value_counts().to_dict() if cafe.cafe_type.notna().any() else "-",
+              "cafes by types (top 6)": cafe.cafe_types.value_counts().head(6).to_dict() if cafe.cafe_types.notna().any() else "-",
               "cells": len(cells), "district_scores": len(scores), "district_type_status": len(tstat),
               "pipeline_meta": dict(zip(meta_df.key, meta_df.value))}
     for k, v in counts.items():

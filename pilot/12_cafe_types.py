@@ -6,7 +6,11 @@ Types (definitions in methodology/تعريف أنواع الكافيهات.md), 
   quick    سريع/تيك أواي     coffee-kiosk category, kiosk/express/stand words, takeout without dine-in, "زيارة سريعة"
   study    مذاكرة/عمل        "مناسب للعمل على الكمبيوتر المحمول", or Wi-Fi/students together with "هادئ", or study words
   seating  جلسات/عائلي       family / children / groups / outdoor / rooftop / table service / reservations, or lounge words
-A café can carry several type flags; the primary type is the first that applies.
+A café can be several types at once (team decision, Nov 2026): column `types` lists all that apply, e.g.
+"درايف ثرو + جلسات/عائلي"; "بدون صفة خاصة" when Google lists the café's services and none applies, "غير معروف" when
+there is no evidence. `type` keeps the first type in the order above for older readers. For cafés with Google
+details the flags are Google's own declared attributes; for the rest they come from the name only. There is no
+manual accuracy check (dropped by the team, Nov 2026).
 
 Evidence. Google detail fields (additionalInfo) exist only for places whose detail page was scraped (mostly
 A1), so a café without them is "unknown", not "not this type". The models therefore use as negatives only
@@ -45,7 +49,9 @@ val = importlib.import_module("07_validation")
 rec = importlib.import_module("08_recommend")
 
 TYPES = {"drive": "درايف ثرو", "quick": "سريع/تيك أواي", "study": "مذاكرة/عمل", "seating": "جلسات/عائلي"}
-MIN_CELLS = 500          # methodology 2.10: fewer positive cells -> merge or describe supply only
+NO_TYPE = "بدون صفة خاصة"      # Google lists the café's services and none of the four types applies
+UNKNOWN = "غير معروف"          # no Google details and nothing in the name
+MIN_CELLS = 500         # methodology 2.10: fewer positive cells -> merge or describe supply only
 MIN_NEW = 30             # temporal test needs at least this many new type-k cells to be read
 OPT = {  # Google additionalInfo option -> flag
     "خدمة الطلب أثناء القيادة": "drive_thru", "الجلوس داخل المكان": "dine_in", "طعام سفري": "takeout",
@@ -98,9 +104,14 @@ def classify(c):
     c["t_study"] = f["laptop"] | ((f["wifi"] | f["students"]) & f["quiet"]) | by_name["study"]
     c["t_seating"] = (f["family"] | f["kids"] | f["groups"] | f["outdoor"] | f["rooftop"] | f["table"]
                       | f["reservations"] | by_name["seating"])
-    c["type"] = np.select([c[f"t_{k}"] for k in TYPES], list(TYPES.values()), "غير محدد")
+    c["type"] = np.select([c[f"t_{k}"] for k in TYPES], list(TYPES.values()), "غير محدد")   # legacy single type
     c["type_evidence"] = np.select([c.has_details, pd.concat(by_name, axis=1).any(axis=1) | kiosk],
                                    ["google_details", "name"], "none")
+    # all types that apply, e.g. "درايف ثرو + جلسات/عائلي" (team decision Nov 2026: a café can be several types)
+    flags = pd.DataFrame({label: c[f"t_{k}"].values for k, label in TYPES.items()}, index=c.index)
+    c["types"] = flags.apply(lambda r: " + ".join(t for t, v in r.items() if v), axis=1)
+    c.loc[c.types.eq("") & c.has_details, "types"] = NO_TYPE      # Google lists its services, none of these
+    c.loc[c.types.eq(""), "types"] = UNKNOWN                       # no Google details and nothing in the name
     return c.drop(columns=list(det.columns))
 
 
@@ -153,7 +164,9 @@ def main():
     p_gen_pre = oof_all(val.clf, X, y_pre, train, groups)
 
     counts, models, temporal, status = [], [], [], []
-    mix = c.groupby(["district", "type"]).size().unstack(fill_value=0)
+    # supply per district: a café is counted under every type it has
+    mix = c.groupby("district").agg(cafes=("name", "size"), cafes_with_type_info=("type_evidence", lambda s: (s != "none").sum()),
+                                    **{label: (f"t_{k}", "sum") for k, label in TYPES.items()})
     for k, label in TYPES.items():
         flag = c[f"t_{k}"].values
         n_k = cell_counts(d, c, flag)
@@ -212,10 +225,10 @@ def main():
     pd.DataFrame(models).to_csv(TAB / "model_by_type.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(temporal).to_csv(TAB / "validation_temporal_by_type.csv", index=False, encoding="utf-8-sig")
     pd.concat(status).to_csv(TAB / "district_type_status.csv", index=False, encoding="utf-8-sig")
-    mix["total"] = mix.sum(axis=1)
     mix.reset_index().to_csv(TAB / "district_type_mix.csv", index=False, encoding="utf-8-sig")
 
-    # 300 cafés for the manual check, stratified by primary type, Google-detail cafés first (they can be opened)
+    # 300 cafés stratified by primary type: first in the A4 review list (17_a4_cafe_list.py). The manual type check
+    # (plan 9a.3) was dropped by the team in Nov 2026, so type_manual stays empty.
     rng = np.random.default_rng(SEED)
     pool = c[c.place_id.notna()].copy()
     per = {t: 60 for t in pool.type.unique()}
@@ -226,7 +239,7 @@ def main():
     sample[["place_id", "name", "district", "category", "type", "type_evidence", "google_maps", "type_manual"]].to_csv(
         TAB / "type_label_sample.csv", index=False, encoding="utf-8-sig")
 
-    print("\nprimary type:\n", c.type.value_counts().to_string())
+    print("\ntypes per café:\n", c.types.value_counts().head(12).to_string())
     print("\nevidence:\n", c.type_evidence.value_counts().to_string())
     print(pd.DataFrame(counts).to_string(index=False))
     print(pd.DataFrame(models).round(3).to_string(index=False))

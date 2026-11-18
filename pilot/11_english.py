@@ -22,7 +22,7 @@ ARABIC = re.compile(r"[؀-ۿ]")
 HEADERS = {"الحي": "district", "درجة_الملاءمة": "suitability", "مستوى_التشبع": "saturation",
            "كافيهات_حالية": "existing_cafes", "متوقع_حسب_المحيط": "expected_cafes",
            "إيجار_سنوي_تقديري": "estimated_annual_rent_sar", "مصدر_الإيجار": "rent_source",
-           "أهم_الأسباب": "top_reasons"}
+           "أهم_الأسباب": "top_reasons", "معروض_الأنواع": "type_supply"}
 
 SATURATION = {"منخفض": "low", "متوازن": "balanced", "مرتفع": "high"}
 RENT_SOURCE = {"REGA (الحي)": "REGA (district)", "تقدير: متوسط جدة": "estimate: Jeddah average",
