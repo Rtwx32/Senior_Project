@@ -20,3 +20,6 @@ data/processed/grid_res*.parquet
 
 # A4 review texts: loaded into the private Supabase table only, never committed
 data/raw/reviews_t0/
+
+# answer key for the manual review labelling (stars would bias the labellers); 16_review_labels.py make rebuilds it
+data/interim/review_labels/_key_do_not_share.csv
