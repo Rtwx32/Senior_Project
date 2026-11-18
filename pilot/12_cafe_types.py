@@ -91,6 +91,95 @@ def google_details():
     return d.drop(columns="scraped_at").fillna(False).set_index("place_id")
 
 
+def osm_flags(c):
+    """Declared service tags from OpenStreetMap (01c_osm_cafe_tags.py), matched to the layer by name within 50 m.
+    drive_through=yes/only -> drive; drive_through=only, takeaway=only, or no seating at all -> quick;
+    outdoor_seating=yes -> seating (as Google's outdoor-seating flag). internet_access alone is not 'study' (the
+    Google rule needs a quiet place too), and 'no' tags are not used to rule a type out."""
+    out = pd.DataFrame(False, index=c.index, columns=["osm_drive", "osm_quick", "osm_seating", "osm_any"])
+    path = RAW / "osm_cafes_jeddah.csv"
+    if not path.exists():
+        return out
+    m02b = importlib.import_module("02b_merge_google")
+    sp1 = importlib.import_module("02c_merge_sp1")
+    o = pd.read_csv(path, encoding="utf-8-sig")
+    o = o[o[["drive_through", "takeaway", "outdoor_seating", "indoor_seating"]].notna().any(axis=1)]
+    om = sp1.to_metric(o.assign(name=o.name.fillna(o.name_en)).dropna(subset=["name"]).reset_index(drop=True))
+    dst = c[["name", "x", "y"]].reset_index(drop=True)
+    hit = m02b.best_match(om, dst)
+    if "name_en" in om:                                  # try the English name where the main name did not match
+        alt = om.assign(name=om.name_en)
+        alt_hit = m02b.best_match(alt[alt.name.notna()], dst)
+        miss = hit.dst_idx.lt(0) & alt_hit.reindex(hit.index).dst_idx.ge(0)
+        hit.loc[miss, "dst_idx"] = alt_hit.loc[miss[miss].index, "dst_idx"]
+    om, idx = om[hit.dst_idx.values >= 0], hit.dst_idx.values[hit.dst_idx.values >= 0]
+    dt_, ta = om.drive_through.fillna(""), om.takeaway.fillna("")
+    no_seats = om.indoor_seating.eq("no") & om.outdoor_seating.eq("no")
+    for col, v in [("osm_drive", dt_.isin(["yes", "only"])),
+                   ("osm_quick", dt_.eq("only") | ta.eq("only") | no_seats),
+                   ("osm_seating", om.outdoor_seating.eq("yes")), ("osm_any", pd.Series(True, index=om.index))]:
+        hits = pd.Series(v.values, index=c.index[idx]).groupby(level=0).any()
+        out.loc[hits.index, col] = hits
+    return out
+
+
+def api_flags(c):
+    """Google's declared attributes from the Places API (db/fetch_reviews_places_api.py): drive-through opening hours
+    -> drive; takeout without dine-in -> quick; outdoor seating, good for groups / children, reservable -> seating."""
+    out = pd.DataFrame(False, index=c.index, columns=["api_drive", "api_quick", "api_seating", "api_any"])
+    path = RAW / "places_api_attributes.csv"
+    if not path.exists():
+        return out
+    a = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig").drop_duplicates("place_id", keep="last")
+    a = a.set_index("place_id").reindex(c.place_id)
+    t = lambda col: a[col].eq("true").values   # noqa: E731
+    f = lambda col: a[col].eq("false").values  # noqa: E731
+    out["api_drive"] = t("drive_through_hours")
+    out["api_quick"] = t("takeout") & f("dine_in")
+    out["api_seating"] = t("outdoor_seating") | t("good_for_groups") | t("good_for_children") | t("reservable")
+    out["api_any"] = a.drop(columns="collected_on").ne("").any(axis=1).values
+    return out
+
+
+REVIEW_WORDS = {
+    "drive": re.compile(r"درايف|من السيار|بالسيار|بسيارت|drive", re.I),
+    "quick": re.compile(r"كشك|تيك ?[اأ]واي|سفري|take ?away|ستاند", re.I),
+    "study": re.compile(r"مذاكر|[اأ]درس|لاب ?توب|laptop|study|[اأ]شتغل على|مكان هادي للعمل", re.I),
+    "seating": re.compile(r"عوائل|عائل|[اأ]طفال|جلسات خارجي|جلسة خارجي|family", re.I),
+}
+MIN_MENTIONS, MIN_REVIEW_PRECISION, MIN_REVIEW_FLAGGED = 2, 0.80, 15
+
+
+def review_flags(c, declared):
+    """Types mentioned in REAL reviews (never the synthetic demo reviews: they were written from the types, so
+    using them would be circular). A type is mentioned when >= MIN_MENTIONS reviews of the café use its words.
+    The evidence is used only for types whose mentions agree with the declared types (Google details, OSM, Places
+    API) at >= MIN_REVIEW_PRECISION on cafés that have both; results in outputs/tables_v3/review_type_evidence.csv."""
+    out = pd.DataFrame(False, index=c.index, columns=[f"rev_{k}" for k in TYPES])
+    files = [p for p in (RAW / "reviews_t0").glob("*.csv")]
+    rows = []
+    if files:
+        r = pd.concat([pd.read_csv(p, dtype=str, keep_default_na=False, encoding="utf-8-sig") for p in files])
+        if "source" in r:
+            r = r[r.source.ne("synthetic")]
+        r = r[r.review_text.ne("")]
+        for k, pat in REVIEW_WORDS.items():
+            n = r[r.review_text.str.contains(pat)].groupby("place_id").size()
+            hit = c.place_id.map(n).fillna(0).ge(MIN_MENTIONS).values
+            both = hit & declared["has"].values
+            prec = declared[k].values[both].mean() if both.sum() else np.nan
+            use = bool(both.sum() >= MIN_REVIEW_FLAGGED and prec >= MIN_REVIEW_PRECISION)
+            rows.append(dict(type=TYPES[k], cafes_with_reviews=int(c.place_id.isin(r.place_id).sum()),
+                             mentioned=int(hit.sum()), mentioned_and_declared_info=int(both.sum()),
+                             precision_vs_declared=None if np.isnan(prec) else round(prec, 3), used=use))
+            if use:
+                out[f"rev_{k}"] = hit
+    if not rows:
+        rows = [dict(type=t, note="no real reviews yet (run db/fetch_reviews_places_api.py)") for t in TYPES.values()]
+    pd.DataFrame(rows).to_csv(TAB / "review_type_evidence.csv", index=False, encoding="utf-8-sig")
+    return out
+
+
 def classify(c):
     det = google_details()
     c = c.join(det, on="place_id")
@@ -99,14 +188,24 @@ def classify(c):
     nm = c.name.fillna("")
     by_name = {k: nm.str.contains(p) for k, p in NAME.items()}
     kiosk = c.category.fillna("").eq("كشك لبيع القهوة")
-    c["t_drive"] = f["drive_thru"] | by_name["drive"]
-    c["t_quick"] = kiosk | by_name["quick"] | f["quick_visit"] | (f["takeout"] & f["no_dine_in"])
+    osm, api = osm_flags(c), api_flags(c)
+    c["t_drive"] = f["drive_thru"] | by_name["drive"] | osm.osm_drive | api.api_drive
+    c["t_quick"] = (kiosk | by_name["quick"] | f["quick_visit"] | (f["takeout"] & f["no_dine_in"]) | osm.osm_quick
+                    | api.api_quick)
     c["t_study"] = f["laptop"] | ((f["wifi"] | f["students"]) & f["quiet"]) | by_name["study"]
     c["t_seating"] = (f["family"] | f["kids"] | f["groups"] | f["outdoor"] | f["rooftop"] | f["table"]
-                      | f["reservations"] | by_name["seating"])
+                      | f["reservations"] | by_name["seating"] | osm.osm_seating | api.api_seating)
+    # real-review mentions, only for types where they agree with the declared sources (precision gate)
+    declared = pd.DataFrame({"has": c.has_details | osm.osm_any | api.api_any,
+                             **{k: c[f"t_{k}"] for k in TYPES}})
+    rev = review_flags(c, declared)
+    for k in TYPES:
+        c[f"t_{k}"] = c[f"t_{k}"] | rev[f"rev_{k}"]
+    c["osm_tags"] = osm.osm_any
     c["type"] = np.select([c[f"t_{k}"] for k in TYPES], list(TYPES.values()), "غير محدد")   # legacy single type
-    c["type_evidence"] = np.select([c.has_details, pd.concat(by_name, axis=1).any(axis=1) | kiosk],
-                                   ["google_details", "name"], "none")
+    c["type_evidence"] = np.select(
+        [c.has_details, api.api_any, osm.osm_any, rev.any(axis=1), pd.concat(by_name, axis=1).any(axis=1) | kiosk],
+        ["google_details", "places_api", "osm", "reviews", "name"], "none")
     # all types that apply, e.g. "درايف ثرو + جلسات/عائلي" (team decision Nov 2026: a café can be several types)
     flags = pd.DataFrame({label: c[f"t_{k}"].values for k, label in TYPES.items()}, index=c.index)
     c["types"] = flags.apply(lambda r: " + ".join(t for t, v in r.items() if v), axis=1)
@@ -212,9 +311,11 @@ def main():
         d2 = d.assign(p_raw=p, mu_oof=mu, cafe_n=n_k)
         t = rec.district_table(d2)
         t["S_pct"] = t.suitability.rank(pct=True)
-        t["status"] = np.where(t.S_pct < 0.7, "غير ملائم",
-                               np.where(t.saturation_SI < 0.8, "فرصة",
-                                        np.where(t.saturation_SI > 1.2, "مشبّع", "متوازن")))
+        # Status from suitability only. Methodology eq. (20) also splits suitable districts into فرصة / متوازن /
+        # مشبّع by the type's saturation SI, but (a) saturation failed external validation for all cafés
+        # (07_validation.py) and (b) most cafés have no known type, so observed type counts and SI are too low
+        # everywhere and "فرصة" would appear because of missing data. SI is kept in the table for reference only.
+        t["status"] = np.where(t.S_pct < 0.7, "غير ملائم", "ملائم")
         recommend = row["decision"] == "model" and trow["passes"]
         status.append(pd.DataFrame({"district": t.index, "type": label, "suitability": t.suitability.values,
                                     "suitability_pct": t.S_pct.values, "cafes_of_type": t.cafes.values,

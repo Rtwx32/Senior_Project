@@ -1,5 +1,7 @@
 """A4 through the official Google Places API (New): up to 5 reviews per café, written in the format that
-db/load_reviews.py checks and loads.
+db/load_reviews.py checks and loads. The same request also returns Google's declared service attributes
+(dine-in, takeout, outdoor seating, good for groups / children, reservable, drive-through hours), written to
+data/raw/places_api_attributes.csv and read by pilot/12_cafe_types.py as declared café types.
 
 usage (from the repository root, in your own terminal):
     $env:GOOGLE_MAPS_API_KEY = "<your key>"          PowerShell  (bash: export GOOGLE_MAPS_API_KEY=...)
@@ -38,7 +40,14 @@ CAFES = ROOT / "pilot" / "inputs" / "a4_reviews" / "all_cafes.csv"
 OUT = ROOT / "data" / "raw" / "reviews_t0" / "reviews_places_api.csv"
 COLS = ["place_id", "review_no", "stars", "review_text", "review_age", "has_owner_reply", "status", "collected_on"]
 URL = "https://places.googleapis.com/v1/places/{}?languageCode=ar"
-FIELDS = "id,businessStatus,reviews.rating,reviews.originalText,reviews.text,reviews.relativePublishTimeDescription"
+FIELDS = ("id,businessStatus,reviews.rating,reviews.originalText,reviews.text,reviews.relativePublishTimeDescription,"
+          "dineIn,takeout,delivery,curbsidePickup,outdoorSeating,goodForGroups,goodForChildren,reservable,"
+          "regularSecondaryOpeningHours")
+ATTR_OUT = ROOT / "data" / "raw" / "places_api_attributes.csv"
+ATTR = {"dineIn": "dine_in", "takeout": "takeout", "delivery": "delivery", "curbsidePickup": "curbside",
+        "outdoorSeating": "outdoor_seating", "goodForGroups": "good_for_groups", "goodForChildren": "good_for_children",
+        "reservable": "reservable"}
+ATTR_COLS = ["place_id"] + list(ATTR.values()) + ["drive_through_hours", "collected_on"]
 PHONE = re.compile(r"(?:\+?966|0)?5\d(?:[\s-]?\d){7}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 
@@ -81,6 +90,18 @@ def to_rows(place_id, code, body, today):
     return rows
 
 
+def to_attrs(place_id, code, body, today):
+    """Google's declared service attributes (place-level, no personal data); empty when Google does not say."""
+    if code != 200:
+        return None
+    row = {"place_id": place_id, "collected_on": today}
+    for k, col in ATTR.items():
+        row[col] = "" if body.get(k) is None else str(bool(body[k])).lower()
+    sec = [h.get("secondaryHoursType") for h in body.get("regularSecondaryOpeningHours") or []]
+    row["drive_through_hours"] = "true" if "DRIVE_THROUGH" in sec else ""
+    return row
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, help="only the first N cafés not yet fetched")
@@ -101,10 +122,15 @@ def main():
     new = not OUT.exists()
     today = dt.date.today().isoformat()
     n_rev, errors = 0, 0
-    with open(OUT, "a", encoding="utf-8-sig" if new else "utf-8", newline="") as f:
+    new_attr = not ATTR_OUT.exists()
+    with open(OUT, "a", encoding="utf-8-sig" if new else "utf-8", newline="") as f, \
+            open(ATTR_OUT, "a", encoding="utf-8-sig" if new_attr else "utf-8", newline="") as fa:
         w = csv.DictWriter(f, COLS, quoting=csv.QUOTE_NONNUMERIC)
+        wa = csv.DictWriter(fa, ATTR_COLS)
         if new:
             w.writeheader()
+        if new_attr:
+            wa.writeheader()
         for i, pid in enumerate(todo, 1):
             code, body = fetch(pid, key)
             if code in (401, 403):
@@ -115,9 +141,12 @@ def main():
                 continue
             rows = to_rows(pid, code, body, today)
             w.writerows([{c: r.get(c, "") for c in COLS} for r in rows])
+            attrs = to_attrs(pid, code, body, today)
+            if attrs:
+                wa.writerow(attrs)
             n_rev += sum(1 for r in rows if r.get("review_no"))
             if i % 100 == 0:
-                f.flush()
+                f.flush(); fa.flush()
                 print(f"  {i}/{len(todo)} cafés, {n_rev} reviews", flush=True)
             time.sleep(a.pause)
     print(f"done: {len(todo) - errors} cafés written, {n_rev} reviews, {errors} errors -> {OUT}")

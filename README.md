@@ -21,6 +21,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 |---|---|---|
 | 1a | `01a_places.py` | Overture places + district polygons, WorldPop 2025 national file, Foursquare OS Places (needs `HF_TOKEN`) (`data/raw/`) |
 | 1 | `01_acquire.py` | Overture roads/buildings, ESA WorldCover, Copernicus DEM, WorldPop crop (`data/raw/`) |
+| 1c | `01c_osm_cafe_tags.py` | OpenStreetMap café tags (drive-through, takeaway, outdoor seating; ODbL) used as declared café types (`data/raw/osm_cafes_jeddah.csv`) |
 | 2 | `02_cafes.py` | deduplicated open café layer + closed-café validation set |
 | 2b | `02b_merge_google.py` | v3 layer: open layer + Google t0 scan (Apify A1/A2 in `data/raw/google_t0/`), Google closures added to the closure set, scan-coverage table |
 | 3 | `03_grid.py` | H3 res-9 grid with built-up share, population, elevation |
