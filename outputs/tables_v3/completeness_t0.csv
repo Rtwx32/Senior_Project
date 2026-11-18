@@ -1,14 +1,14 @@
 ﻿check,value,note
 May 2026 survey cafés (unique place IDs),1249,
-  found again in the Nov 2026 scan,1171,93.8%
+  found again in the Nov 2026 scan,1175,94.1%
   now permanently closed (May -> Nov),73,"6.2% of those found, in about 6 months"
-  now temporarily closed,57,
-  not returned by the Nov scan,78,not in A1 lists and not reached by A2 (capped or missing regions)
-  May cafés still operating that are in the v3 layer,815,72.8% of the 1119 not known to be closed
-v3 layer cafés,6821,
-  open-data cafés confirmed by Google,749,22.5% of 3323 open-data cafés
-  Google cafés already in open data,749,17.6% of 4247 Google cafés
-  open-data only (not seen by Google),2574,"may be closed, renamed, or in areas the scan did not finish"
-Starbucks branches in the v3 layer,169,plan floor 48 official branches; 100% of the floor (official list not yet in the repo)
-A2 searches probably stopped at the per-search cap,11,A2_region1_A/قهوة; A2_region1_A/كافيه; A2_region1_B/donut; A2_region1_B/coffee shop; A2_region1_B/كوفي; A2_region2_A/كافيه; A2_region2_B/coffee shop; A2_region3_A/كافيه; A2_region3_B/coffee shop; A2_region4_B/coffee shop; A2_region5_B/coffee shop
-A2 region files present,12,"A2_region1_A, A2_region1_B, A2_region2_A, A2_region2_B, A2_region3_A, A2_region3_B, A2_region4_A, A2_region4_B, A2_region5_A, A2_region5_B, A2_region6_A, A2_region7_A"
+  now temporarily closed,56,
+  not returned by the Nov scan,74,not in A1 lists and not reached by A2 (capped or missing regions)
+  May cafés still operating that are in the v3 layer,826,73.8% of the 1120 not known to be closed
+v3 layer cafés,7040,
+  open-data cafés confirmed by Google,755,22.7% of 3321 open-data cafés
+  Google cafés already in open data,755,16.9% of 4474 Google cafés
+  open-data only (not seen by Google),2566,"may be closed, renamed, or in areas the scan did not finish"
+Starbucks branches in the v3 layer,168,plan floor 48 official branches; 100% of the floor (official list not yet in the repo)
+A2 searches probably stopped at the per-search cap,13,A2_region1_A/قهوة; A2_region1_A/كافيه; A2_region1_B/donut; A2_region1_B/coffee shop; A2_region1_B/كوفي; A2_region2_A/كافيه; A2_region2_B/coffee shop; A2_region3_A/كافيه; A2_region3_B/coffee shop; A2_region4_B/coffee shop; A2_region5_B/coffee shop; A2_region6_B/coffee shop; A2_region7_B/coffee shop
+A2 region files present,22,"A2_region1_A, A2_region1_B, A2_region1a_A, A2_region1a_B, A2_region1b_A, A2_region1b_B, A2_region1c_A, A2_region1c_B, A2_region1d_A, A2_region1d_B, A2_region2_A, A2_region2_B, A2_region3_A, A2_region3_B, A2_region4_A, A2_region4_B, A2_region5_A, A2_region5_B, A2_region6_A, A2_region6_B, A2_region7_A, A2_region7_B"

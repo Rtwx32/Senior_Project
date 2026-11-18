@@ -18,3 +18,8 @@ openpyxl
 rapidfuzz
 markdown
 pymupdf
+# database loaders (db/*.py)
+psycopg[binary]
+# NLP (09_nlp_feasibility.py and later NLP steps); for a GPU install the CUDA build of torch first, see pytorch.org
+torch
+transformers

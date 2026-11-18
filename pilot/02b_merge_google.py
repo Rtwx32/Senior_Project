@@ -5,8 +5,8 @@ popular times. A2 scanned the city by region with café search terms, so it find
 misses. Both are read from every JSON under data/raw/google_t0/<member>/.
 
 Rules
-  - café = Google primary category in CAFE_CATS (same scope as OV_CATS / FSQ_CATS in 02_cafes.py:
-    cafés, coffee shops, tea houses, roasteries); bakeries, restaurants, sweets, hookah lounges are out,
+  - café = Google primary category in CAFE_CATS (the team list of db/load_google_places.py: cafés, coffee shops,
+    tea and bubble-tea shops, roasteries, traditional and hookah cafés); bakeries, restaurants and sweets are out,
     and the NOT_CAFE name filter of 02_cafes.py is applied too
   - inside the Jeddah governorate polygon only
   - one record per placeId (latest scrape wins; popular times taken from whichever record has them)
@@ -56,9 +56,9 @@ NOT_CAFE = importlib.import_module("02_cafes").NOT_CAFE
 
 MATCH_M = 50
 MIN_RATIO = 60
-CAFE_CATS = {
-    "كافيه", "مقهى", "متجر القهوة", "محمصة قهوة", "مقهى إسبرسو", "كشك لبيع القهوة", "مقهى لشرب الشاي",
-    "مقهى مشروبات الشيكولاتة", "مقهى فني",
+CAFE_CATS = {   # the Arabic list is the team's list in db/load_google_places.py (one café definition everywhere)
+    "كافيه", "مقهى", "متجر القهوة", "محمصة قهوة", "مقهى للشيشة/الأرجيلة", "مقهى لشرب الشاي", "كشك لبيع القهوة",
+    "مقهى إسبرسو", "مقهى مشروبات الشيكولاتة", "شاي الحليب اللؤلؤي", "مقهى فني", "مقهى تقليدي",
     "cafe", "café", "coffee shop", "espresso bar", "coffee roasters", "coffee stand", "tea house", "coffee store",
 }
 CAP_HINT = 400          # a search term returning a round count >= this probably stopped at the scraper cap

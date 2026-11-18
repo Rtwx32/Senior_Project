@@ -1,0 +1,14 @@
+﻿metric,value
+manual labels,293.0
+matched to the v3 layer (50 m + name),282.0
+"accuracy, primary type (criterion >= 0.85)",0.227
+coverage: share given a type by the classifier,0.096
+precision: manual agrees when classifier names a type,0.222
+accuracy on cafés the labeller could type,0.028
+flag recall: درايف ثرو (n=55),0.036
+flag recall: سريع/تيك أواي (n=47),0.0
+flag recall: مذاكرة/عمل (n=38),0.026
+flag recall: جلسات/عائلي (n=76),0.079
+accuracy where evidence = google_details (n=79),0.114
+accuracy where evidence = name (n=6),0.167
+accuracy where evidence = none (n=197),0.274

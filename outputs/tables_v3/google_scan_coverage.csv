@@ -7,6 +7,26 @@ A2_region1_A_2026-11-08.json,superAsiim,A2,كافيه,600,True
 A2_region1_B_2026-11-08.json,superAsiim,A2,donut,400,True
 A2_region1_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
 A2_region1_B_2026-11-08.json,superAsiim,A2,كوفي,400,True
+A2_region1a_A_2026-11-15.json,superAsiim,A2,كافيه,235,False
+A2_region1a_A_2026-11-15.json,superAsiim,A2,قهوة,124,False
+A2_region1a_B_2026-11-15.json,superAsiim,A2,coffee shop,259,False
+A2_region1a_B_2026-11-15.json,superAsiim,A2,كوفي,131,False
+A2_region1a_B_2026-11-15.json,superAsiim,A2,donut,99,False
+A2_region1b_A_2026-11-15.json,superAsiim,A2,كافيه,215,False
+A2_region1b_A_2026-11-15.json,superAsiim,A2,قهوة,139,False
+A2_region1b_B_2026-11-15.json,superAsiim,A2,coffee shop,237,False
+A2_region1b_B_2026-11-15.json,superAsiim,A2,كوفي,136,False
+A2_region1b_B_2026-11-15.json,superAsiim,A2,donut,101,False
+A2_region1c_A_2026-11-15.json,superAsiim,A2,كافيه,258,False
+A2_region1c_A_2026-11-15.json,superAsiim,A2,قهوة,186,False
+A2_region1c_B_2026-11-15.json,superAsiim,A2,coffee shop,330,False
+A2_region1c_B_2026-11-15.json,superAsiim,A2,كوفي,146,False
+A2_region1c_B_2026-11-15.json,superAsiim,A2,donut,105,False
+A2_region1d_A_2026-11-15.json,superAsiim,A2,كافيه,273,False
+A2_region1d_A_2026-11-15.json,superAsiim,A2,قهوة,138,False
+A2_region1d_B_2026-11-15.json,superAsiim,A2,coffee shop,261,False
+A2_region1d_B_2026-11-15.json,superAsiim,A2,كوفي,181,False
+A2_region1d_B_2026-11-15.json,superAsiim,A2,donut,69,False
 A2_region2_A_2026-11-08.json,superAsiim,A2,كافيه,600,True
 A2_region2_A_2026-11-08.json,superAsiim,A2,قهوة,344,False
 A2_region2_B_2026-11-08.json,superAsiim,A2,coffee shop,400,True
@@ -29,6 +49,12 @@ A2_region5_B_2026-11-08.json,superAsiim,A2,كوفي,265,False
 A2_region5_B_2026-11-08.json,superAsiim,A2,donut,200,False
 A2_region6_A_2026-11-08.json,superAsiim,A2,كافيه,495,False
 A2_region6_A_2026-11-08.json,superAsiim,A2,قهوة,268,False
+A2_region6_B_2026-11-15.json,superAsiim,A2,coffee shop,400,True
+A2_region6_B_2026-11-15.json,superAsiim,A2,كوفي,201,False
+A2_region6_B_2026-11-15.json,superAsiim,A2,donut,173,False
 A2_region7_A_2026-11-08.json,superAsiim,A2,كافيه,370,False
 A2_region7_A_2026-11-08.json,superAsiim,A2,قهوة,276,False
+A2_region7_B_2026-11-15.json,superAsiim,A2,coffee shop,400,True
+A2_region7_B_2026-11-15.json,superAsiim,A2,كوفي,210,False
+A2_region7_B_2026-11-15.json,superAsiim,A2,donut,153,False
 dataset_crawler-google-places_2026-11-07_10-55-41-766.json,superAsiim,A1,place IDs,681,
