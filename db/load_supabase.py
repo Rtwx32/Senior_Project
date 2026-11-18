@@ -82,7 +82,8 @@ def cafes(dist):
         part = pd.DataFrame({"name": c["name"], "status": status, "sources": src,
                              "created": pd.to_datetime(c.get("created")).dt.date, "lon": c.lon, "lat": c.lat,
                              "place_id": c.get("place_id"), "cafe_type": c.get("type"),
-                             "cafe_types": c.get("types")})
+                             "cafe_types": c.get("types"),
+                             "cafe_types_inferred": c.get("types_inferred")})
         for k, col in TYPE_FLAGS.items():
             part[col] = c[k].astype(bool) if k in c else None
         parts.append(part)
@@ -158,10 +159,11 @@ def load(url, dist, rent, quarterly, cafe, cells, scores, tstat, meta_df):
         cur.executemany("insert into rent_quarterly values (%s, %s, %s, %s)",
                         rows(quarterly, ["name", "quarter", "avg_rent", "contracts"]))
         cur.executemany("insert into cafes (name, status, sources, created, district, place_id, cafe_type, cafe_types, "
-                        "is_drive, is_quick, is_study, is_seating, geom) values (%s, %s, %s, %s, %s, %s, %s, %s, "
+                        "cafe_types_inferred, is_drive, is_quick, is_study, is_seating, geom) "
+                        "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, "
                         "%s, %s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
                         rows(cafe, ["name", "status", "sources", "created", "district", "place_id", "cafe_type", "cafe_types",
-                                    "is_drive", "is_quick", "is_study", "is_seating", "lon", "lat"]))
+                                    "cafe_types_inferred", "is_drive", "is_quick", "is_study", "is_seating", "lon", "lat"]))
         cur.executemany("insert into cells values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, "
                         "ST_SetSRID(ST_MakePoint(%s, %s), 4326))",
                         rows(cells, ["h3", "district", "candidate", "built_frac", "population", "cafes",

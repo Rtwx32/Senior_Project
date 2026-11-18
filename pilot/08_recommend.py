@@ -92,8 +92,9 @@ def main(budget, area, ctype, region):
         if mix is None or name not in mix.index:
             return ""
         m = mix.loc[name]
-        return "، ".join(f"{t} {int(m[t])}" for t in type_cols if t in m) + \
-            f" (من {int(m.cafes_with_type_info)} كافيه معروف نوعه)"
+        inferred = lambda t: int(m.get(f"{t} (متوقع)", 0) or 0)  # noqa: E731  (21_type_inference.py)
+        return "، ".join(f"{t} {int(m[t])}" + (f" (+{inferred(t)} متوقع)" if inferred(t) else "")
+                        for t in type_cols if t in m) + f" (من {int(m.cafes_with_type_info)} كافيه معروف نوعه)"
 
     out = []
     for name, r in top.iterrows():

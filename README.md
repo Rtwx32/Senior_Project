@@ -37,6 +37,11 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 14 | `14_completeness.py` | v3: coverage against the May 2026 survey, open data vs Google, Starbucks, capped A2 searches |
 | 15 | `15_reviews_mvp.py` | MVP demo review layer: the team's real reviews where cafés match, **synthetic** reviews (labelled `is_synthetic`, `source = synthetic`) for all other cafés — demo only, never for report results |
 | 16 | `16_review_labels.py make` / `collect` | blind manual labelling of 300 Jeddah reviews (aspect + sentiment): `labeller_01_main.xlsx` (all 300, one labeller) and `labeller_02_agreement.xlsx` (60 of them for a second labeller, Cohen's κ) in `data/interim/review_labels/`; `collect` reports κ and writes `data/interim/jeddah_reviews_labeled.csv` |
+| 17 | `17_a4_cafe_list.py` | A4 review-collection list from the v3 layer (`pilot/inputs/a4_reviews/`) |
+| 18 | `18_type_accuracy.py` | type classifier vs the team's manual labels (those labels proved unusable; see the type doc) |
+| 19 | `19_nlp_jeddah.py` | review NLP: Riyadh -> Jeddah transfer, Riyadh + Jeddah 5-fold CV, district complaint/praise summary |
+| 20 | `20_nlp_improve.py` | NLP accuracy experiments (star weak labels, class weights, domain-adaptive pretraining, self-training, ensembles); keeps the best model per task |
+| 21 | `21_type_inference.py` | infers café types for Google cafés without declared services, only where held-out precision >= 0.80; shown as "(متوقع)", never used to train type models |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan

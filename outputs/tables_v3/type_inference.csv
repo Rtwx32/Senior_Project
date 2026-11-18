@@ -1,0 +1,9 @@
+﻿type,model,train_cafes,positives,cv_auc,cv_precision,cv_recall,folds_with_threshold,meets_precision,inferred,cafes_to_infer,note,threshold,cafes_inferred
+درايف ثرو,google,2641,231,0.722,,0.0,0,False,False,0,,,
+درايف ثرو,location+name,2641,231,0.621,0.5,0.004,2,False,False,0,"not applied: measured on Google cafés, different population",,
+سريع/تيك أواي,google,2641,46,0.767,,0.0,0,False,False,0,,,
+سريع/تيك أواي,location+name,2641,46,0.566,,0.0,0,False,False,0,"not applied: measured on Google cafés, different population",,
+مذاكرة/عمل,google,2641,445,0.696,,0.0,1,False,False,0,,,
+مذاكرة/عمل,location+name,2641,445,0.589,,0.0,0,False,False,0,"not applied: measured on Google cafés, different population",,
+جلسات/عائلي,google,2641,589,0.728,0.815,0.217,5,True,True,1833,,0.57,32.0
+جلسات/عائلي,location+name,2641,589,0.687,0.804,0.202,5,True,False,0,"not applied: measured on Google cafés, different population",,
