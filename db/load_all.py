@@ -17,7 +17,7 @@ Steps, in order (each is one of the existing loaders, run as-is):
 Every loader is safe to repeat: step 1 empties and refills its tables, step 2 and the real reviews skip rows
 already loaded, and the synthetic reviews are replaced as a whole.
 A file refused by its loader's checks stops the run, so nothing after it is loaded.
-SUPABASE_DB_URL: see db/load_supabase.py; it is read from the environment only and never printed.
+SUPABASE_DB_URL: from the environment or the private file .env (db/dburl.py); it is never printed.
 """
 import argparse
 import json
@@ -27,6 +27,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dburl import MISSING, db_url  # noqa: E402
 DB = ROOT / "db"
 
 
@@ -50,8 +52,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     dry = ap.parse_args().dry_run
-    if not dry and not os.environ.get("SUPABASE_DB_URL"):
-        sys.exit("SUPABASE_DB_URL is not set (see db/load_supabase.py)")
+    if not dry and not db_url():
+        sys.exit(MISSING)
 
     run([DB / "load_supabase.py"], dry)
     files = list(google_files())

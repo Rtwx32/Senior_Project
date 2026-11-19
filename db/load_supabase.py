@@ -22,6 +22,9 @@ import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dburl import MISSING, db_url  # noqa: E402
+
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -199,9 +202,9 @@ def main():
     if a.dry_run:
         print("dry run: nothing was written")
         return
-    url = os.environ.get("SUPABASE_DB_URL")
+    url = db_url()          # environment or the private .env file (db/dburl.py)
     if not url:
-        sys.exit("SUPABASE_DB_URL is not set (see the docstring)")
+        sys.exit(MISSING)
     load(url, dist, rent, quarterly, cafe, cells, scores, tstat, meta_df)
     print("loaded into Supabase")
 

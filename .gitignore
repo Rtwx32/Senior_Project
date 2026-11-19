@@ -27,3 +27,7 @@ data/interim/review_labels/_key_do_not_share.csv
 # NLP: trained models and scored review texts (19_nlp_jeddah.py rebuilds them)
 data/models/
 data/interim/reviews_scored/
+# private database link (db/dburl.py); never commit it
+.env
+.env.*
+!.env.example

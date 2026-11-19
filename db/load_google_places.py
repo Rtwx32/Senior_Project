@@ -13,6 +13,10 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dburl import MISSING, db_url  # noqa: E402
 
 # A place is a café when Google's MAIN category is one of these (bakeries, supermarkets and restaurants that
 # merely sell coffee are excluded). When a place was scraped more than once, its most recent scrape decides.
@@ -57,9 +61,9 @@ def main():
     print(f"places: {len(data)} | cafés: {sum(r[6] for r in data)} | permanently closed: {sum(bool(r[7]) for r in data)}")
     if a.dry_run:
         return
-    url = os.environ.get("SUPABASE_DB_URL")
+    url = db_url()          # environment or the private .env file (db/dburl.py)
     if not url:
-        sys.exit("SUPABASE_DB_URL is not set (see the docstring)")
+        sys.exit(MISSING)
     import psycopg
     with psycopg.connect(url) as con, con.cursor() as cur:
         cur.executemany(SQL, data)

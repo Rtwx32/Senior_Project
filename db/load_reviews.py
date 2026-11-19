@@ -24,6 +24,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dburl import MISSING, db_url  # noqa: E402
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,9 +135,9 @@ def main():
     print("\nchecks passed")
     if a.dry_run:
         return
-    url = os.environ.get("SUPABASE_DB_URL")
+    url = db_url()          # environment or the private .env file (db/dburl.py)
     if not url:
-        sys.exit("SUPABASE_DB_URL is not set (see the docstring)")
+        sys.exit(MISSING)
     rev, st = data
     import psycopg
     to_none = lambda v: None if pd.isna(v) else v  # noqa: E731
