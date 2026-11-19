@@ -3,12 +3,13 @@
 # Runs when the data the loader reads changes on main, or by hand (Actions > "Load data into Supabase" > Run workflow).
 # 1. applies any pending migration in supabase/migrations (supabase db push; already-applied ones are skipped,
 #    so it works together with the Supabase GitHub integration),
-# 2. runs db/load_supabase.py, which empties the public tables and loads them again (safe to repeat).
+# 2. runs db/load_all.py: pipeline tables (emptied and refilled), every Google file in data/raw/google_t0,
+#    and the labelled synthetic reviews; rows already loaded are skipped, so it is safe to repeat.
 #
 # Needs one repository secret, SUPABASE_DB_URL: Supabase > Connect > Session pooler URI with the database password
 # (GitHub > Settings > Secrets and variables > Actions > New repository secret). The session pooler is needed
 # because GitHub runners have no IPv6 for the direct connection. Without the secret the job only does a dry run.
-# Review texts (google_reviews) are not loaded here: their raw files are not in git by design.
+# Real review texts (data/raw/reviews_t0) are not in git by design, so they are loaded only from a local run.
 name: Load data into Supabase
 
 on:
@@ -17,7 +18,7 @@ on:
     branches: [main]
     paths:
       - supabase/migrations/**
-      - db/load_supabase.py
+      - db/*.py
       - db/requirements-load.txt
       - data/processed_v3/opportunity.parquet
       - data/processed/grid.parquet
@@ -30,6 +31,9 @@ on:
       - outputs/tables_v3/validation_temporal.csv
       - pilot/inputs/district_rent.csv
       - pilot/inputs/rega_shop_rent_raw.csv
+      - pilot/inputs/a4_reviews/all_cafes.csv
+      - data/raw/google_t0/**
+      - data/synthetic/**
       - .github/workflows/supabase-load.yml
 
 concurrency:
@@ -60,7 +64,7 @@ jobs:
         run: pip install -r db/requirements-load.txt
 
       - name: Check the data (dry run, no database)
-        run: python db/load_supabase.py --dry-run
+        run: python db/load_all.py --dry-run
 
       - name: Secret check
         id: secret
@@ -95,4 +99,4 @@ jobs:
 
       - name: Load into Supabase
         if: steps.secret.outputs.ok == 'true'
-        run: python db/load_supabase.py
+        run: python db/load_all.py

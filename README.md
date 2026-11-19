@@ -78,10 +78,12 @@ Set `SUPABASE_DB_URL` in your own terminal first (see the loaders' docstrings); 
 | `db/load_google_places.py` | `google_places`, one Apify file per run |
 | `db/load_reviews.py` | `google_reviews`: real files from `data/raw/reviews_t0/`, synthetic demo file `data/synthetic/reviews_synthetic.csv` |
 
-**From GitHub:** `.github/workflows/supabase-load.yml` applies pending migrations and runs `db/load_supabase.py`
+**Everything at once:** `python db/load_all.py` (add `--dry-run` to check only) runs the three loaders below for every file.
+
+**From GitHub:** `.github/workflows/supabase-load.yml` applies pending migrations and runs `db/load_all.py`
 on every push to `main` that changes the loaded data (or by hand: Actions > *Load data into Supabase* > Run workflow).
 It needs the repository secret `SUPABASE_DB_URL` (session pooler URI); without it the job only does a dry run.
-Reviews are not loaded from GitHub, because their files are kept out of git.
+Real review texts are not loaded from GitHub (kept out of git); the synthetic demo reviews and Google files are.
 
 Google ratings, review counts and review texts stay in the private tables; the public tables hold names,
 locations, districts, sources and types only.
