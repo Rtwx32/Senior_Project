@@ -1,0 +1,98 @@
+# Load the pipeline outputs (v3) into the Supabase database.
+#
+# Runs when the data the loader reads changes on main, or by hand (Actions > "Load data into Supabase" > Run workflow).
+# 1. applies any pending migration in supabase/migrations (supabase db push; already-applied ones are skipped,
+#    so it works together with the Supabase GitHub integration),
+# 2. runs db/load_supabase.py, which empties the public tables and loads them again (safe to repeat).
+#
+# Needs one repository secret, SUPABASE_DB_URL: Supabase > Connect > Session pooler URI with the database password
+# (GitHub > Settings > Secrets and variables > Actions > New repository secret). The session pooler is needed
+# because GitHub runners have no IPv6 for the direct connection. Without the secret the job only does a dry run.
+# Review texts (google_reviews) are not loaded here: their raw files are not in git by design.
+name: Load data into Supabase
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - supabase/migrations/**
+      - db/load_supabase.py
+      - db/requirements-load.txt
+      - data/processed_v3/opportunity.parquet
+      - data/processed/grid.parquet
+      - data/interim/cafes_google.parquet
+      - data/interim/cafes_closed_google.parquet
+      - data/interim/cafes_typed.parquet
+      - data/raw/overture_districts_jeddah.parquet
+      - outputs/tables_v3/district_type_status.csv
+      - outputs/tables_v3/model_comparison.csv
+      - outputs/tables_v3/validation_temporal.csv
+      - pilot/inputs/district_rent.csv
+      - pilot/inputs/rega_shop_rent_raw.csv
+      - .github/workflows/supabase-load.yml
+
+concurrency:
+  group: supabase-load
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PIPELINE_VERSION: v3
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: db/requirements-load.txt
+
+      - name: Install loader dependencies
+        run: pip install -r db/requirements-load.txt
+
+      - name: Check the data (dry run, no database)
+        run: python db/load_supabase.py --dry-run
+
+      - name: Secret check
+        id: secret
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::warning::SUPABASE_DB_URL secret is not set; only the dry run ran. Add it under Settings > Secrets and variables > Actions."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@v1
+        if: steps.secret.outputs.ok == 'true'
+        with:
+          version: latest
+
+      - name: Apply pending migrations
+        if: steps.secret.outputs.ok == 'true'
+        # the GitHub integration may be applying the same migrations at the same moment: retry, and if it still
+        # fails (e.g. tables created by hand without migration history) let the load step show the real problem
+        continue-on-error: true
+        run: |
+          # the CLI wants supabase/config.toml; the repo has none (the GitHub integration does not need it),
+          # so create a default one on the runner only
+          [ -f supabase/config.toml ] || supabase init --force
+          for i in 1 2 3; do
+            supabase db push --db-url "$SUPABASE_DB_URL" --yes && exit 0
+            echo "db push failed (attempt $i), retrying in 30 s"; sleep 30
+          done
+          echo "::warning::supabase db push failed; if the tables were created by hand, see 'supabase migration repair'"
+          exit 1
+
+      - name: Load into Supabase
+        if: steps.secret.outputs.ok == 'true'
+        run: python db/load_supabase.py

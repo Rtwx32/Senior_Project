@@ -1,0 +1,13 @@
+# minimal dependencies for db/load_supabase.py (used by .github/workflows/supabase-load.yml)
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==26.0.0
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.7.2
+h3==4.5.0
+folium==0.20.0
+shap==0.51.0
+xgboost==3.2.0
+scikit-learn==1.9.1
+psycopg[binary]==3.3.9
