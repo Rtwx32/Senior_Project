@@ -7,6 +7,9 @@ usage (from the repository root, in your own terminal):
     $env:GOOGLE_MAPS_API_KEY = "<your key>"          PowerShell  (bash: export GOOGLE_MAPS_API_KEY=...)
     python db/fetch_reviews_places_api.py --limit 20       try 20 cafés first
     python db/fetch_reviews_places_api.py                  all cafés in pilot/inputs/a4_reviews/all_cafes.csv
+    python db/fetch_reviews_places_api.py --missing-only --limit 1000
+                                                           the cafés without service details, within the free
+                                                           monthly cap (run again next month for the rest)
     python db/load_reviews.py data/raw/reviews_t0/reviews_places_api.csv --dry-run
 
 The key is read from the environment only and never printed or stored. It needs the "Places API (New)" enabled
@@ -37,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAFES = ROOT / "pilot" / "inputs" / "a4_reviews" / "all_cafes.csv"
+MISSING = ROOT / "pilot" / "inputs" / "a1_details" / "details_place_ids.csv"   # cafés without Google service details
 OUT = ROOT / "data" / "raw" / "reviews_t0" / "reviews_places_api.csv"
 COLS = ["place_id", "review_no", "stars", "review_text", "review_age", "has_owner_reply", "status", "collected_on"]
 URL = "https://places.googleapis.com/v1/places/{}?languageCode=ar"
@@ -106,11 +110,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, help="only the first N cafés not yet fetched")
     ap.add_argument("--pause", type=float, default=0.1, help="seconds between requests")
+    ap.add_argument("--missing-only", action="store_true",
+                    help="only the cafés without Google service details (pilot/22_detail_scrape_list.py)")
     a = ap.parse_args()
     key = os.environ.get("GOOGLE_MAPS_API_KEY")
     if not key:
         sys.exit("GOOGLE_MAPS_API_KEY is not set (see the docstring)")
-    with open(CAFES, encoding="utf-8-sig") as f:
+    with open(MISSING if a.missing_only else CAFES, encoding="utf-8-sig") as f:
         ids = [r["place_id"] for r in csv.DictReader(f)]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     done = set()
