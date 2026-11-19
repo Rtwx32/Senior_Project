@@ -48,9 +48,12 @@ def models(pos_weight):
                           StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced"))
     rf = RandomForestClassifier(n_estimators=500, min_samples_leaf=2, n_jobs=-1,
                                 class_weight="balanced_subsample", random_state=SEED)
-    xgb = XGBClassifier(n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8,
-                        colsample_bytree=0.8, min_child_weight=2, reg_lambda=1.0,
-                        scale_pos_weight=pos_weight, eval_metric="logloss", n_jobs=-1,
+    params = dict(n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8,
+                  colsample_bytree=0.8, min_child_weight=2, reg_lambda=1.0)
+    tuned = PROCESSED / "xgb_params.json"          # written by 23_model_tuning.py only when tuning clearly helps
+    if tuned.exists():
+        params = json.load(open(tuned))
+    xgb = XGBClassifier(**params, scale_pos_weight=pos_weight, eval_metric="logloss", n_jobs=-1,
                         random_state=SEED, tree_method="hist")
     return {"Logistic": logit, "RandomForest": rf, "XGBoost": xgb}
 

@@ -44,6 +44,8 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 20 | `20_nlp_improve.py` | NLP accuracy experiments (star weak labels, class weights, domain-adaptive pretraining, self-training, ensembles); keeps the best model per task |
 | 21 | `21_type_inference.py` | infers café types for Google cafés without declared services, only where held-out precision >= 0.80; shown as "(متوقع)", never used to train type models |
 | 22 | `22_detail_scrape_list.py` | Apify input (A1 settings) for the 1,833 Google cafés without service details, so their types become declared rather than inferred |
+| 23 | `23_model_tuning.py` | nested spatial-CV hyper-parameter search for the main XGBoost (and model ensembles); writes `data/processed_v3/xgb_params.json` only if the paired-bootstrap gain CI is above 0, then 05/07/13 use it |
+| 24 | `24_nlp_ensemble.py` | seed and multi-model ensembles for the review models; replaces a model only if its Jeddah CV macro-F1 is higher (none did) |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan

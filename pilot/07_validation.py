@@ -51,8 +51,12 @@ def oof(model_fn, X, y, groups):
 
 
 def clf():
-    return XGBClassifier(n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8, colsample_bytree=0.8,
-                         min_child_weight=2, eval_metric="logloss", n_jobs=-1, random_state=SEED, tree_method="hist")
+    params = dict(n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8, colsample_bytree=0.8,
+                  min_child_weight=2)
+    tuned = PROCESSED / "xgb_params.json"          # same tuned parameters as 05_model.py (23_model_tuning.py)
+    if tuned.exists():
+        params = json.load(open(tuned))
+    return XGBClassifier(**params, eval_metric="logloss", n_jobs=-1, random_state=SEED, tree_method="hist")
 
 
 def reg():

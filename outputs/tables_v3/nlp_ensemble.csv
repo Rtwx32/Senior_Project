@@ -1,0 +1,6 @@
+﻿task,config,macro_f1,ci_low,ci_high,accuracy,n,minutes,posneg_macro_f1,gain_vs_current,lenient_accuracy,adopt
+sentiment,"MARBERTv2 x3 seeds (+weak, weighted)",0.665,0.601,0.733,0.82,300,34.4,0.892,-0.02,,False
+sentiment,"MARBERTv2 + CAMeLBERT-DA (+weak, weighted)",0.669,0.598,0.741,0.82,300,22.0,0.888,-0.016,,False
+aspect,MARBERTv2-DAPT x3 seeds (weighted),0.689,0.62,0.751,0.7,207,22.1,,-0.011,0.802,False
+aspect,MARBERTv2-DAPT + CAMeLBERT-DA (weighted),0.664,0.596,0.727,0.676,207,14.0,,-0.036,0.802,False
+aspect,MARBERTv2-DAPT + MARBERTv2 (weighted),0.651,0.578,0.713,0.662,207,14.5,,-0.049,0.768,False

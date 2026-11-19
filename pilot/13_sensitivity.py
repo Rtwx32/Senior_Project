@@ -17,6 +17,7 @@ Output: outputs/tables_v3/sensitivity.csv
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -45,6 +46,12 @@ def run(res, sigma, steps, rerun):
         return
     env = dict(os.environ, PIPELINE_VERSION="v3", H3_RES=str(res), TRADE_SIGMA_M=str(sigma),
                PYTHONIOENCODING="utf-8")
+    # every setting uses the base run's tuned XGBoost parameters (23_model_tuning.py), so only res / σ differ
+    base_params = ROOT / "data" / "processed_v3" / "xgb_params.json"
+    dest = ROOT / "data" / f"processed{suffix(res, sigma)}"
+    if base_params.exists() and dest.name != "processed_v3":
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy(base_params, dest / "xgb_params.json")
     grid = ROOT / "data" / "processed" / ("grid.parquet" if res == 9 else f"grid_res{res}.parquet")
     for s in steps:
         if s == "03_grid.py" and grid.exists() and not rerun:
