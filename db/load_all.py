@@ -11,9 +11,11 @@ Steps, in order (each is one of the existing loaders, run as-is):
                                pilot/02b_merge_google.py); run label = file name (the first A1 file, the raw Apify
                                export of 2026-11-07, is labelled A1_part1_2026-11-07)
   3. db/load_reviews.py        real team reviews in data/raw/reviews_t0/*.csv (local only, kept out of git), then the
-                               labelled synthetic demo reviews data/synthetic/reviews_synthetic.csv (is_synthetic = true)
+                               labelled synthetic demo reviews data/synthetic/reviews_synthetic.csv (is_synthetic = true),
+                               which replace the synthetic rows already in the database (--replace-synthetic)
 
-Every loader is safe to repeat: step 1 empties and refills its tables, steps 2 and 3 skip rows already loaded.
+Every loader is safe to repeat: step 1 empties and refills its tables, step 2 and the real reviews skip rows
+already loaded, and the synthetic reviews are replaced as a whole.
 A file refused by its loader's checks stops the run, so nothing after it is loaded.
 SUPABASE_DB_URL: see db/load_supabase.py; it is read from the environment only and never printed.
 """
@@ -58,8 +60,10 @@ def main():
     real = sorted((ROOT / "data" / "raw" / "reviews_t0").glob("*.csv"))
     if not real:
         print("\nno real review files in data/raw/reviews_t0 (normal on GitHub: they are kept out of git)")
-    for f in real + [ROOT / "data" / "synthetic" / "reviews_synthetic.csv"]:
+    for f in real:
         run([DB / "load_reviews.py", f], dry)
+    # the synthetic demo file is regenerated from time to time: replace the old synthetic rows, never mix versions
+    run([DB / "load_reviews.py", ROOT / "data" / "synthetic" / "reviews_synthetic.csv", "--replace-synthetic"], dry)
     print(f"\n{'checked' if dry else 'loaded'}: pipeline tables, {len(files)} Google files, "
           f"{len(real)} real + 1 synthetic review file")
 

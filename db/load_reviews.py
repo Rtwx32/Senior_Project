@@ -14,6 +14,9 @@ The file is refused (nothing loaded) when it has a column with reviewer data, a 
 pilot/inputs/a4_reviews/all_cafes.csv, stars outside 1-5, more than 10 reviews or a repeated review_no for one
 café, an unknown status, or a review row without text. Phone numbers and e-mail addresses left inside review
 texts are replaced by [محذوف] before loading. Re-loading the same file is safe: existing rows are kept.
+--replace-synthetic (only for a file that is entirely synthetic): first deletes every synthetic row
+(is_synthetic = true) from google_reviews and google_review_status, in the same transaction, so a regenerated
+demo file replaces the old one instead of mixing with it. Real reviews are never touched.
 """
 import argparse
 import os
@@ -113,8 +116,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--replace-synthetic", action="store_true",
+                    help="delete all synthetic rows first (file must be entirely synthetic)")
     a = ap.parse_args()
     data, errors, summary = check(a.file)
+    if a.replace_synthetic and data and len(data) == 2 and not data[1].is_synthetic.all():
+        errors.append("--replace-synthetic needs a file whose rows are all synthetic")
     for k, v in summary.items():
         print(f"{k}: {v}")
     if errors:
@@ -132,6 +139,10 @@ def main():
     import psycopg
     to_none = lambda v: None if pd.isna(v) else v  # noqa: E731
     with psycopg.connect(url) as con, con.cursor() as cur:
+        if a.replace_synthetic:
+            cur.execute("delete from google_reviews where is_synthetic")
+            print(f"deleted {cur.rowcount} old synthetic reviews")
+            cur.execute("delete from google_review_status where is_synthetic")
         cur.executemany(
             """insert into google_reviews (place_id, review_no, stars, review_text, review_age, has_owner_reply,
                                            batch, collected_on, source, is_synthetic, aspects, sentiment)
