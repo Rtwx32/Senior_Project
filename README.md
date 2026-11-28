@@ -46,7 +46,8 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 22 | `22_detail_scrape_list.py` | Apify input (A1 settings) for the 1,833 Google cafés without service details, so their types become declared rather than inferred |
 | 23 | `23_model_tuning.py` | nested spatial-CV hyper-parameter search for the main XGBoost (and model ensembles); writes `data/processed_v3/xgb_params.json` only if the paired-bootstrap gain CI is above 0, then 05/07/13 use it |
 | 24 | `24_nlp_ensemble.py` | seed and multi-model ensembles for the review models; replaces a model only if its Jeddah CV macro-F1 is higher (none did) |
-| 25 | `25_competitor_ratings.py` | do competitors' Google ratings help when the target counts only rated cafés? (no: gain +0.003, CI includes 0) |
+| 25 | `25_competitor_ratings.py` | do competitors' Google ratings help when the target counts only rated cafés? (no: gain +0.003, CI includes 0); run on the full layer before the rated-only switch |
+| 26 | `26_rescore_demo_reviews.py` | scores the regenerated synthetic demo reviews with the saved review models (demo summary only) |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan
@@ -86,9 +87,9 @@ on every push to `main` that changes the loaded data (or by hand: Actions > *Loa
 It needs the repository secret `SUPABASE_DB_URL` (session pooler URI); without it the job only does a dry run.
 Real review texts are not loaded from GitHub (kept out of git); the synthetic demo reviews and Google files are.
 
-The `cafes` table holds only cafés with a Google rating (4,258 open, 146 closed; decision of 2026-11-28):
-the 2,566 open-data cafés the Google scan never found and the 216 Google cafés with no review are left out of
-the app. The model is unchanged and `cells.cafes` still counts every café. Every café shown has reviews.
+Since 2026-11-28 the v3 café layer itself is rated-only (`config.RATED_ONLY`): 4,258 open and 147 closed cafés,
+each with a Google rating and reviews. The model learns from that layer; cells whose only cafés were unverified
+are left out of training (`label_unknown`). The full layer is kept in `data/interim/cafes_google_all.parquet`.
 
 Google ratings, review counts and review texts stay in the private tables; the public tables hold names,
 locations, districts, sources and types only.

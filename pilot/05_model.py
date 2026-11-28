@@ -30,7 +30,7 @@ from config import CV_BLOCK_M, FIG, GRID, N_FOLDS, PROCESSED, SEED, TAB
 
 COMP = ["comp_reviews_ta", "comp_rating_ta"]      # competitor reviews/rating (v2 layer only)
 DROP = {"h3", "y", "cafe_n", "cafe_kde", "cafe_kde_excl", "cafe_n_pre2022", "cafe_n_post2022",
-        "cafe_n_undated", "huff_capture", *COMP}
+        "cafe_n_undated", "huff_capture", "cafe_n_unverified", "label_unknown", *COMP}
 
 
 def load():
@@ -41,6 +41,11 @@ def load():
     d["block"] = (np.floor(d["x"] / CV_BLOCK_M).astype(int).astype(str) + "_" +
                   np.floor(d["ym"] / CV_BLOCK_M).astype(int).astype(str))
     return d
+
+
+def known_false(d):
+    """Cells left out of training: their only cafés are unverified (04_features.label_unknown)."""
+    return d["label_unknown"].fillna(False).astype(bool) if "label_unknown" in d else pd.Series(False, index=d.index)
 
 
 def models(pos_weight):
@@ -74,7 +79,7 @@ def metrics(y, p):
 
 def main():
     d = load()
-    train = d[d.candidate | (d.y == 1)].reset_index(drop=True)
+    train = d[(d.candidate | (d.y == 1)) & ~known_false(d)].reset_index(drop=True)
     y = train["y"].values
     feats_A = [c for c in d.columns if c not in DROP | {"district", "x", "ym", "candidate", "block"}]
     feats_B = feats_A + ["cafe_kde_excl"]

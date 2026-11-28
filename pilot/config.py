@@ -31,6 +31,9 @@ for p in (RAW, INTERIM, GRID.parent, PROCESSED, FIG, TAB, MAPS):
 # Café layer the model learns from
 CAFES = INTERIM / {"v1": "cafes_open.parquet", "v2": "cafes_combined.parquet",
                    "v3": "cafes_google.parquet"}[VERSION]
+# v3 learns only from cafés with a Google rating (decision of 2026-11-28; RATED_ONLY=0 restores the full layer).
+# 02b_merge_google.py writes the full layer to cafes_google_all.parquet either way.
+RATED_ONLY = VERSION == "v3" and os.environ.get("RATED_ONLY", "1") == "1"
 # Closed cafés for the closure test: Foursquare (02_cafes.py); v3 adds Google A1 closures
 CLOSED = INTERIM / ("cafes_closed_google.parquet" if VERSION == "v3" else "cafes_closed.parquet")
 

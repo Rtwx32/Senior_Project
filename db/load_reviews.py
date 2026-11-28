@@ -11,7 +11,7 @@ SUPABASE_DB_URL is the connection string from Supabase > Connect > Session poole
 Set it in your own terminal; it is read from the environment only and never printed or stored.
 
 The file is refused (nothing loaded) when it has a column with reviewer data, a place_id that is not in
-pilot/inputs/a4_reviews/all_cafes.csv, stars outside 1-5, more than 10 reviews or a repeated review_no for one
+pilot/inputs/a4_reviews/all_cafes.csv or the v3 closure set, stars outside 1-5, more than 10 reviews or a repeated review_no for one
 café, an unknown status, or a review row without text. Phone numbers and e-mail addresses left inside review
 texts are replaced by [محذوف] before loading. Re-loading the same file is safe: existing rows are kept.
 --replace-synthetic (only for a file that is entirely synthetic): first deletes every synthetic row
@@ -31,6 +31,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 CAFES = ROOT / "pilot" / "inputs" / "a4_reviews" / "all_cafes.csv"
+CLOSED_CAFES = ROOT / "data" / "interim" / "cafes_closed_google.parquet"   # closed cafés may have reviews too
 COLS = ["place_id", "review_no", "stars", "review_text", "review_age", "has_owner_reply", "status", "collected_on"]
 STATUS = {"ok", "fewer_than_10", "no_reviews", "not_found", "closed"}
 # optional columns (20261116010000_reviews_source.sql) and their value when a file does not have them
@@ -63,7 +64,8 @@ def check(path):
     if (d.is_synthetic != d.source.eq("synthetic")).any():
         errors.append("is_synthetic must be true exactly when source is 'synthetic'")
     cafes = pd.read_csv(CAFES, dtype={"place_id": str}, encoding="utf-8-sig").set_index("place_id")
-    unknown = sorted(set(d.place_id) - set(cafes.index))
+    closed_ids = set(pd.read_parquet(CLOSED_CAFES, columns=["place_id"]).place_id.dropna()) if CLOSED_CAFES.exists() else set()
+    unknown = sorted(set(d.place_id) - set(cafes.index) - closed_ids)
     if unknown:
         errors.append(f"{len(unknown)} place_id not in all_cafes.csv, e.g. {unknown[:3]}")
     bad_status = sorted(set(d.status) - STATUS)

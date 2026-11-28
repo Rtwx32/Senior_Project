@@ -86,10 +86,9 @@ def google_ratings():
 def cafes(dist):
     """Cafés shown in the app: only those with a Google rating (at least one review).
 
-    Decision of 2026-11-28: cafés without a rating are left out of the cafes table. They are the open-data cafés
-    that the Google scan never found (may be closed or renamed) and Google cafés with no review yet. The model is
-    unchanged: it was trained on every café (cells.cafes still counts them all), because it uses where cafés are,
-    not their ratings."""
+    Decision of 2026-11-28: cafés without a rating are left out. They are the open-data cafés that the Google scan
+    never found (may be closed or renamed) and Google cafés with no review yet. Since the same day the v3 café layer
+    itself is rated-only (config.RATED_ONLY), so this filter only guards against an older layer."""
     ratings = google_ratings()
     typed = INTERIM / "cafes_typed.parquet"
     open_file = typed if VERSION == "v3" and typed.exists() else CAFES
@@ -168,8 +167,8 @@ def meta(cafe):
     if VERSION == "v3":
         m["note"] += " Review texts in google_reviews are synthetic demo data where is_synthetic = true."
     if RATED_ONLY:
-        m["note"] += (" The cafes table holds only cafés with a Google rating; the model and cells.cafes "
-                      "count every café of the v3 layer.")
+        m["note"] += (" Since 2026-11-28 the café layer, the model and cells.cafes use only cafés with a Google rating; "
+                      "cells whose only cafés were unverified were left out of training.")
     return pd.DataFrame({"key": list(m), "value": [str(v) for v in m.values()]})
 
 

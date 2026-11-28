@@ -35,7 +35,7 @@ def main():
     rows = []
     add = lambda k, v, note="": rows.append(dict(check=k, value=v, note=note))  # noqa: E731
     places = pd.read_parquet(INTERIM / "google_t0_places.parquet")
-    layer = pd.read_parquet(INTERIM / "cafes_google.parquet")
+    layer = pd.read_parquet(INTERIM / "cafes_google_all.parquet")   # full layer: completeness is about every source
 
     # 1. May survey
     may = pd.read_excel(MAY)

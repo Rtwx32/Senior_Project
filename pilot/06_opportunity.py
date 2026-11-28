@@ -73,7 +73,8 @@ def main():
     d = p.merge(f, on="h3", suffixes=("", "_f"))
     assert (d.h3.values == g.h3.values).all()
 
-    train = (d.candidate | (d.cafe_n > 0)).values
+    train = ((d.candidate | (d.cafe_n > 0)) & ~d.get("label_unknown", pd.Series(False, index=d.index)).fillna(False).astype(bool)).values
+    # cells whose only cafés are unverified are left out of training (04_features.label_unknown)
     X, y = d[feats].values.astype(float), d["cafe_n"].values.astype(float)
     mu = np.zeros(len(d))
     mu[train] = oof_counts(X[train], y[train], d.loc[train, "block"].values)

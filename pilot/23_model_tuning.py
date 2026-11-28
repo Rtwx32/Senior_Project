@@ -61,7 +61,7 @@ def paired_gain(y, a, b, groups, n=1000):
 
 def main():
     d = m05.load()
-    train = d[d.candidate | (d.y == 1)].reset_index(drop=True)
+    train = d[(d.candidate | (d.y == 1)) & ~m05.known_false(d)].reset_index(drop=True)
     y = train["y"].values
     feats = [c for c in d.columns if c not in m05.DROP | {"district", "x", "ym", "candidate", "block"}]
     X = train[feats].values.astype("float64")

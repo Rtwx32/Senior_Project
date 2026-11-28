@@ -62,7 +62,8 @@ def main():
     print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in res.items()})
 
     # paired bootstrap: suitability model vs neighbouring-café-density baseline (spatial CV OOF)
-    train = (d.candidate | (d.cafe_n > 0)).values
+    train = ((d.candidate | (d.cafe_n > 0)) & ~d.get("label_unknown", pd.Series(False, index=d.index)).fillna(False).astype(bool)).values
+    # cells whose only cafés are unverified are left out of training (04_features.label_unknown)
     yy, pm, pb, gb = d.y.values[train], d.p_oof.values[train], d.cafe_kde_excl.values[train], d.block.values[train]
     ub2 = np.unique(gb); by2 = {b: np.where(gb == b)[0] for b in ub2}
     diffs = []

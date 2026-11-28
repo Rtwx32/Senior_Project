@@ -11,7 +11,9 @@ A. Real reviews: data/existing/All_Reviews.xlsx (the team's Apify export, Feb 20
    text are kept. Reviewer id, url, photo count, local-guide flag and images are never read into the output.
    -> data/raw/reviews_t0/reviews_team_existing.csv  (git-ignored; texts belong to their authors)
 
-B. Synthetic reviews for the other cafés of pilot/inputs/a4_reviews/all_cafes.csv:
+B. Synthetic reviews for the other cafés of pilot/inputs/a4_reviews/all_cafes.csv that are in the v3 layer (since
+   2026-11-28 only cafés with a Google rating), then for the permanently closed cafés of the v3 closure set
+   (cafes_closed_google.parquet, rated Google closures), so every café the app shows has reviews:
    - number per café: 5, fewer when Google shows fewer reviews, none when it shows none
    - stars drawn around the café's real Google rating
    - topics (aspects) weighted by the café's context: its type flags from 12_cafe_types.py (drive-through,
@@ -36,7 +38,7 @@ import h3                                   # noqa: E402
 import numpy as np                          # noqa: E402
 import pandas as pd                         # noqa: E402
 
-from config import H3_RES, INTERIM, PROCESSED, ROOT, SEED  # noqa: E402
+from config import CLOSED, H3_RES, INTERIM, PROCESSED, ROOT, SEED  # noqa: E402
 
 m02b = importlib.import_module("02b_merge_google")
 sp1 = importlib.import_module("02c_merge_sp1")
@@ -190,6 +192,19 @@ def context(cafes_typed):
     return c.set_index("place_id")
 
 
+def closed_context():
+    """Same context for the closed cafés: Google rating / review count, district and surroundings of the cell."""
+    d = pd.read_parquet(PROCESSED / "opportunity.parquet").set_index("h3")
+    g = pd.read_parquet(INTERIM / "google_t0_places.parquet", columns=["place_id", "rating", "reviews"])
+    c = pd.read_parquet(CLOSED).dropna(subset=["place_id"]).drop_duplicates("place_id")
+    c = c.drop(columns=[k for k in ("rating", "reviews") if k in c]).merge(g.drop_duplicates("place_id"), on="place_id")
+    c["h3"] = [h3.latlng_to_cell(a, b, H3_RES) for a, b in zip(c.lat, c.lon)]
+    feats = ["district", "dist_university", "dist_sea", "dist_mall", "dist_office", "poi_food_and_drink_ta"]
+    c = c.drop(columns=[k for k in ("district",) if k in c]).join(d[feats], on="h3")
+    c["busy"] = c.poi_food_and_drink_ta > d.poi_food_and_drink_ta.quantile(0.75)
+    return c.set_index("place_id")
+
+
 def aspect_weights(r):
     w = dict(coffee=3.0, staff=2.5, price=1.5, seating=1.5, dessert=1.2, wait=1.0, clean=0.7, parking=0.5,
              study=0.4, view=0.0, drive=0.0, crowd=0.5)
@@ -293,6 +308,10 @@ def main():
 
     ctx = context(typed)
     ctx = ctx[ctx.index.isin(keep)]
+    closed = closed_context()
+    closed = closed[~closed.index.isin(ctx.index)]
+    ctx = pd.concat([ctx, closed])          # open cafés first, so their texts do not depend on the closed ones
+    print(f"context: {len(ctx) - len(closed)} open + {len(closed)} closed cafés")
     syn = synthetic(ctx, set(real.place_id))
     OUT_SYN.parent.mkdir(parents=True, exist_ok=True)
     syn.to_csv(OUT_SYN, index=False, encoding="utf-8-sig")
@@ -301,7 +320,7 @@ def main():
           f"unique texts {rev.review_text.nunique()} -> {OUT_SYN.relative_to(ROOT)}")
     print("sentiment:", rev.sentiment.value_counts().to_dict())
     print("aspects:", pd.Series(",".join(rev.aspects).split(",")).value_counts().to_dict())
-    print("cafés covered (real + synthetic):", real.place_id.nunique() + syn.place_id.nunique(), "of", len(keep))
+    print("cafés covered (real + synthetic):", real.place_id.nunique() + syn.place_id.nunique(), "of", len(ctx))
 
 
 if __name__ == "__main__":

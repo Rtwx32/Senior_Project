@@ -15,11 +15,14 @@ Google operating matched to open layer,765
 Google operating new (not in open layer),3719
 open-layer cafés Google says are closed (removed),39
 open-data duplicates of a Google café (dropped),64
-v3 café layer,7040
+"v3 café layer, all sources",7040
+"  left out: no Google rating (open-data only, or 0 reviews)",2782
+v3 café layer,4258
   with Google rating/reviews,4258
-  with popular times,1357
-  with an opening date (Foursquare),2889
+  with popular times,1345
+  with an opening date (Foursquare),648
 Google closures already in Foursquare closures,0
-Google closures with an operating same-name café within 50 m (dropped),5
-v3 closure set (Foursquare + Google),267
+Google closures with an operating same-name café within 50 m (dropped),4
+"closure set, all sources",268
+v3 closure set (Foursquare + Google),147
 A2 searches that probably hit the per-search cap,13

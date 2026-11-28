@@ -1,6 +1,6 @@
 {
-  "poisson_D2_oof": 0.46423886738958864,
-  "spearman_cell": 0.5866146379460514,
-  "rescale_factor": 1.4582520350145984,
-  "total_observed": 6942.0
+  "poisson_D2_oof": 0.41991894226866733,
+  "spearman_cell": 0.5648904095084092,
+  "rescale_factor": 1.5389981289823158,
+  "total_observed": 4222.0
 }

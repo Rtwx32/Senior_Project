@@ -99,7 +99,8 @@ def main():
     assert (d.h3.values == g.h3.values).all()
     feats = json.load(open(PROCESSED / "feature_list.json"))["features"]
     blocks = d["block"].values
-    train = (d.candidate | (d.cafe_n > 0)).values
+    train = ((d.candidate | (d.cafe_n > 0)) & ~d.get("label_unknown", pd.Series(False, index=d.index)).fillna(False).astype(bool)).values
+    # cells whose only cafés are unverified are left out of training (04_features.label_unknown)
     rows = []
 
     # ---------- A. temporal back-test --------------------------------------------------

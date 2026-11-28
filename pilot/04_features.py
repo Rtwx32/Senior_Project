@@ -17,7 +17,7 @@ from scipy import sparse
 from scipy.spatial import cKDTree
 from shapely import wkb
 
-from config import (CAFES, CRS_LL, CRS_M, GRID, H3_RES, HUFF_BETA, PROCESSED, RAW,
+from config import (CAFES, CRS_LL, CRS_M, GRID, H3_RES, HUFF_BETA, INTERIM, PROCESSED, RATED_ONLY, RAW,
                     TRADE_RADIUS_M, TRADE_SIGMA_M)
 
 POI_GROUPS = ["food_and_drink", "shopping", "services_and_business", "travel_and_transportation",
@@ -130,6 +130,17 @@ def main():
     cc = cells_of(c.lat.values, c.lon.values)
     F["cafe_n"] = count_per_cell(idx, cc)
     F["y"] = (F["cafe_n"] > 0).astype(int)
+    # cafés of the full layer that are not in the rated layer (open-data only, or 0 Google reviews): a cell whose
+    # only cafés are such is neither a sure positive nor a sure negative, so it is left out of training
+    # (label_unknown); it is still scored. Never a model input (05_model.DROP).
+    full = INTERIM / "cafes_google_all.parquet"
+    if RATED_ONLY and full.exists():
+        a = pd.read_parquet(full)
+        a = a[~a.reviews.notna()]
+        F["cafe_n_unverified"] = count_per_cell(idx, cells_of(a.lat.values, a.lon.values))
+    else:
+        F["cafe_n_unverified"] = 0
+    F["label_unknown"] = (F["cafe_n"] == 0) & (F["cafe_n_unverified"] > 0)
     F["cafe_kde_excl"] = W0 @ F["cafe_n"].values               # neighbours only (Zhao-style variant)
     F["cafe_kde"] = W @ F["cafe_n"].values                      # supply term for the opportunity score
 

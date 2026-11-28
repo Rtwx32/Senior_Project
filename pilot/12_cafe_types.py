@@ -252,7 +252,8 @@ def main():
     feats = json.load(open(PROCESSED / "feature_list.json"))["features"]
     X = d[feats].values.astype(float)
     groups = d.block.values
-    train = (d.candidate | (d.cafe_n > 0)).values
+    train = ((d.candidate | (d.cafe_n > 0)) & ~d.get("label_unknown", pd.Series(False, index=d.index)).fillna(False).astype(bool)).values
+    # cells whose only cafés are unverified are left out of training (04_features.label_unknown)
     n_all = cell_counts(d, c, np.ones(len(c), bool))
     n_unk = cell_counts(d, c, ~c.has_details.values)               # cafés whose type flags are unobserved
     dated = c.created.notna().values

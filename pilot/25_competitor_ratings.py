@@ -12,6 +12,8 @@ Test, same protocol as 05 (spatial 4 km block CV, GroupKFold 5, tuned XGBoost fr
 For each target: A (surroundings), B (A + neighbouring café density), C (A + competitor reviews / rating),
 C_rating (A + competitor rating only). Gains vs A with a paired spatial-block bootstrap 95% interval.
 C counts as helping only if the interval is above 0.
+The committed table was made on 2026-11-28 with the full layer, before v3 became rated-only; to repeat it run
+02b and 04 with RATED_ONLY=0 first.
 Run from pilot/:  python 25_competitor_ratings.py
 Output: outputs/tables_v3/competitor_ratings_test.csv
 """
@@ -42,7 +44,10 @@ def main():
     feats_A = [f for f in d.columns if f not in m05.DROP | {"district", "x", "ym", "candidate", "block", "y_rated"}]
     sets = {"A_surroundings": feats_A, "B_zhao_style": feats_A + ["cafe_kde_excl"],
             "C_competitors": feats_A + m05.COMP, "C_rating_only": feats_A + ["comp_rating_ta"]}
-    params = json.load(open(m05.PROCESSED / "xgb_params.json"))
+    tuned = m05.PROCESSED / "xgb_params.json"      # as 05_model.py: tuned parameters when 23 adopted them
+    params = json.load(open(tuned)) if tuned.exists() else dict(
+        n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8, colsample_bytree=0.8,
+        min_child_weight=2, reg_lambda=1.0)
     rows = []
     for target in ["all cafés", "rated cafés only"]:
         if target == "all cafés":

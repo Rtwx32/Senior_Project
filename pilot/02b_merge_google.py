@@ -27,8 +27,11 @@ Inputs
   data/raw/overture_governorate_jeddah.parquet, overture_districts_jeddah.parquet   from 01a_places.py
 Outputs
   data/interim/google_t0_places.parquet           every Google place read (cafés and non-cafés), one per placeId
-  data/interim/cafes_google.parquet               café layer for PIPELINE_VERSION=v3
-  data/interim/cafes_closed_google.parquet        Foursquare + Google closures for the v3 closure test
+  data/interim/cafes_google.parquet               café layer for PIPELINE_VERSION=v3: since 2026-11-28 only cafés
+                                                  with a Google rating (config.RATED_ONLY)
+  data/interim/cafes_closed_google.parquet        closures for the v3 closure test (rated Google closures when
+                                                  RATED_ONLY)
+  data/interim/cafes_google_all.parquet, cafes_closed_google_all.parquet   the full layers, before that filter
   outputs/tables_v3/google_merge_summary.csv
   outputs/tables_v3/google_scan_coverage.csv      places per file and search term; flags searches that
                                                   probably hit the scraper's per-search cap
@@ -48,7 +51,7 @@ import pandas as pd                            # noqa: E402
 from scipy.spatial import cKDTree              # noqa: E402
 from shapely import wkb                        # noqa: E402
 
-from config import CRS_LL, INTERIM, RAW, TAB   # noqa: E402
+from config import RATED_ONLY, CRS_LL, INTERIM, RAW, TAB   # noqa: E402
 from names import name_score                   # noqa: E402
 
 sp1 = importlib.import_module("02c_merge_sp1")
@@ -203,6 +206,11 @@ def main():
     comb = pd.concat([op.drop(columns=["geometry", "sources"]), new], ignore_index=True)
     comb = attach_districts(gpd.GeoDataFrame(comb, geometry=gpd.points_from_xy(comb.lon, comb.lat), crs=CRS_LL))
     comb = pd.DataFrame(comb.drop(columns="geometry"))
+    comb.to_parquet(INTERIM / "cafes_google_all.parquet")
+    log["v3 café layer, all sources"] = len(comb)
+    if RATED_ONLY:   # keep cafés Google shows with a rating (reviews is NaN when Google shows no review)
+        comb = comb[comb.reviews.notna()].reset_index(drop=True)
+        log["  left out: no Google rating (open-data only, or 0 reviews)"] = log["v3 café layer, all sources"] - len(comb)
     comb.to_parquet(INTERIM / "cafes_google.parquet")
     log["v3 café layer"] = len(comb)
     log["  with Google rating/reviews"] = int(comb.reviews.notna().sum())
@@ -222,6 +230,11 @@ def main():
     reloc = best_match(gc, comb).dst_idx.values >= 0
     log["Google closures with an operating same-name café within 50 m (dropped)"] = int(reloc.sum())
     closed = pd.concat([fsq, gc[~reloc]], ignore_index=True)
+    closed.to_parquet(INTERIM / "cafes_closed_google_all.parquet")
+    if RATED_ONLY:   # Google closures whose last record still shows a rating
+        rated_ids = set(c.place_id[c.rating.notna() & c.reviews.fillna(0).gt(0)])
+        log["closure set, all sources"] = len(closed)
+        closed = closed[closed.place_id.isin(rated_ids)].reset_index(drop=True)
     closed.to_parquet(INTERIM / "cafes_closed_google.parquet")
     log["v3 closure set (Foursquare + Google)"] = len(closed)
 
