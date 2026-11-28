@@ -46,6 +46,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 22 | `22_detail_scrape_list.py` | Apify input (A1 settings) for the 1,833 Google cafés without service details, so their types become declared rather than inferred |
 | 23 | `23_model_tuning.py` | nested spatial-CV hyper-parameter search for the main XGBoost (and model ensembles); writes `data/processed_v3/xgb_params.json` only if the paired-bootstrap gain CI is above 0, then 05/07/13 use it |
 | 24 | `24_nlp_ensemble.py` | seed and multi-model ensembles for the review models; replaces a model only if its Jeddah CV macro-F1 is higher (none did) |
+| 25 | `25_competitor_ratings.py` | do competitors' Google ratings help when the target counts only rated cafés? (no: gain +0.003, CI includes 0) |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan
