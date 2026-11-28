@@ -85,6 +85,10 @@ on every push to `main` that changes the loaded data (or by hand: Actions > *Loa
 It needs the repository secret `SUPABASE_DB_URL` (session pooler URI); without it the job only does a dry run.
 Real review texts are not loaded from GitHub (kept out of git); the synthetic demo reviews and Google files are.
 
+The `cafes` table holds only cafés with a Google rating (4,258 open, 146 closed; decision of 2026-11-28):
+the 2,566 open-data cafés the Google scan never found and the 216 Google cafés with no review are left out of
+the app. The model is unchanged and `cells.cafes` still counts every café. Every café shown has reviews.
+
 Google ratings, review counts and review texts stay in the private tables; the public tables hold names,
 locations, districts, sources and types only.
 

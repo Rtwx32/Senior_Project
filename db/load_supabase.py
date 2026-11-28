@@ -38,6 +38,8 @@ from config import CAFES, CLOSED, CRS_LL, GRID, INTERIM, PROCESSED, RAW, TAB, VE
 TYPE_FLAGS = {"t_drive": "is_drive", "t_quick": "is_quick", "t_study": "is_study", "t_seating": "is_seating"}
 
 INPUTS = ROOT / "pilot" / "inputs"
+RATED_ONLY = True          # cafes table = cafés with a Google rating only (see cafes())
+DROPPED = {}               # cafés left out because they have no rating, by status
 QUARTERS = ["Q4-2025", "Q1-2026", "Q2-2026", "Q3-2026"]
 
 
@@ -73,7 +75,22 @@ def rents():
     return rent, quarterly[quarterly.contracts > 0]
 
 
+def google_ratings():
+    """Latest Google rating / review count per place_id (A1 + A2 scans)."""
+    g = INTERIM / "google_t0_places.parquet"
+    if not g.exists():
+        return pd.DataFrame(columns=["rating", "reviews"])
+    return pd.read_parquet(g, columns=["place_id", "rating", "reviews"]).drop_duplicates("place_id").set_index("place_id")
+
+
 def cafes(dist):
+    """Cafés shown in the app: only those with a Google rating (at least one review).
+
+    Decision of 2026-11-28: cafés without a rating are left out of the cafes table. They are the open-data cafés
+    that the Google scan never found (may be closed or renamed) and Google cafés with no review yet. The model is
+    unchanged: it was trained on every café (cells.cafes still counts them all), because it uses where cafés are,
+    not their ratings."""
+    ratings = google_ratings()
     typed = INTERIM / "cafes_typed.parquet"
     open_file = typed if VERSION == "v3" and typed.exists() else CAFES
     if VERSION == "v3" and not typed.exists():
@@ -89,6 +106,11 @@ def cafes(dist):
                              "cafe_types_inferred": c.get("types_inferred")})
         for k, col in TYPE_FLAGS.items():
             part[col] = c[k].astype(bool) if k in c else None
+        if RATED_ONLY:
+            r = ratings.reindex(part.place_id)
+            rated = (r.rating.notna() & r.reviews.fillna(0).gt(0)).values
+            DROPPED[status] = int((~rated).sum())
+            part = part[rated]
         parts.append(part)
     c = pd.concat(parts, ignore_index=True)
     c["created"] = c.created.astype(object).where(c.created.notna(), None)
@@ -127,6 +149,8 @@ def type_status():
 def meta(cafe):
     m = {"pipeline_version": VERSION, "loaded_at": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
          "cafes_open": int((cafe.status == "open").sum()), "cafes_closed": int((cafe.status == "closed").sum())}
+    if RATED_ONLY:
+        m["cafes_without_rating_not_shown"] = f"open {DROPPED.get('open', 0)}, closed {DROPPED.get('closed', 0)}"
     mc = TAB / "model_comparison.csv"
     if mc.exists():
         r = pd.read_csv(mc)
@@ -143,6 +167,9 @@ def meta(cafe):
                  f"({TAB.relative_to(ROOT).as_posix()}/validation_*.csv).")
     if VERSION == "v3":
         m["note"] += " Review texts in google_reviews are synthetic demo data where is_synthetic = true."
+    if RATED_ONLY:
+        m["note"] += (" The cafes table holds only cafés with a Google rating; the model and cells.cafes "
+                      "count every café of the v3 layer.")
     return pd.DataFrame({"key": list(m), "value": [str(v) for v in m.values()]})
 
 
@@ -192,6 +219,7 @@ def main():
     counts = {"pipeline version": VERSION, "districts": len(dist), "district_rent": len(rent),
               "rent_quarterly": len(quarterly),
               "cafes (open / closed)": f"{(cafe.status == 'open').sum()} / {(cafe.status == 'closed').sum()}",
+              "left out, no rating": DROPPED,
               "cafes without a district": int(cafe.district.isna().sum()),
               "cafes with a Google place_id": int(cafe.place_id.notna().sum()),
               "cafes by types (top 6)": cafe.cafe_types.value_counts().head(6).to_dict() if cafe.cafe_types.notna().any() else "-",
