@@ -3,7 +3,7 @@
 //   rank        = percentile of the district suitability (mean raw score of its best 20 % cells)
 //   with a type = 0.6 × general rank + 0.4 × rank of the type model's district percentile (12_cafe_types.py)
 // Spots: the best cells inside each district, at least 450 m apart, by the same mix at cell level.
-import { haversine, type Cafe, type Cell, type Data, type District } from "./data";
+import { haversine, type Cafe, type Cell, type Data, type District, type Quote } from "./data";
 
 export type CafeType = "any" | "seating" | "study" | "drive";
 export type Region = "any" | "north" | "central" | "south";
@@ -141,6 +141,11 @@ export const topicName = (data: Data, key: string, lang: "ar" | "en") => {
 
 // short names when a topic is a like or a complaint ("الهدوء" vs "الإزعاج")
 const MODE_NAMES: Record<string, { praise: [string, string]; complain: [string, string] }> = {
+  drinks: { praise: ["القهوة والمشروبات", "Coffee & drinks"], complain: ["جودة القهوة والمشروبات", "Coffee & drink quality"] },
+  food: { praise: ["الأكل والحلا", "Food & desserts"], complain: ["جودة الأكل والحلا", "Food quality"] },
+  service: { praise: ["الخدمة والتعامل", "Service & staff"], complain: ["سوء الخدمة والتعامل", "Poor service"] },
+  prices: { praise: ["الأسعار المناسبة", "Fair prices"], complain: ["الأسعار المرتفعة", "High prices"] },
+  seating: { praise: ["الجلسات والمساحة", "Seating & space"], complain: ["ضيق الجلسات أو عدم راحتها", "Cramped / uncomfortable seating"] },
   noise: { praise: ["الهدوء", "Quiet"], complain: ["الإزعاج", "Noise"] },
   wait: { praise: ["سرعة الخدمة", "Fast service"], complain: ["الانتظار والتأخير", "Waiting"] },
   crowd: { praise: ["قلة الزحمة", "Not crowded"], complain: ["الزحمة", "Crowding"] },
@@ -152,7 +157,35 @@ const MODE_NAMES: Record<string, { praise: [string, string]; complain: [string, 
   space: { praise: ["المكان الواسع", "Roomy"], complain: ["ضيق المكان", "Cramped"] },
   family: { praise: ["مناسب للعائلات", "Family-friendly"], complain: ["عدم مناسبته للعائلات", "Not family-friendly"] },
   view: { praise: ["الإطلالة والديكور", "View & decor"], complain: ["الديكور", "Decor"] },
-  smoke: { praise: ["الشيشة", "Shisha"], complain: ["الدخان والتدخين", "Smoke"] },
+  smoke: { praise: ["الشيشة", "Shisha"], complain: ["الدخان أو جودة الشيشة", "Smoke / shisha quality"] },
 };
 export const topicLabel = (data: Data, key: string, lang: "ar" | "en", mode: "praise" | "complain") =>
   MODE_NAMES[key]?.[mode][lang === "ar" ? 0 : 1] ?? topicName(data, key, lang);
+
+// ---- what customers say about a district: the likes and complaints decided by db/build_web_layer.py
+// (likes: >= 8 mentions and >= 65 % positive; complaints: >= 4 negative mentions and >= 35 % negative)
+export type Claim = { topic: string; n: number; share: number; relevant: boolean; rank: number };
+export function districtInsights(data: Data, district: string, type: CafeType = "any", k = 3) {
+  const realN = data.aspects.filter((a) => a.district === district && !a.is_synthetic).reduce((s, a) => s + a.n, 0);
+  const synthetic = realN < 40;
+  const rel = new Set(TYPE_TOPICS[type]);
+  const pick = (kind: "like" | "complaint"): Claim[] => data.insights
+    .filter((r) => r.district === district && r.kind === kind && r.is_synthetic === synthetic)
+    .map((r) => ({ topic: r.topic, n: r.n, share: (kind === "like" ? r.positive : r.negative) / Math.max(1, r.n), relevant: rel.has(r.topic), rank: r.rank }))
+    .sort((a, b) => Number(b.relevant) - Number(a.relevant) || a.rank - b.rank)
+    .slice(0, k);
+  const likes = pick("like"), complaints = pick("complaint");
+  // one quote per shown claim, complaints and likes alternating, at most 3
+  const shown: [string, string][] = [];
+  for (let i = 0; i < 3; i++) {
+    if (complaints[i]) shown.push(["complaint", complaints[i].topic]);
+    if (likes[i]) shown.push(["like", likes[i].topic]);
+  }
+  const quotes: Quote[] = [];
+  for (const [kind, topic] of shown) {
+    const q = data.quotes.find((x) => x.district === district && x.kind === kind && x.topic === topic && !quotes.includes(x));
+    if (q) quotes.push(q);
+    if (quotes.length === 3) break;
+  }
+  return { synthetic, realN, likes, complaints, quotes: synthetic ? [] : quotes };
+}

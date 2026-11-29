@@ -19,6 +19,7 @@ so the offline copy is exactly what the database holds.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -105,26 +106,68 @@ def build():
                             neutral=int(row.get("محايد", 0))))
     aspects = pd.DataFrame(asp)
 
-    real = pd.read_parquet(ROOT / "data" / "interim" / "reviews_scored" / "jeddah_real_scored.parquet")
-    real["text"] = real.text.str.replace(r"<br\s*/?>", " ", regex=True).str.replace(r"\s+", " ", regex=True).str.strip()
-    # no links, phone numbers or people: drop quotes that address or name a person (staff names, PDPL)
-    person = r"http|@|\d{6,}|[اأ]ستاذ|الاخ |الأخ |اخوي|أخوي|المدعو|الموظف [^\s]+ |الموظفه [^\s]+ |\[محذوف\]"
-    real = real[real.text.str.len().between(35, 190) & ~real.text.str.contains(person, regex=True)]
     q = []
-    rng = np.random.default_rng(42)
-    for dname, g in real.groupby("district"):
-        picks = []
-        for sent, stars in [("ايجابي", [5]), ("سلبي", [1, 2])]:
-            h = g[(g.sentiment_pred == sent) & g.stars.isin(stars)]
-            # one quote per aspect first, so a district does not show five quotes about service
-            h = h.iloc[rng.permutation(len(h))].drop_duplicates("aspect_pred").head(3)
-            picks.append(h)
-        for _, r in pd.concat(picks).iterrows():
-            q.append(dict(district=dname, cafe=r.cafe, stars=int(r.stars), aspect=r.aspect_pred,
-                          sentiment=r.sentiment_pred, text=r.text.strip()))
-    quotes = pd.DataFrame(q)
+    quotes = pd.DataFrame(q, columns=["district", "cafe", "stars", "aspect", "sentiment", "text", "topic", "kind"])
     print(f"cells {len(cells):,}, districts {len(dist)}, aspect rows {len(aspects)}, quotes {len(quotes)}", flush=True)
     return cells, dist.reset_index(), aspects, quotes
+
+
+MIN_LIKE_N, MIN_LIKE_SHARE = 8, 0.65          # a like: mentioned in >= 8 reviews, >= 65 % of them positive
+MIN_COMPLAINT_NEG, MIN_COMPLAINT_SHARE = 4, 0.35   # a complaint: >= 4 negative mentions, >= 35 % of all mentions
+NOT_A_CLAIM = {"crowd"}       # "busy" describes demand; it is neither a like nor a complaint
+PERSON = (r"http|@|\d{6,}|[اأإ]ستاذ|الاخ|الأخ|الاخت|الأخت|اخوي|أخوي|المدعو|\[محذوف\]|\(|"
+          r"خاصه|خاصة|الموظف |الموظفه |الموظفة |الانس|الآنس|انسه|آنسه|اشكر|أشكر|شكرا|شكراً|شكر خاص|الشكر|بالاخص|بالأخص|خصوصا|خصوصاً|وخاصه|وخاصة|يعطيه|يعطيها|يسعده|يسعدها|"
+          r"من يد|(?<![\w])ام [^\s]+|(?<![\w])أم [^\s]+|(?<![\w])ابو [^\s]+|(?<![\w])أبو [^\s]+|"
+          r"الموظف[هة]? [^\s]+ (?:بشوش|محترم|خدوم|عسل|ما ?قصر)|كابتن|معلم|الشيف|"
+          r"خصم|اعلامي|إعلامي|سناب|انستقرام|زورني|"
+          r"مقرف|اشكال|أشكال|قليل ادب|قليلين ادب|قله ادب|ابو كلب|حيوان|زباله|عفن|استغفر|نيجيريا|افارق|يتضارب|تتضارب"
+          )
+
+
+def insights():
+    """Per district: up to 5 likes and 5 complaints (the site shows 3, type-relevant first), and up to 2 quotes per
+    claim. A quote must contain a clause about that topic with the same direction, have matching stars (likes 4-5,
+    complaints 1-3), be short, and name nobody."""
+    sc = ROOT / "data" / "interim" / "reviews_scored"
+    rows, quotes, used = [], [], set()
+    real = pd.read_parquet(sc / "jeddah_real_scored.parquet")
+    for f, synthetic in (("jeddah_real_topics.parquet", False), ("jeddah_demo_topics.parquet", True)):
+        m = pd.read_parquet(sc / f)
+        for dname, g in m.groupby("district"):
+            g = g[~g.topic.isin(NOT_A_CLAIM)]
+            t = g.groupby("topic").polarity.agg(n="size", positive=lambda x: int((x > 0).sum()), negative=lambda x: int((x < 0).sum()))
+            likes = t[(t.n >= MIN_LIKE_N) & (t.positive / t.n >= MIN_LIKE_SHARE)].sort_values(["positive", "n"], ascending=False).head(5)
+            comps = t[(t.negative >= MIN_COMPLAINT_NEG) & (t.negative / t.n >= MIN_COMPLAINT_SHARE)]
+            comps = comps[~comps.index.isin(likes.index)].sort_values(["negative", "n"], ascending=False).head(5)
+            for kind, sel in (("like", likes), ("complaint", comps)):
+                for rank, (topic, r) in enumerate(sel.iterrows(), 1):
+                    rows.append(dict(district=dname, kind=kind, rank=rank, topic=topic, n=int(r.n), positive=int(r.positive),
+                                     negative=int(r.negative), is_synthetic=synthetic))
+                    if synthetic:
+                        continue                                     # synthetic texts are never quoted
+                    sign = 1 if kind == "like" else -1
+                    # explicit evidence only: the clause has a cue word for this topic and direction (not MARBERT's
+                    # guess); short, focused reviews first; one review is quoted once per district
+                    cand = g[(g.topic == topic) & (g.polarity == sign) & (g.polarity_source == "lexicon")]
+                    focus = g.groupby("review").topic.nunique()
+                    order = sorted(cand.review.unique(), key=lambda rid: (focus.get(rid, 9), len(str(real.loc[rid].text))))
+                    picked = 0
+                    for rid in order:
+                        if (dname, rid) in used:
+                            continue
+                        rv = real.loc[rid]
+                        text = re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", " ", str(rv.text))).strip()
+                        if not (25 <= len(text) <= 160) or re.search(PERSON, text):
+                            continue
+                        if (kind == "like" and rv.stars < 4) or (kind == "complaint" and rv.stars > 3):
+                            continue
+                        used.add((dname, rid))
+                        quotes.append(dict(district=dname, cafe=rv.cafe, stars=int(rv.stars), aspect=None,
+                                           sentiment="ايجابي" if sign > 0 else "سلبي", text=text, topic=topic, kind=kind))
+                        picked += 1
+                        if picked == 2:
+                            break
+    return pd.DataFrame(rows), pd.DataFrame(quotes)
 
 
 def topics():
@@ -144,7 +187,7 @@ def topics():
                               checked=int(prec.checked.get(k, 0)) if k in prec.index else None,
                               topic_precision=float(prec.topic_precision.get(k)) if k in prec.index else None,
                               polarity_accuracy=float(prec.polarity_accuracy.get(k)) if k in prec.index else None,
-                              shown_in_app=bool(prec.shown_in_app.get(k, True)) if k in prec.index else True,
+                              shown_in_app=(k not in NOT_A_CLAIM) and (bool(prec.shown_in_app.get(k, True)) if k in prec.index else True),
                               note=(prec.note.get(k) if k in prec.index and isinstance(prec.note.get(k), str) else None))
                          for k, v in names.items()])
     return t, info
@@ -170,6 +213,7 @@ def cafes_from_db(cur):
 
 def load(con, cells, dist, aspects, quotes):
     rtopics, tinfo = topics()
+    rins, quotes = insights()
     from psycopg import sql
     with con.cursor() as cur:
         for mig in MIGRATIONS:
@@ -180,7 +224,7 @@ def load(con, cells, dist, aspects, quotes):
         dist["rating_n"] = dist.name.map(r["count"]).fillna(0).astype(int)
         for table, df in [("web_cells", cells), ("web_districts", dist), ("web_review_aspects", aspects),
                           ("web_review_quotes", quotes), ("web_cafes", cafes), ("web_review_topics", rtopics),
-                          ("web_topic_info", tinfo)]:
+                          ("web_topic_info", tinfo), ("web_review_insights", rins)]:
             cur.execute(sql.SQL("truncate {}").format(sql.Identifier(table)))
             df = df.astype(object).where(df.notna(), None)
             cols = list(df.columns)
@@ -209,7 +253,8 @@ def read_all(cur):
         "web_cells": q("select * from web_cells"),
         "web_cafes": q("select * from web_cafes"),
         "aspects": q("select * from web_review_aspects"),
-        "quotes": q("select district, cafe, stars, aspect, sentiment, text from web_review_quotes order by id"),
+        "quotes": q("select district, cafe, stars, sentiment, text, topic, kind from web_review_quotes order by id"),
+        "insights": q("select * from web_review_insights order by district, kind, rank"),
         "meta": q("select key, value from pipeline_meta"),
         "type_status": q("select district, cafe_type, status from district_type_status"),
         "topics": q("select * from web_review_topics"),
@@ -275,7 +320,8 @@ def export(data):
     cols = ["cafe_id", "name", "district", "lat", "lon", "place_id", "types", "rating", "reviews_count"]
     dump("cafes.json", {"cols": cols, "rows": [[clean(v) for v in row] for row in k[cols].itertuples(index=False)]})
     dump("reviews.json", {"aspects": records(data["aspects"]), "quotes": records(data["quotes"]),
-                          "topics": records(data["topics"]), "topic_info": records(data["topic_info"])})
+                          "topics": records(data["topics"]), "topic_info": records(data["topic_info"]),
+                          "insights": records(data["insights"])})
     meta = {r.key: r.value for r in data["meta"].itertuples()}
     dump("meta.json", {"meta": meta, "metrics": metrics(),
                        "type_status": records(data["type_status"])})

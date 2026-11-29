@@ -408,3 +408,9 @@ h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; line-height: 1.12; le
 .topic-chip em { font-style: normal; color: var(--accent-ink); font-size: .7rem; }
 .topic-chip.rel span:first-child { font-weight: 600; }
 @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+
+/* review claims */
+.verdict.claims ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.claim { display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-display); font-weight: 600; font-size: .9rem; }
+.claim em { font-style: normal; font-family: var(--f-ar); font-weight: 500; color: var(--accent-ink); font-size: .7rem; }
+.claim .num { font-family: "Inter", var(--f-ar); font-weight: 500; font-size: .74rem; white-space: nowrap; }

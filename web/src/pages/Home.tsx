@@ -5,8 +5,8 @@ import { useApp } from "../App";
 import CoffeeCup from "../components/CoffeeCup";
 import HexCity from "../components/HexCity";
 import { Counter, Reveal, SplitLines } from "../components/ui";
-import { aspect, feat, useI18n, type Key } from "../lib/i18n";
-import { topicName, topicSummary } from "../lib/recommend";
+import { feat, useI18n, type Key } from "../lib/i18n";
+import { topicLabel, topicName, topicSummary } from "../lib/recommend";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -207,18 +207,20 @@ function How() {
 function Voices() {
   const { data } = useApp();
   const { t, lang, fmt } = useI18n();
-  const rows = useMemo(() => {
+  // city-wide, real reviews only, same topics and method as the district cards
+  const city = useMemo(() => (data ? topicSummary(data, null, "any") : null), [data]);
+  const rows = city ? city.stats.slice(0, 8) : [];
+  const realN = data ? data.aspects.filter((a) => !a.is_synthetic).reduce((s, a) => s + a.n, 0) : 0;
+  const pick = useMemo(() => {
     if (!data) return [];
-    const m = new Map<string, { n: number; p: number; g: number }>();
-    for (const a of data.aspects.filter((x) => !x.is_synthetic)) {
-      const o = m.get(a.aspect) ?? { n: 0, p: 0, g: 0 };
-      o.n += a.n; o.p += a.positive; o.g += a.negative; m.set(a.aspect, o);
+    const out: typeof data.quotes = [];
+    const seen = new Set<string>();
+    for (const kind of ["like", "complaint", "like", "complaint"] as const) {
+      const q = data.quotes.find((x) => x.kind === kind && x.text.length < 110 && !seen.has(x.district) && !out.includes(x));
+      if (q) { out.push(q); seen.add(q.district); }
     }
-    return [...m.entries()].map(([k, v]) => ({ k, ...v })).sort((a, b) => b.n - a.n);
+    return out;
   }, [data]);
-  const total = rows.reduce((s, r) => s + r.n, 0);
-  const quotes = data?.quotes.filter((q) => q.text.length < 120).slice(0, 40) ?? [];
-  const pick = [quotes[1], quotes[8], quotes[15], quotes[27]].filter(Boolean);
   return (
     <section className="section">
       <div className="wrap split" style={{ alignItems: "center" }}>
@@ -231,42 +233,29 @@ function Voices() {
         <Reveal delay={.1} className="card" >
           <div style={{ padding: 26, display: "grid", gap: 14 }}>
             <div className="toolbar" style={{ justifyContent: "space-between" }}>
-              <b style={{ fontFamily: "var(--f-display)" }}>{lang === "ar" ? "كل المراجعات الحقيقية" : "All real reviews"}</b>
-              <span className="mono muted num">n = {fmt(total)}</span>
+              <b style={{ fontFamily: "var(--f-display)" }}>{lang === "ar" ? "وش يذكر الزبائن في جدة" : "What customers mention in Jeddah"}</b>
+              <span className="mono muted num">n = {fmt(realN)}</span>
             </div>
-            {rows.map((r) => (
-              <div key={r.k} className="aspect-row" style={{ gridTemplateColumns: "110px 1fr 52px" }}>
-                <span>{aspect(r.k, lang)}</span>
-                <div className="aspect-bar" title={`${Math.round(r.p / r.n * 100)}% + · ${Math.round(r.g / r.n * 100)}% −`}>
-                  <motion.i style={{ background: "var(--pos)", borderRadius: "5px 0 0 5px" }} initial={{ width: 0 }} whileInView={{ width: `${r.p / r.n * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease }} />
-                  <motion.i style={{ background: "var(--neu)" }} initial={{ width: 0 }} whileInView={{ width: `${(r.n - r.p - r.g) / r.n * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: .1 }} />
-                  <motion.i style={{ background: "var(--neg)", borderRadius: "0 5px 5px 0" }} initial={{ width: 0 }} whileInView={{ width: `${r.g / r.n * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: .2 }} />
+            {data && rows.map((r) => (
+              <div key={r.topic} className="aspect-row" style={{ gridTemplateColumns: "130px 1fr 52px" }}>
+                <span>{topicName(data, r.topic, lang)}</span>
+                <div className="aspect-bar" title={`${Math.round(r.posShare * 100)}% + · ${Math.round(r.negShare * 100)}% −`}>
+                  <motion.i style={{ background: "var(--pos)", borderRadius: "5px 0 0 5px" }} initial={{ width: 0 }} whileInView={{ width: `${r.posShare * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease }} />
+                  <motion.i style={{ background: "var(--neu)" }} initial={{ width: 0 }} whileInView={{ width: `${(1 - r.posShare - r.negShare) * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: .1 }} />
+                  <motion.i style={{ background: "var(--neg)", borderRadius: "0 5px 5px 0" }} initial={{ width: 0 }} whileInView={{ width: `${r.negShare * 100}%` }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: .2 }} />
                 </div>
-                <span className="num muted" style={{ fontSize: ".8rem" }}>{Math.round(r.n / total * 100)}%</span>
+                <span className="num muted" style={{ fontSize: ".8rem" }}>{Math.round(r.n / Math.max(1, realN) * 100)}%</span>
               </div>
             ))}
             <div className="toolbar" style={{ fontSize: ".78rem" }}>
               <span className="chip"><i style={{ background: "var(--pos)" }} />{lang === "ar" ? "إيجابية" : "positive"}</span>
-              <span className="chip"><i style={{ background: "var(--neu)" }} />{lang === "ar" ? "محايدة" : "neutral"}</span>
               <span className="chip"><i style={{ background: "var(--neg)" }} />{lang === "ar" ? "سلبية" : "negative"}</span>
-              <span className="muted">{lang === "ar" ? "النسبة = حصة الموضوع من المراجعات" : "% = share of reviews on the topic"}</span>
+              <span className="muted">{lang === "ar" ? "النسبة = حصة المراجعات التي تذكر الموضوع" : "% = share of reviews mentioning the topic"}</span>
             </div>
-            {data && (() => { const ts = topicSummary(data, null, "any"); return ts.stats.length ? (
-              <div style={{ display: "grid", gap: 8, marginTop: 4 }}>
-                <b style={{ fontSize: ".9rem" }}>{lang === "ar" ? "وأدق من كذا" : "And in more detail"}</b>
-                <div className="toolbar">
-                  {ts.stats.slice(0, 10).map((x) => (
-                    <span key={x.topic} className="chip" title={`${x.n}`}>
-                      <i style={{ background: x.negShare >= 0.4 ? "var(--neg)" : "var(--pos)" }} />{topicName(data, x.topic, lang)} <span className="num muted">{x.n}</span>
-                    </span>
-                  ))}
-                </div>
-                <span className="muted" style={{ fontSize: ".74rem" }}>{lang === "ar" ? "النقطة: حمراء = غالبًا شكوى، خضراء = غالبًا مدح · الرقم = عدد المراجعات" : "dot: red = mostly complaints, green = mostly praise · number = reviews"}</span>
-              </div>) : null; })()}
             <div style={{ display: "grid", gap: 8, marginTop: 6 }}>
-              {pick.map((q, i) => (
-                <motion.blockquote key={i} className={"quote " + (q.sentiment === "ايجابي" ? "pos" : "neg")} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .3 + i * .1, duration: .6, ease }}>
-                  «{q.text}»<footer>{q.district} · {aspect(q.aspect, lang)}</footer>
+              {data && pick.map((q, i) => (
+                <motion.blockquote key={i} className={"quote " + (q.kind === "like" ? "pos" : "neg")} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: .3 + i * .1, duration: .6, ease }}>
+                  «{q.text}»<footer>{lang === "en" ? data.districts.get(q.district)?.name_en ?? q.district : q.district} · {topicLabel(data, q.topic ?? "", lang, q.kind === "like" ? "praise" : "complain")}</footer>
                 </motion.blockquote>
               ))}
             </div>

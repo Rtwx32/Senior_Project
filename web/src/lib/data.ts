@@ -20,7 +20,8 @@ export type District = {
 export type AspectRow = { district: string; aspect: string; is_synthetic: boolean; n: number; positive: number; negative: number; neutral: number };
 export type TopicRow = { district: string; topic: string; is_synthetic: boolean; n: number; positive: number; negative: number; neutral: number };
 export type TopicInfo = { topic: string; name_ar: string; name_en: string; checked: number | null; topic_precision: number | null; polarity_accuracy: number | null; shown_in_app: boolean; note: string | null };
-export type Quote = { district: string; cafe: string; stars: number; aspect: string; sentiment: string; text: string };
+export type Quote = { district: string; cafe: string; stars: number; aspect?: string | null; sentiment: string; text: string; topic?: string | null; kind?: "like" | "complaint" | null };
+export type InsightRow = { district: string; kind: "like" | "complaint"; rank: number; topic: string; n: number; positive: number; negative: number; is_synthetic: boolean };
 export type Metrics = {
   model_comparison: { model: string; cv: string; roc_auc: number; pr_auc: number }[];
   temporal: { score: string; auc: number; ci_low: number; ci_high: number }[];
@@ -39,6 +40,7 @@ export type Data = {
   quotes: Quote[];
   topics: TopicRow[];
   topicInfo: TopicInfo[];
+  insights: InsightRow[];
   meta: Record<string, string>;
   metrics: Metrics;
 };
@@ -124,30 +126,30 @@ function buildDistricts(geo: GeoJSON.FeatureCollection, overview: Record<string,
 
 async function loadLive(geo: GeoJSON.FeatureCollection, metaSnap: { metrics: Metrics }) {
   if (!URL_ || !KEY) throw new Error("no supabase config");
-  const [overview, web, cells, cafes, aspects, quotes, meta, topics, topicInfo] = await Promise.all([
+  const [overview, web, cells, cafes, aspects, quotes, meta, topics, topicInfo, insights] = await Promise.all([
     rest("v_district_overview"), rest("web_districts"), rest("web_cells", "*", 7900), rest("web_cafes", "*", 4300),
-    rest("web_review_aspects"), rest("web_review_quotes", "district,cafe,stars,aspect,sentiment,text"), rest("pipeline_meta"),
-    rest("web_review_topics"), rest("web_topic_info"),
+    rest("web_review_aspects"), rest("web_review_quotes", "district,cafe,stars,sentiment,text,topic,kind"), rest("pipeline_meta"),
+    rest("web_review_topics"), rest("web_topic_info"), rest("web_review_insights"),
   ]);
   if (cells.length < 1000) throw new Error("web layer not loaded");
   return {
     source: "live" as const, geo, districts: buildDistricts(geo, overview, web),
     cells: cells.map(toCell), cafes: cafes.map(toCafe),
     aspects: aspects as unknown as AspectRow[], quotes: quotes as unknown as Quote[],
-    topics: topics as unknown as TopicRow[], topicInfo: topicInfo as unknown as TopicInfo[],
+    topics: topics as unknown as TopicRow[], topicInfo: topicInfo as unknown as TopicInfo[], insights: insights as unknown as InsightRow[],
     meta: Object.fromEntries(meta.map((r) => [r.key as string, r.value as string])), metrics: metaSnap.metrics,
   };
 }
 
 async function loadSnapshot(geo: GeoJSON.FeatureCollection, metaSnap: { meta: Record<string, string>; metrics: Metrics }) {
   const [cells, cafes, reviews] = await Promise.all([
-    json<Packed>("/data/cells.json"), json<Packed>("/data/cafes.json"), json<{ aspects: AspectRow[]; quotes: Quote[]; topics: TopicRow[]; topic_info: TopicInfo[] }>("/data/reviews.json"),
+    json<Packed>("/data/cells.json"), json<Packed>("/data/cafes.json"), json<{ aspects: AspectRow[]; quotes: Quote[]; topics: TopicRow[]; topic_info: TopicInfo[]; insights: InsightRow[] }>("/data/reviews.json"),
   ]);
   const props = geo.features.map((f) => f.properties as Record<string, unknown>);
   return {
     source: "snapshot" as const, geo, districts: buildDistricts(geo, props.filter((p) => p.cells != null), props),
     cells: unpack(cells).map(toCell), cafes: unpack(cafes).map(toCafe),
-    aspects: reviews.aspects, quotes: reviews.quotes, topics: reviews.topics ?? [], topicInfo: reviews.topic_info ?? [],
+    aspects: reviews.aspects, quotes: reviews.quotes, topics: reviews.topics ?? [], topicInfo: reviews.topic_info ?? [], insights: reviews.insights ?? [],
     meta: metaSnap.meta, metrics: metaSnap.metrics,
   };
 }

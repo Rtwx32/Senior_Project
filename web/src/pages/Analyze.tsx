@@ -7,8 +7,8 @@ import CoffeeCup from "../components/CoffeeCup";
 import MapView, { type MapHandle } from "../components/MapView";
 import { ScoreRing, Stars } from "../components/ui";
 import { cafeLink, mapsLink, type Data, type District } from "../lib/data";
-import { aspect, feat, SENT, useI18n, type Key } from "../lib/i18n";
-import { recommend, reviewSummary, topicLabel, topicName, topicSummary, type CafeType, type Inputs, type Rec, type Region } from "../lib/recommend";
+import { feat, useI18n, type Key } from "../lib/i18n";
+import { districtInsights, recommend, topicLabel, type CafeType, type Claim, type Inputs, type Rec, type Region } from "../lib/recommend";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const BUDGET = { min: 20000, max: 1500000 };
@@ -134,74 +134,30 @@ function Reasons({ items, color, max }: { items: { f: string; v: number }[]; col
   );
 }
 
-/** Detailed topics (noise, parking, cleanliness, waiting ...): what customers praise and complain about beyond the 5 aspects. */
-export function TopicsBlock({ data, district, type }: { data: Data; district: string; type: CafeType }) {
-  const { t, lang, L } = useI18n();
-  const ts = useMemo(() => topicSummary(data, district, type), [data, district, type]);
-  if (!ts.stats.length) return null;
-  const name = (k: string) => topicName(data, k, lang);
-  return (
-    <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
-      <div className="toolbar" style={{ justifyContent: "space-between" }}>
-        <b style={{ fontSize: ".9rem" }}>{t("topics_title")} {ts.synthetic && <span className="chip badge-demo">{t("demo_badge")}</span>}</b>
-        <span className="muted" style={{ fontSize: ".72rem" }}>{t("topics_hint")}</span>
-      </div>
-      {(ts.complaints.length > 0 || ts.praises.length > 0) && (
-        <div className="verdict">
-          <div className="bad"><small>{t("topics_complain")}</small><b style={{ fontSize: ".95rem" }}>{ts.complaints.length ? ts.complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") : "—"}</b></div>
-          <div className="good"><small>{t("topics_praise")}</small><b style={{ fontSize: ".95rem" }}>{ts.praises.length ? ts.praises.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") : "—"}</b></div>
-        </div>
-      )}
-      <div className="topic-grid">
-        {ts.stats.map((x) => (
-          <div key={x.topic} className={"topic-chip" + (x.relevant ? " rel" : "")} title={`${x.n} · +${x.pos} / −${x.neg}`}>
-            <span>{name(x.topic)}{x.relevant && <em> · {L("مهم لنوعك", "matters for your type")}</em>}</span>
-            <span className="aspect-bar" style={{ height: 6 }}>
-              <i style={{ width: `${x.posShare * 100}%`, background: "var(--pos)" }} />
-              <i style={{ width: `${(1 - x.posShare - x.negShare) * 100}%`, background: "var(--neu)" }} />
-              <i style={{ width: `${x.negShare * 100}%`, background: "var(--neg)" }} />
-            </span>
-            <span className="num muted" style={{ fontSize: ".72rem" }}>{x.n}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/** What customers say: up to 3 likes and 3 complaints (type-relevant first) and one quote per claim. */
 function ReviewsBlock({ data, d, type }: { data: Data; d: District; type: CafeType }) {
-  const { t, lang, fmt } = useI18n();
-  const s = useMemo(() => reviewSummary(data, d.name), [data, d.name]);
-  if (!s.total) return null;
+  const { t, lang, fmt, L } = useI18n();
+  const s = useMemo(() => districtInsights(data, d.name, type), [data, d.name, type]);
+  if (!s.likes.length && !s.complaints.length) return null;
+  const row = (c: Claim, mode: "praise" | "complain") => (
+    <li key={c.topic} className="claim">
+      <span>{topicLabel(data, c.topic, lang, mode)}{c.relevant && <em> · {L("مهم لنوعك", "matters for your type")}</em>}</span>
+      <span className="num muted">{Math.round(c.share * 100)}% · {c.n}</span>
+    </li>
+  );
   return (
     <div>
-      <h4>{t("reviews_say")} {s.synthetic ? <span className="chip badge-demo">{t("demo_badge")}</span> : <span className="chip num">{fmt(s.realN)} {t("real_reviews")}</span>}</h4>
-      {(s.praise || s.complaint) && (
-        <div className="verdict" style={{ marginBottom: 12 }}>
-          {s.praise && <div className="good"><small>{t("praise")}</small><b>{aspect(s.praise.aspect, lang)}</b><small className="num">{Math.round(s.praise.posShare * 100)}% {lang === "ar" ? "من مراجعاتها إيجابية" : "of its reviews positive"}</small></div>}
-          {s.complaint && <div className="bad"><small>{t("complain")}</small><b>{aspect(s.complaint.aspect, lang)}</b><small className="num">{Math.round(s.complaint.negShare * 100)}% {lang === "ar" ? "من مراجعاتها سلبية" : "of its reviews negative"}</small></div>}
-        </div>
-      )}
-      <div style={{ display: "grid", gap: 7 }}>
-        {s.stats.map((a) => (
-          <div className="aspect-row" key={a.aspect} title={`${a.n} · +${a.pos} / −${a.neg}`}>
-            <span>{aspect(a.aspect, lang)}</span>
-            <div className="aspect-bar">
-              <i style={{ width: `${a.posShare * 100}%`, background: "var(--pos)" }} />
-              <i style={{ width: `${(a.neu / a.n) * 100}%`, background: "var(--neu)" }} />
-              <i style={{ width: `${a.negShare * 100}%`, background: "var(--neg)" }} />
-            </div>
-            <span className="num muted" style={{ fontSize: ".78rem" }}>{a.n}</span>
-          </div>
-        ))}
+      <h4>{t("reviews_say")} {!s.synthetic && <span className="chip num">{fmt(s.realN)} {t("real_reviews")}</span>}</h4>
+      <div className="verdict claims">
+        <div className="good"><small>{t("topics_praise")}</small><ul>{s.likes.length ? s.likes.map((c) => row(c, "praise")) : <li className="muted">—</li>}</ul></div>
+        <div className="bad"><small>{t("topics_complain")}</small><ul>{s.complaints.length ? s.complaints.map((c) => row(c, "complain")) : <li className="muted">{L("لا توجد شكوى متكررة", "no recurring complaint")}</li>}</ul></div>
       </div>
-      <TopicsBlock data={data} district={d.name} type={type} />
-      {s.synthetic && <p className="muted" style={{ fontSize: ".8rem", margin: "10px 0 0" }}>{t("demo_note")}</p>}
+      <p className="muted" style={{ fontSize: ".72rem", margin: "6px 0 0" }}>{L("النسبة = حصة المراجعات الإيجابية (أو السلبية) من التي تذكر الموضوع · الرقم = عدد المراجعات", "% = share of the reviews mentioning the topic that are positive (or negative) · number = reviews")}</p>
       {s.quotes.length > 0 && (
         <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
-          {s.quotes.slice(0, 4).map((q, i) => (
-            <blockquote key={i} className={"quote " + (q.sentiment === "ايجابي" ? "pos" : q.sentiment === "سلبي" ? "neg" : "")}>
-              «{q.text}»<footer>{q.cafe} · <Stars v={q.stars} /> · {aspect(q.aspect, lang)} · {SENT[q.sentiment]?.[lang === "ar" ? 0 : 1]}</footer>
+          {s.quotes.map((q, i) => (
+            <blockquote key={i} className={"quote " + (q.kind === "like" ? "pos" : "neg")}>
+              «{q.text}»<footer>{q.cafe} · <Stars v={q.stars} /> · {topicLabel(data, q.topic ?? "", lang, q.kind === "like" ? "praise" : "complain")}</footer>
             </blockquote>
           ))}
         </div>
@@ -311,10 +267,8 @@ function CompareModal({ recs, inp, onClose }: { recs: Rec[]; inp: Inputs; onClos
     { label: t("cafes_now"), vals: recs.map((r) => r.d.cafes ?? 0) },
     { label: t("rating"), vals: recs.map((r) => r.d.rating_mean?.toFixed(2) ?? "—"), b: best(recs.map((r) => r.d.rating_mean ?? 0)) },
     { label: t("why"), vals: recs.map((r) => r.d.pos.map((x) => feat(x.f, lang)).join("، ")) },
-    { label: t("praise"), vals: recs.map((r) => { const s = reviewSummary(data, r.d.name); return s.praise ? aspect(s.praise.aspect, lang) + (s.synthetic ? ` (${t("demo_badge")})` : "") : "—"; }) },
-    { label: t("complain"), vals: recs.map((r) => { const s = reviewSummary(data, r.d.name); return s.complaint ? aspect(s.complaint.aspect, lang) : "—"; }) },
-    { label: t("topics_complain"), vals: recs.map((r) => { const s = topicSummary(data, r.d.name, inp.type); return (s.complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") || "—") + (s.synthetic ? ` (${t("demo_badge")})` : ""); }) },
-    { label: t("topics_praise"), vals: recs.map((r) => { const s = topicSummary(data, r.d.name, inp.type); return (s.praises.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") || "—") + (s.synthetic ? ` (${t("demo_badge")})` : ""); }) },
+    { label: t("topics_praise"), vals: recs.map((r) => districtInsights(data, r.d.name, inp.type).likes.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") || "—") },
+    { label: t("topics_complain"), vals: recs.map((r) => districtInsights(data, r.d.name, inp.type).complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") || "—") },
     { label: t("t_seating"), vals: recs.map((r) => `${Math.round((r.d.pct_seating ?? 0) * 100)} · ${r.typeCounts.seating}☕`) },
     { label: t("t_study"), vals: recs.map((r) => `${Math.round((r.d.pct_study ?? 0) * 100)} · ${r.typeCounts.study}☕`) },
     { label: t("t_drive"), vals: recs.map((r) => `${Math.round((r.d.pct_drive ?? 0) * 100)} · ${r.typeCounts.drive}☕`) },
@@ -356,13 +310,12 @@ function Report({ recs, inp, mapImg }: { recs: Rec[]; inp: Inputs; mapImg: strin
       {mapImg && <><h2>{t("ex_title")}</h2><img src={mapImg} alt="" /></>}
       <h2>{t("res_title")}</h2>
       {recs.map((r, i) => {
-        const s = reviewSummary(data, r.d.name);
+        const s = districtInsights(data, r.d.name, inp.type);
         return (
           <div className="rp-card" key={r.d.name}>
             <b>{i + 1}. {dname(r.d, lang)}</b> — {t("suitability")} {Math.round(r.score * 100)} · {t("rent_year")} {fmt(r.annualRent)} {t("sar")} · {t("cafes_now")} {r.d.cafes} · {t("rating")} {r.d.rating_mean?.toFixed(2) ?? "—"}
             <div>{t("why")}: {r.d.pos.map((x) => feat(x.f, lang)).join("، ")}</div>
-            {s.praise && <div>{t("praise")}: {aspect(s.praise.aspect, lang)} · {t("complain")}: {s.complaint ? aspect(s.complaint.aspect, lang) : "—"}{s.synthetic ? ` (${t("demo_badge")})` : ""}</div>}
-            {(() => { const ts = topicSummary(data, r.d.name, inp.type); return ts.stats.length ? <div>{t("topics_complain")}: {ts.complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") || "—"} · {t("topics_praise")}: {ts.praises.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") || "—"}{ts.synthetic ? ` (${t("demo_badge")})` : ""}</div> : null; })()}
+            {(s.likes.length > 0 || s.complaints.length > 0) && <div>{t("topics_praise")}: {s.likes.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") || "—"} · {t("topics_complain")}: {s.complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") || "—"}</div>}
             <div>{t("best_spots")}: {r.spots.map((p, k) => `${k + 1}) ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)} (${Math.round(p.score * 100)}%)`).join("  ")}</div>
           </div>
         );
