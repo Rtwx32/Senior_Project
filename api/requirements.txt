@@ -1,0 +1,3 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+# plus the project requirements (pandas, xgboost, shap, h3) and torch + transformers for MARBERT
