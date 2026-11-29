@@ -264,6 +264,7 @@ def main():
     p_gen_pre = oof_all(val.clf, X, y_pre, train, groups)
 
     counts, models, temporal, status = [], [], [], []
+    type_cells = pd.DataFrame({"h3": d.h3.values})   # per-cell out-of-fold type scores (web app)
     # supply per district: a café is counted under every type it has
     mix = c.groupby("district").agg(cafes=("name", "size"), cafes_with_type_info=("type_evidence", lambda s: (s != "none").sum()),
                                     **{label: (f"t_{k}", "sum") for k, label in TYPES.items()})
@@ -309,6 +310,7 @@ def main():
         temporal.append(trow)
         print(trow, flush=True)
 
+        type_cells[f"p_{k}"] = p
         d2 = d.assign(p_raw=p, mu_oof=mu, cafe_n=n_k)
         t = rec.district_table(d2)
         t["S_pct"] = t.suitability.rank(pct=True)
@@ -323,6 +325,7 @@ def main():
                                     "expected_of_type": t.expected.values, "SI": t.saturation_SI.values,
                                     "status": t.status.values if recommend else "وصف المعروض فقط"}))
 
+    type_cells.to_parquet(PROCESSED / "type_cell_predictions.parquet")
     pd.DataFrame(counts).to_csv(TAB / "type_counts.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(models).to_csv(TAB / "model_by_type.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(temporal).to_csv(TAB / "validation_temporal_by_type.csv", index=False, encoding="utf-8-sig")

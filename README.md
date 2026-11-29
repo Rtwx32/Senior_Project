@@ -48,6 +48,7 @@ The NLP step additionally needs PyTorch (CUDA build) and `transformers`.
 | 24 | `24_nlp_ensemble.py` | seed and multi-model ensembles for the review models; replaces a model only if its Jeddah CV macro-F1 is higher (none did) |
 | 25 | `25_competitor_ratings.py` | do competitors' Google ratings help when the target counts only rated cafés? (no: gain +0.003, CI includes 0); run on the full layer before the rated-only switch |
 | 26 | `26_rescore_demo_reviews.py` | scores the regenerated synthetic demo reviews with the saved review models (demo summary only) |
+| 27 | `27_review_topics.py` | 12 detailed review topics beyond the 5 trained aspects (noise, parking, cleanliness, waiting, work & study, music, AC, space, families, view, shisha, crowding): dialect keywords per clause + saved MARBERT for the tone; rules fixed on a development check, then a fresh hand-checked test sample (214 clauses): topic precision 0.986, tone 0.943 (`review_topics_precision.csv`). `--precision` recomputes it from the filled check sheet |
 
 Pipeline versions are chosen with the `PIPELINE_VERSION` environment variable (see `pilot/config.py`):
 `v1` open data only (default), `v2` open + SP1 cafés (`02c_merge_sp1.py`), `v3` open + Google t0 scan
@@ -93,6 +94,32 @@ are left out of training (`label_unknown`). The full layer is kept in `data/inte
 
 Google ratings, review counts and review texts stay in the private tables; the public tables hold names,
 locations, districts, sources and types only.
+
+## Website (web/) and live model API (api/)
+
+Public site: **https://jeddah-cafes.netlify.app** (React + Vite, Arabic/English, light/dark). It reads the database live
+through the Supabase anon key (read-only tables) and falls back to the snapshot in `web/public/data/` when Supabase is
+unreachable. Pages: home (scroll story), *ابدأ التحليل* (budget → area → type → region, then top-5 districts, exact spots
+with Google Maps links, SHAP reasons, nearby rated cafés, review praise/complaints, compare, PDF), *خريطة جدة*
+(click any point for its score and reasons) and *النموذج* (metrics, honest limits, review analyser).
+
+| Piece | What it does |
+|---|---|
+| `supabase/migrations/20261129000000_web_layer.sql` | public tables `web_cells`, `web_districts`, `web_review_aspects`, `web_review_quotes`, `web_cafes` |
+| `supabase/migrations/20261129010000_review_topics.sql` | `web_review_topics` (detailed topics per district) and `web_topic_info` (names + test precision) |
+| `db/build_web_layer.py` | computes them from the saved v3 models (SHAP per cell, per-type scores, review aspects, quotes), loads Supabase, then exports the same rows to `web/public/data/*.json` (+ the TF-IDF review models as `nlp_tfidf.json`) |
+| `pilot/12_cafe_types.py` | now also saves the per-cell out-of-fold type scores (`data/processed_v3/type_cell_predictions.parquet`) |
+| `api/main.py` | FastAPI: `/analyze` (fine-tuned MARBERT), `/explain` and `/point` (live XGBoost + SHAP). The site uses it when it runs on localhost or `VITE_API_URL` is set; otherwise the TF-IDF model runs in the browser |
+
+```bash
+python db/build_web_layer.py                          # after any pipeline change
+.venv/Scripts/python -m uvicorn api.main:app --port 8000
+cd web && npm install && npm run dev                  # web/.env.local: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+npm run build                                         # dist/ is what Netlify serves
+```
+
+Review quotes are real team reviews only (no reviewer data; quotes naming a person are dropped). Districts without
+enough real reviews show a summary of the synthetic demo reviews, always labelled «بيانات تجريبية».
 
 ## Data and licences
 
