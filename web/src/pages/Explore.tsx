@@ -6,8 +6,7 @@ import MapView from "../components/MapView";
 import { ScoreRing } from "../components/ui";
 import { feat, useI18n } from "../lib/i18n";
 import { explainPoint, type Explain } from "../lib/nlp";
-import { reviewSummary } from "../lib/recommend";
-import { aspect } from "../lib/i18n";
+import { districtInsights, topicLabel } from "../lib/recommend";
 import { MapLegend } from "./Analyze";
 import { SourceBadges } from "../components/Footer";
 
@@ -31,7 +30,7 @@ export default function Explore() {
   if (!data) return <div className="page"><Loader /></div>;
   const d = sel ? data.districts.get(sel) : null;
   const cell = pick ? cellIndex.get(latLngToCell(pick.lat, pick.lon, 9)) : undefined;
-  const rs = d ? reviewSummary(data, d.name) : null;
+  const rs = d ? districtInsights(data, d.name) : null;
 
   const onPick = async (lat: number, lon: number) => {
     setPick({ lat, lon }); setLiveX(null);
@@ -94,13 +93,12 @@ export default function Explore() {
               <ScoreRing value={d.suitability_pct ?? 0} />
             </div>
             <div className="reasons">{d.pos.map((r) => <div key={r.f} style={{ fontSize: ".88rem" }}>↑ {feat(r.f, lang)}</div>)}</div>
-            {rs && rs.praise && (
+            {rs && (rs.likes.length > 0 || rs.complaints.length > 0) && (
               <div className="verdict">
-                <div className="good"><small>{t("praise")}</small><b>{aspect(rs.praise.aspect, lang)}</b></div>
-                {rs.complaint && <div className="bad"><small>{t("complain")}</small><b>{aspect(rs.complaint.aspect, lang)}</b></div>}
+                <div className="good"><small>{t("topics_praise")}</small><b style={{ fontSize: ".9rem" }}>{rs.likes.map((c) => topicLabel(data, c.topic, lang, "praise")).join("، ") || "—"}</b></div>
+                <div className="bad"><small>{t("topics_complain")}</small><b style={{ fontSize: ".9rem" }}>{rs.complaints.map((c) => topicLabel(data, c.topic, lang, "complain")).join("، ") || "—"}</b></div>
               </div>
             )}
-            {rs?.synthetic && <span className="chip badge-demo" style={{ justifySelf: "start" }}>{t("demo_badge")}</span>}
             <a className="btn btn-sm" href={`/analyze`}>{t("cta_start")}</a>
           </motion.div>
         )}

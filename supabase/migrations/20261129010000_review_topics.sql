@@ -36,3 +36,24 @@ begin
   end loop;
 end $$;
 grant select on web_review_topics, web_topic_info to anon, authenticated;
+
+-- v2 (2026-11-29): what the site shows per district, already decided by the rules in db/build_web_layer.py
+-- (likes: >= 8 mentions and >= 60 % positive; complaints: >= 4 negative mentions and >= 30 % negative), and the quotes
+-- now point at the claim they support.
+create table if not exists web_review_insights (
+    district      text not null,
+    kind          text not null check (kind in ('like', 'complaint')),
+    rank          smallint not null,
+    topic         text not null,
+    n             integer not null,
+    positive      integer not null,
+    negative      integer not null,
+    is_synthetic  boolean not null,
+    primary key (district, kind, topic, is_synthetic)
+);
+alter table web_review_quotes add column if not exists topic text;
+alter table web_review_quotes add column if not exists kind text;
+alter table web_review_insights enable row level security;
+drop policy if exists web_review_insights_read on web_review_insights;
+create policy web_review_insights_read on web_review_insights for select to anon, authenticated using (true);
+grant select on web_review_insights to anon, authenticated;

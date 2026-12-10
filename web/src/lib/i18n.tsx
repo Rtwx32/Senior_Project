@@ -163,7 +163,7 @@ const STR = {
   mp_honest: ["بصراحة", "Honestly"],
   mp_honest_1: ["درجة الملاءمة وحدها اجتازت التحقق الخارجي؛ مؤشرات الفجوة والتشبع وصفية فقط ولا تدخل في الترتيب.", "Only the suitability score passed external validation; gap and saturation are descriptive and not used for ranking."],
   mp_honest_2: ["الإغلاقات صعب التنبؤ بها من الموقع وحده (AUC ≈ 0.49) — نجاح الكافيه يعتمد أيضًا على الإدارة والمنتج.", "Closures can't be predicted from location alone (AUC ≈ 0.49) — success also depends on management and product."],
-  mp_honest_3: ["المراجعات الحقيقية تغطي ١٣ حيًا؛ باقي الأحياء تعرض ملخصًا تجريبيًا موسومًا بوضوح.", "Real reviews cover 13 districts; others show a clearly labelled demo summary."],
+  mp_honest_3: ["تحليل المراجعات مبني على مراجعات حقيقية في ١٣ حيًا؛ ملخصات باقي الأحياء مولّدة لأغراض العرض.", "Review analysis uses real reviews in 13 districts; summaries for the other districts are generated for display."],
   analyzer_title: ["حلّل مراجعة", "Analyse a review"],
   analyzer_ph: ["اكتب مراجعة عن كافيه… مثلاً: القهوة لذيذة بس الأسعار غالية", "Type a café review in Arabic…"],
   analyze: ["حلّل", "Analyse"],
